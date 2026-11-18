@@ -1,13 +1,11 @@
 package fonea.ped.infrastructure.persistence.mappers;
 
-
-
-
 import java.sql.Date;
-import java.sql.ResultSet;
+import java.sql.Timestamp;
 
 import fonea.ped.domain.Offres.OffreCompetence;
 import fonea.ped.domain.Offres.OffreCritere;
+import fonea.ped.domain.Offres.OffreImage;
 import fonea.ped.domain.Offres.OffrePrerequis;
 import fonea.ped.domain.Offres.OffreQualification;
 import fonea.ped.domain.Offres.OffresStages;
@@ -18,19 +16,31 @@ public final class OffreRowMappers {
 
     private OffreRowMappers() {}
 
-    public static final RowMapper<OffresStages> OFFRE = rs ->
-            new OffresStages(
-                    rs.getString("idOffre"),
-                    rs.getString("intitule"),
-                    rs.getString("description"),
-                    rs.getString("villeStage"),
-                    rs.getObject("dureeMois") != null ? rs.getInt("dureeMois") : null,
-                    StatutOffre.valueOf(rs.getString("StatutOffre")),
-                    rs.getObject("nbrePlaces") != null ? rs.getInt("nbrePlaces") : 0,
-                    rs.getString("idPoste"),
-                    rs.getString("idDomain"),
-                    rs.getString("idConvention")
-            );
+    public static final RowMapper<OffresStages> OFFRE = rs -> {
+        Date cloture = rs.getDate("dateCloture");
+        return new OffresStages(
+                rs.getString("idOffre"),
+                rs.getString("intitule"),
+                rs.getString("description"),
+                rs.getString("villeStage"),
+                rs.getObject("dureeMois") != null ? rs.getInt("dureeMois") : null,
+                StatutOffre.valueOf(rs.getString("StatutOffre")),
+                rs.getObject("nbrePlaces") != null ? rs.getInt("nbrePlaces") : 0,
+                rs.getString("idPoste"),
+                rs.getString("idDomain"),
+                rs.getString("idConvention"),
+                cloture != null ? cloture.toLocalDate() : null,
+                rs.getInt("version"),
+                rs.getString("idCreateur"),
+                rs.getString("idDernierModificateur"),
+                rs.getString("idValidateur"),
+                localDateTime(rs.getTimestamp("dateCreation")),
+                localDateTime(rs.getTimestamp("dateSoumission")),
+                localDateTime(rs.getTimestamp("dateValidation")),
+                localDateTime(rs.getTimestamp("dateDerniereModification")),
+                rs.getBoolean("dejaPubliee")
+        );
+    };
 
     public static final RowMapper<Publication> PUBLICATION = rs -> {
         Date dp = rs.getDate("datePublication");
@@ -44,6 +54,15 @@ public final class OffreRowMappers {
         );
 
     };
+
+    public static final RowMapper<OffreImage> OFFRE_IMAGE = rs ->
+            new OffreImage(
+                    rs.getString("idImage"),
+                    rs.getString("chemin"),
+                    localDateTime(rs.getTimestamp("dateAjout")),
+                    rs.getInt("ordre"),
+                    rs.getString("idOffre")
+            );
 
     public static final RowMapper<OffreCritere> OFFRE_CRITERE = rs ->
             new OffreCritere(
@@ -68,4 +87,8 @@ public final class OffreRowMappers {
                     rs.getString("idOffre"),
                     rs.getString("idQualification")
             );
+
+    private static java.time.LocalDateTime localDateTime(Timestamp timestamp) {
+        return timestamp != null ? timestamp.toLocalDateTime() : null;
+    }
 }

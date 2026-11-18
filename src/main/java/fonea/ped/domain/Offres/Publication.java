@@ -3,6 +3,13 @@ package fonea.ped.domain.Offres;
 import java.time.LocalDate;
 import java.util.Objects;
 
+/**
+ * Trace de publication d'une offre.
+ *
+ * <p>La date de clôture est portée par {@link OffresStages#getDateCloture()} :
+ * {@code dateExpiration} n'est conservée que pour rester compatible avec le
+ * schéma existant et reste synchronisée avec la date de clôture de l'offre.</p>
+ */
 public class Publication {
 
     private String idPublication;
@@ -26,15 +33,16 @@ public class Publication {
         return dateExpiration != null && dateExpiration.isAfter(LocalDate.now());
     }
 
-    public void prolonger(LocalDate nouvelleDateExpiration) {
-        if (nouvelleDateExpiration == null) {
-            throw new IllegalArgumentException("La nouvelle date d'expiration ne peut pas être null.");
+    /**
+     * Réaligne la trace de publication sur la date de clôture de l'offre.
+     * Il n'existe plus de « prolongation » autonome (RG-18) : la date se
+     * modifie sur l'offre, en passant par Suspendue.
+     */
+    public void replanifier(LocalDate nouvelleDateCloture) {
+        if (nouvelleDateCloture == null) {
+            throw new IllegalArgumentException("La date de clôture ne peut pas être null.");
         }
-        if (this.dateExpiration != null && nouvelleDateExpiration.isBefore(this.dateExpiration)) {
-            throw new IllegalArgumentException(
-                    "La nouvelle date doit être postérieure à la date d'expiration actuelle.");
-        }
-        this.dateExpiration = nouvelleDateExpiration;
+        this.dateExpiration = nouvelleDateCloture;
     }
 
     public String getIdPublication() { return idPublication; }

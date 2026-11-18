@@ -1,9 +1,14 @@
 package fonea.ped.domain.Offres;
 
+/**
+ * Statuts d'une offre, conformément à ped1.md (RG-10).
+ * Il n'existe pas de statut "Rejetee".
+ */
 public enum StatutOffre {
-	 INACTIVE,
-	 PUBLIEE,
-	 CLOTUREE,
-	 ANNULEE,
-	 BROUILLON
+    BROUILLON,
+    EN_ATTENTE,
+    PUBLIEE,
+    SUSPENDUE,
+    CLOTUREE,
+    RETIREE
 }

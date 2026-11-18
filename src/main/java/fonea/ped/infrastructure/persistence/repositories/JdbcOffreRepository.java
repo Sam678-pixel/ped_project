@@ -1,9 +1,14 @@
 package fonea.ped.infrastructure.persistence.repositories;
 
 import java.sql.*;
+import java.sql.Date;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 
 import fonea.ped.domain.Offres.OffresStages;
+import fonea.ped.domain.exceptions.ConflitVersionException;
+import fonea.ped.domain.exceptions.OffreIntrouvableException;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.OffreRowMappers;
 import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
@@ -17,10 +22,17 @@ public class JdbcOffreRepository implements OffreRepository {
 
     // ============ SQL ============
 
+    private static final String COLONNES = """
+        idOffre, intitule, description, villeStage, dureeMois, StatutOffre, nbrePlaces,
+        idPoste, idDomain, idConvention, dateCloture, version,
+        idCreateur, idDernierModificateur, idValidateur,
+        dateCreation, dateSoumission, dateValidation, dateDerniereModification, dejaPubliee
+        """;
+
     private static final String SQL_SAVE = """
-        INSERT INTO OffresStage
-            (idOffre, intitule, description, villeStage, dureeMois, StatutOffre, nbrePlaces, idPoste, idDomain, idConvention)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO OffresStage (""" + COLONNES + """
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
             intitule = VALUES(intitule),
             description = VALUES(description),
@@ -30,7 +42,26 @@ public class JdbcOffreRepository implements OffreRepository {
             nbrePlaces = VALUES(nbrePlaces),
             idPoste = VALUES(idPoste),
             idDomain = VALUES(idDomain),
-            idConvention = VALUES(idConvention)
+            idConvention = VALUES(idConvention),
+            dateCloture = VALUES(dateCloture),
+            version = VALUES(version),
+            idDernierModificateur = VALUES(idDernierModificateur),
+            idValidateur = VALUES(idValidateur),
+            dateSoumission = VALUES(dateSoumission),
+            dateValidation = VALUES(dateValidation),
+            dateDerniereModification = VALUES(dateDerniereModification),
+            dejaPubliee = VALUES(dejaPubliee)
+        """;
+
+    private static final String SQL_UPDATE = """
+        UPDATE OffresStage SET
+            intitule = ?, description = ?, villeStage = ?, dureeMois = ?,
+            StatutOffre = ?, nbrePlaces = ?, idPoste = ?, idDomain = ?, idConvention = ?,
+            dateCloture = ?, version = ?,
+            idCreateur = ?, idDernierModificateur = ?, idValidateur = ?,
+            dateCreation = ?, dateSoumission = ?, dateValidation = ?,
+            dateDerniereModification = ?, dejaPubliee = ?
+        WHERE idOffre = ? AND version = ?
         """;
 
     private static final String SQL_FIND_ID =
@@ -43,7 +74,13 @@ public class JdbcOffreRepository implements OffreRepository {
         "SELECT * FROM OffresStage WHERE idConvention = ? ORDER BY intitule";
 
     private static final String SQL_FIND_PUBLIEES =
-        "SELECT * FROM OffresStage WHERE StatutOffre = 'PUBLIEE'";
+        "SELECT * FROM OffresStage WHERE StatutOffre IN ('PUBLIEE', 'SUSPENDUE')";
+
+    private static final String SQL_FIND_A_CLOTURER = """
+        SELECT * FROM OffresStage
+        WHERE dateCloture IS NOT NULL AND dateCloture <= ?
+          AND StatutOffre IN ('PUBLIEE', 'SUSPENDUE')
+        """;
 
     private static final String SQL_EXISTS =
         "SELECT 1 FROM OffresStage WHERE idOffre = ?";
@@ -58,28 +95,35 @@ public class JdbcOffreRepository implements OffreRepository {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(SQL_SAVE)) {
 
-            ps.setString(1, offre.getIdOffre());
-            ps.setString(2, offre.getIntitule());
-            ps.setString(3, offre.getDescription());
-            ps.setString(4, offre.getVilleStage());
-
-            if (offre.getDureeMois() != null) ps.setInt(5, offre.getDureeMois());
-            else ps.setNull(5, Types.INTEGER);
-
-            ps.setString(6, offre.getStatutOffre().name());
-
-            if (offre.getNbrePlaces() != null) ps.setInt(7, offre.getNbrePlaces());
-            else ps.setNull(7, Types.INTEGER);
-
-            ps.setString(8, offre.getIdPoste());
-            ps.setString(9, offre.getIdDomaine());
-            ps.setString(10, offre.getIdConvention());
-
+            remplir(ps, offre);
             ps.executeUpdate();
             return offre;
 
         } catch (SQLException e) {
             throw new RuntimeException("Erreur JDBC sauvegarder Offre", e);
+        }
+    }
+
+    @Override
+    public OffresStages mettreAJour(OffresStages offre, int versionAttendue) {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_UPDATE)) {
+
+            remplirSansId(ps, offre);
+            ps.setString(20, offre.getIdOffre());
+            ps.setInt(21, versionAttendue);
+
+            int lignes = ps.executeUpdate();
+            if (lignes == 0) {
+                int actuelle = trouverParId(offre.getIdOffre())
+                        .map(OffresStages::getVersion)
+                        .orElseThrow(() -> new OffreIntrouvableException(offre.getIdOffre()));
+                throw new ConflitVersionException(offre.getIdOffre(), versionAttendue, actuelle);
+            }
+            return offre;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur JDBC mettreAJour Offre", e);
         }
     }
 
@@ -102,28 +146,21 @@ public class JdbcOffreRepository implements OffreRepository {
 
     @Override
     public List<OffresStages> trouverToutes() {
-        List<OffresStages> resultats = new ArrayList<>();
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(SQL_FIND_ALL);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                resultats.add(OffreRowMappers.OFFRE.map(rs));
-            }
-            return resultats;
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Erreur JDBC trouverToutes Offre", e);
-        }
+        return trouver(SQL_FIND_ALL, null);
     }
 
     @Override
     public List<OffresStages> trouverParConvention(String idConvention) {
+        return trouver(SQL_FIND_BY_CONV, idConvention);
+    }
+
+    @Override
+    public List<OffresStages> trouverACloturer(LocalDate date) {
         List<OffresStages> resultats = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_CONV)) {
+             PreparedStatement ps = conn.prepareStatement(SQL_FIND_A_CLOTURER)) {
 
-            ps.setString(1, idConvention);
+            ps.setDate(1, Date.valueOf(date));
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     resultats.add(OffreRowMappers.OFFRE.map(rs));
@@ -132,25 +169,13 @@ public class JdbcOffreRepository implements OffreRepository {
             return resultats;
 
         } catch (SQLException e) {
-            throw new RuntimeException("Erreur JDBC trouverParConvention Offre", e);
+            throw new RuntimeException("Erreur JDBC trouverACloturer Offre", e);
         }
     }
 
     @Override
-    public List<OffresStages>offrePubliees() {
-        List<OffresStages> resultats = new ArrayList<>();
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(SQL_FIND_PUBLIEES);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                resultats.add(OffreRowMappers.OFFRE.map(rs));
-            }
-            return resultats;
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Erreur JDBC trouverPubliees Offre", e);
-        }
+    public List<OffresStages> offrePubliees() {
+        return trouver(SQL_FIND_PUBLIEES, null);
     }
 
     @Override
@@ -184,5 +209,78 @@ public class JdbcOffreRepository implements OffreRepository {
     @Override
     public String prochainId() {
         return "OFF-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    // ============ AIDES ============
+
+    private List<OffresStages> trouver(String sql, String parametre) {
+        List<OffresStages> resultats = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            if (parametre != null) {
+                ps.setString(1, parametre);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    resultats.add(OffreRowMappers.OFFRE.map(rs));
+                }
+            }
+            return resultats;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur JDBC trouver Offre", e);
+        }
+    }
+
+    private static void remplir(PreparedStatement ps, OffresStages offre) throws SQLException {
+        ps.setString(1, offre.getIdOffre());
+        remplirChamps(ps, offre, 2);
+    }
+
+    private static void remplirSansId(PreparedStatement ps, OffresStages offre) throws SQLException {
+        remplirChamps(ps, offre, 1);
+    }
+
+    private static void remplirChamps(PreparedStatement ps, OffresStages offre, int debut)
+            throws SQLException {
+        int i = debut;
+        ps.setString(i++, offre.getIntitule());
+        ps.setString(i++, offre.getDescription());
+        ps.setString(i++, offre.getVilleStage());
+        setEntier(ps, i++, offre.getDureeMois());
+        ps.setString(i++, offre.getStatutOffre().name());
+        setEntier(ps, i++, offre.getNbrePlaces());
+        ps.setString(i++, offre.getIdPoste());
+        ps.setString(i++, offre.getIdDomaine());
+        ps.setString(i++, offre.getIdConvention());
+        setDate(ps, i++, offre.getDateCloture());
+        ps.setInt(i++, offre.getVersion());
+        ps.setString(i++, offre.getIdCreateur());
+        ps.setString(i++, offre.getIdDernierModificateur());
+        ps.setString(i++, offre.getIdValidateur());
+        setDateHeure(ps, i++, offre.getDateCreation());
+        setDateHeure(ps, i++, offre.getDateSoumission());
+        setDateHeure(ps, i++, offre.getDateValidation());
+        setDateHeure(ps, i++, offre.getDateDerniereModification());
+        ps.setBoolean(i, offre.isDejaPubliee());
+    }
+
+    private static void setEntier(PreparedStatement ps, int index, Integer valeur)
+            throws SQLException {
+        if (valeur != null) ps.setInt(index, valeur);
+        else ps.setNull(index, Types.INTEGER);
+    }
+
+    private static void setDate(PreparedStatement ps, int index, LocalDate valeur)
+            throws SQLException {
+        if (valeur != null) ps.setDate(index, Date.valueOf(valeur));
+        else ps.setNull(index, Types.DATE);
+    }
+
+    private static void setDateHeure(PreparedStatement ps, int index, LocalDateTime valeur)
+            throws SQLException {
+        if (valeur != null) ps.setTimestamp(index, Timestamp.valueOf(valeur));
+        else ps.setNull(index, Types.TIMESTAMP);
     }
 }

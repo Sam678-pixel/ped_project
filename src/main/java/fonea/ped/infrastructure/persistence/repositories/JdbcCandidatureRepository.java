@@ -18,13 +18,22 @@ public class JdbcCandidatureRepository implements CandidatureRepository {
     // ============ SQL ============
 
     private static final String SQL_SAVE = """
-        INSERT INTO Candidature (idCandidature, dateDepot, StatutCandidature, idDiplomé, idPublication)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO Candidature (idCandidature, dateDepot, StatutCandidature, `idDiplomé`, idPublication,
+            idAuteurAnnulation, dateAnnulation, motifAnnulation, phaseAnnulation,
+            idAuteurRejet, dateRejet, motifRejet)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
             dateDepot = VALUES(dateDepot),
             StatutCandidature = VALUES(StatutCandidature),
-            idDiplomé = VALUES(idDiplomé),
-            idPublication = VALUES(idPublication)
+            `idDiplomé` = VALUES(`idDiplomé`),
+            idPublication = VALUES(idPublication),
+            idAuteurAnnulation = VALUES(idAuteurAnnulation),
+            dateAnnulation = VALUES(dateAnnulation),
+            motifAnnulation = VALUES(motifAnnulation),
+            phaseAnnulation = VALUES(phaseAnnulation),
+            idAuteurRejet = VALUES(idAuteurRejet),
+            dateRejet = VALUES(dateRejet),
+            motifRejet = VALUES(motifRejet)
         """;
 
     private static final String SQL_FIND_ID =
@@ -32,6 +41,9 @@ public class JdbcCandidatureRepository implements CandidatureRepository {
 
     private static final String SQL_FIND_ALL =
         "SELECT * FROM Candidature ORDER BY dateDepot DESC";
+
+    private static final String SQL_COUNT_ALL =
+        "SELECT COUNT(*) FROM Candidature";
 
     private static final String SQL_FIND_BY_PUBLICATION =
         "SELECT * FROM Candidature WHERE idPublication = ?";
@@ -81,7 +93,14 @@ public class JdbcCandidatureRepository implements CandidatureRepository {
                 candidature.getStatutCandidature(),
                 candidature.getIdDiplome(),
                 candidature.getIdPublication(),
-                documents);
+                documents,
+                candidature.getIdAuteurAnnulation(),
+                candidature.getDateAnnulation(),
+                candidature.getMotifAnnulation(),
+                candidature.getPhaseAnnulation(),
+                candidature.getIdAuteurRejet(),
+                candidature.getDateRejet(),
+                candidature.getMotifRejet());
     }
 
     private List<fonea.ped.domain.recrutement.Document> documentsDe(String idCandidature) {
@@ -119,6 +138,22 @@ public class JdbcCandidatureRepository implements CandidatureRepository {
             ps.setString(3, candidature.getStatutCandidature().name());
             ps.setString(4, candidature.getIdDiplome());
             ps.setString(5, candidature.getIdPublication());
+            ps.setString(6, candidature.getIdAuteurAnnulation());
+            if (candidature.getDateAnnulation() != null) {
+                ps.setTimestamp(7, Timestamp.valueOf(candidature.getDateAnnulation()));
+            } else {
+                ps.setNull(7, Types.TIMESTAMP);
+            }
+            ps.setString(8, candidature.getMotifAnnulation());
+            ps.setString(9, candidature.getPhaseAnnulation() != null
+                    ? candidature.getPhaseAnnulation().name() : null);
+            ps.setString(10, candidature.getIdAuteurRejet());
+            if (candidature.getDateRejet() != null) {
+                ps.setTimestamp(11, Timestamp.valueOf(candidature.getDateRejet()));
+            } else {
+                ps.setNull(11, Types.TIMESTAMP);
+            }
+            ps.setString(12, candidature.getMotifRejet());
 
             ps.executeUpdate();
             return candidature;
@@ -173,12 +208,25 @@ public class JdbcCandidatureRepository implements CandidatureRepository {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                resultats.add(RecrutementRowMappers.CANDIDATURE.map(rs));
+                resultats.add(mapper(rs));
             }
             return resultats;
 
         } catch (SQLException e) {
             throw new RuntimeException("Erreur JDBC trouverToutes Candidature", e);
+        }
+    }
+
+    @Override
+    public long compterToutes() {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_COUNT_ALL);
+             ResultSet rs = ps.executeQuery()) {
+
+            return rs.next() ? rs.getLong(1) : 0L;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur JDBC compterToutes Candidature", e);
         }
     }
 

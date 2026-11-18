@@ -12,67 +12,66 @@ public class Convention {
     private StatutConvention statutConvention;
     private TypeConvention typeConvention;
     private String idEntreprise;
+    private String cheminPdf;
+    private String hashPdf;
 
-    public Convention(String idConvention, LocalDate dateEffet, Double tauxFonea,Double tauxEntreprise,
-                      StatutConvention statutConvention, TypeConvention typeConvention, String idEntreprise) {
+    public Convention(String idConvention, LocalDate dateEffet, Double tauxFonea, Double tauxEntreprise,
+                      StatutConvention statutConvention, TypeConvention typeConvention, String idEntreprise,
+                      String cheminPdf, String hashPdf) {
         this.idConvention = idConvention;
         this.dateEffet = dateEffet;
         this.tauxFonea = tauxFonea;
-        this.tauxEntreprise= tauxEntreprise;
-        this.statutConvention = statutConvention != null ? statutConvention : StatutConvention.BROUILLON;
+        this.tauxEntreprise = tauxEntreprise;
+        this.statutConvention = statutConvention != null ? statutConvention : StatutConvention.ACTIVE;
         this.typeConvention = typeConvention;
         this.idEntreprise = idEntreprise;
+        this.cheminPdf = cheminPdf;
+        this.hashPdf = hashPdf;
     }
 
     public void activer() {
-        if (statutConvention==StatutConvention.RESILIEE) {
+        if (statutConvention == StatutConvention.RESILIEE) {
             throw new IllegalStateException("Impossible d'activer une convention résiliée.");
         }
         this.statutConvention = StatutConvention.ACTIVE;
     }
 
-    public void suspendre() {
-        if (statutConvention != StatutConvention.ACTIVE) {
-            throw new IllegalStateException("Seule une convention active peut être suspendue.");
-        }
-        this.statutConvention = StatutConvention.SUSPENDUE;
-    }
-
     public void changerStatut(StatutConvention nouveauStatut) {
-        if (nouveauStatut == null ) {
+        if (nouveauStatut == null) {
             throw new IllegalArgumentException("Le nouveau statut ne peut pas être null.");
         }
         this.statutConvention = nouveauStatut;
     }
 
     public boolean estActive() {
-        return statutConvention==StatutConvention.ACTIVE;
+        return statutConvention == StatutConvention.ACTIVE;
     }
-    
-    public Resiliation resilier(String idResiliation, String motif, String initiateur) {
-    	// convention.resilier(idResiliation, request.getMotif(), request.getInitiateur());
-        // 1. Vérifier que la convention est active
-        if (statutConvention==StatutConvention.RESILIEE) {
+
+    public Resiliation resilier(String idResiliation, MotifResiliation motif, String initiateur) {
+        return resilier(idResiliation, motif, initiateur, null);
+    }
+
+    public Resiliation resilier(String idResiliation, MotifResiliation motif,
+                                String initiateur, String precision) {
+        if (statutConvention == StatutConvention.RESILIEE) {
             throw new IllegalStateException("La convention est déjà résiliée.");
         }
-
-        // 2. Vérifier les paramètres
-        if (motif == null || motif.isBlank()) {
+        if (motif == null) {
             throw new IllegalArgumentException("Le motif de résiliation est obligatoire.");
         }
         if (initiateur == null || initiateur.isBlank()) {
             throw new IllegalArgumentException("L'initiateur est obligatoire.");
         }
 
-        // 3. Passer la convention au statut RESILIEE
         this.statutConvention = StatutConvention.RESILIEE;
 
-        // 4. Créer et retourner l'objet Resiliation
         return new Resiliation(
                 idResiliation,
-                LocalDate.now(),            // dateResiliation = aujourd'hui
+                LocalDate.now(),
                 initiateur,
-                this.idConvention
+                this.idConvention,
+                motif,
+                precision
         );
     }
 
@@ -83,6 +82,8 @@ public class Convention {
     public StatutConvention getStatutConvention() { return statutConvention; }
     public TypeConvention getTypeConvention() { return typeConvention; }
     public String getIdEntreprise() { return idEntreprise; }
+    public String getCheminPdf() { return cheminPdf; }
+    public String getHashPdf() { return hashPdf; }
 
     @Override public boolean equals(Object o) {
         if (this == o) return true;

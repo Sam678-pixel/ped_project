@@ -18,12 +18,16 @@ public class JdbcSelectionRepository implements SelectionRepository {
     // ============ SQL ============
 
     private static final String SQL_SAVE = """
-        INSERT INTO Selection (idSelection, dateSelection, StatutSelection, idPreselection)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO Selection (idSelection, dateSelection, StatutSelection, idPreselection,
+            idAuteurAnnulation, dateAnnulation, motifAnnulation)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
             dateSelection = VALUES(dateSelection),
             StatutSelection = VALUES(StatutSelection),
-            idPreselection = VALUES(idPreselection)
+            idPreselection = VALUES(idPreselection),
+            idAuteurAnnulation = VALUES(idAuteurAnnulation),
+            dateAnnulation = VALUES(dateAnnulation),
+            motifAnnulation = VALUES(motifAnnulation)
         """;
 
     private static final String SQL_FIND_ID =
@@ -61,6 +65,21 @@ public class JdbcSelectionRepository implements SelectionRepository {
 
             ps.setString(3, selection.getStatutSelection().name());
             ps.setString(4, selection.getIdPreselection());
+            if (selection.getIdAuteurAnnulation() != null) {
+                ps.setString(5, selection.getIdAuteurAnnulation());
+            } else {
+                ps.setNull(5, Types.VARCHAR);
+            }
+            if (selection.getDateAnnulation() != null) {
+                ps.setTimestamp(6, Timestamp.valueOf(selection.getDateAnnulation()));
+            } else {
+                ps.setNull(6, Types.TIMESTAMP);
+            }
+            if (selection.getMotifAnnulation() != null) {
+                ps.setString(7, selection.getMotifAnnulation());
+            } else {
+                ps.setNull(7, Types.VARCHAR);
+            }
 
             ps.executeUpdate();
             return selection;

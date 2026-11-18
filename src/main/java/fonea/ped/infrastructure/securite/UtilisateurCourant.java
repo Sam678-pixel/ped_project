@@ -52,12 +52,21 @@ public class UtilisateurCourant {
     }
 
     public boolean estAdmin() {
-        return possede("ADMIN_TOTAL");
+        return aRole("ADMIN");
     }
 
-    /** Un agent FONEA voit l'ensemble des ressources, sans filtrage par entreprise. */
+    /**
+     * Un agent FONEA (au sens large : personnel du programme) voit l'ensemble
+     * des ressources, sans filtrage par entreprise.
+     */
     public boolean estAgentFonea() {
-        return aRole("AGENT_FONEA");
+        return aRole("DG")
+                || aRole("SECRETAIRE_DG")
+                || aRole("DIRECTEUR_PUBLICATION")
+                || aRole("AGENT_PUBLICATION")
+                || aRole("RESPONSABLE_PRESELECTION")
+                || aRole("AGENT_PRESELECTION")
+                || aRole("GESTIONNAIRE_COMPTE");
     }
 
     /** Vrai si l'appelant voit toutes les ressources (administrateur ou agent FONEA). */

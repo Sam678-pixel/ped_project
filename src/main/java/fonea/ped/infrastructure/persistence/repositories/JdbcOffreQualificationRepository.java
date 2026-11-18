@@ -22,6 +22,8 @@ public class JdbcOffreQualificationRepository implements OffreQualificationRepos
         "INSERT IGNORE INTO vise (idOffre, idQualification) VALUES (?, ?)";
     private static final String SQL_FIND_OFFRE =
         "SELECT idOffre, idQualification FROM vise WHERE idOffre = ?";
+    private static final String SQL_DELETE_OFFRE =
+        "DELETE FROM vise WHERE idOffre = ?";
 
     @Override
     public OffreQualification sauvegarder(OffreQualification liaison) {
@@ -54,5 +56,16 @@ public class JdbcOffreQualificationRepository implements OffreQualificationRepos
     @Override
     public String prochainId() {
         return "OQUA-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    @Override
+    public void supprimerParOffre(String idOffre) {
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_DELETE_OFFRE)) {
+            ps.setString(1, idOffre);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur JDBC supprimerParOffre OffreQualification", e);
+        }
     }
 }

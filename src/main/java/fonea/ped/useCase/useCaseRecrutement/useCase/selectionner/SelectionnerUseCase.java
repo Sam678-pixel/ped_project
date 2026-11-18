@@ -1,81 +1,68 @@
 package fonea.ped.useCase.useCaseRecrutement.useCase.selectionner;
 
-import java.time.LocalDate;
-
-import fonea.ped.domain.exceptions.CandidatureIntrouvableException;
-import fonea.ped.domain.exceptions.CandidatureNonPreselectionneeException;
-import fonea.ped.domain.exceptions.PreselectionIntrouvableException;
-import fonea.ped.domain.exceptions.SelectionDejaExistanteException;
-
-import fonea.ped.domain.recrutement.*;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import fonea.ped.domain.exceptions.EntretienNonPlanifieException;
+import fonea.ped.domain.exceptions.PreselectionIntrouvableException;
+import fonea.ped.domain.exceptions.PreselectionNonValideeException;
+import fonea.ped.domain.recrutement.Preselection;
+import fonea.ped.domain.recrutement.Selection;
+import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
+import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
+import fonea.ped.useCase.useCaseRecrutement.useCase.validerSelection.ValiderSelectionRequest;
+import fonea.ped.useCase.useCaseRecrutement.useCase.validerSelection.ValiderSelectionResponse;
+import fonea.ped.useCase.useCaseRecrutement.useCase.validerSelection.ValiderSelectionUseCase;
+
+/**
+ * Validation d'une sélection à partir de la présélection (RG-39 à RG-41).
+ *
+ * <p>Conservé pour compatibilité de l'API historique : la sélection n'est plus
+ * créée directement. Elle a été préparée par la planification d'un entretien
+ * ({@code EN_ATTENTE}) puis confirmée ici après l'entretien. Sans entretien
+ * planifié, la validation est refusée.</p>
+ */
 @Service
 @Transactional
 public class SelectionnerUseCase {
-	private final PreselectionRepository preselectionRepository;
+
+    private final PreselectionRepository preselectionRepository;
     private final SelectionRepository selectionRepository;
-    private final CandidatureRepository candidatureRepository;
+    private final ValiderSelectionUseCase validerSelectionUseCase;
 
     public SelectionnerUseCase(PreselectionRepository preselectionRepository,
                                SelectionRepository selectionRepository,
-                               CandidatureRepository candidatureRepository) {
+                               ValiderSelectionUseCase validerSelectionUseCase) {
         this.preselectionRepository = preselectionRepository;
         this.selectionRepository = selectionRepository;
-        this.candidatureRepository = candidatureRepository;
+        this.validerSelectionUseCase = validerSelectionUseCase;
     }
 
     public SelectionnerResponse executer(SelectionnerRequest request) {
+        Preselection preselection = preselectionRepository
+                .trouverParId(request.getIdPreselection())
+                .orElseThrow(() -> new PreselectionIntrouvableException(
+                        request.getIdPreselection()));
 
-        // 1. Vérifier l'existence de la présélection
-        Preselection preselection = preselectionRepository.trouverParId(request.getIdPreselection())
-                .orElseThrow(() -> new PreselectionIntrouvableException(request.getIdPreselection()));
-
-        // 2. Charger la candidature liée
-        Candidature candidature = candidatureRepository.trouverParId(preselection.getIdCandidature())
-                .orElseThrow(() -> new CandidatureIntrouvableException(preselection.getIdCandidature()));
-
-        // 3. Vérifier que la candidature est présélectionnée
-        if (candidature.getStatutCandidature() != StatutCandidature.PRESELECTIONNEE) {
-            throw new CandidatureNonPreselectionneeException(
-                    candidature.getIdCandidature(),
-                    candidature.getStatutCandidature().name());
+        if (!preselection.estValidee()) {
+            throw PreselectionNonValideeException.pourPreselection(
+                    preselection.getIdPreselection());
         }
 
-        // 4. Vérifier qu'aucune sélection n'existe déjà
-        if (selectionRepository.existeParPreselection(preselection.getIdPreselection())) {
-            throw new SelectionDejaExistanteException(preselection.getIdPreselection());
-        }
+        Selection selection = selectionRepository
+                .trouverParPreselection(preselection.getIdPreselection()).stream()
+                .filter(candidate -> !candidate.estAnnulee())
+                .findFirst()
+                .orElseThrow(() -> new EntretienNonPlanifieException(
+                        preselection.getIdPreselection()));
 
-        // 5. Création de la sélection (validation directe)
-        String nouvelId = selectionRepository.prochainId();
-        Selection selection = new Selection(
-                nouvelId,
-                LocalDate.now(),
-                StatutCandidature.SELECTIONNEE,
-                preselection.getIdPreselection()
-        );
-        selectionRepository.sauvegarder(selection);
+        ValiderSelectionResponse resultat = validerSelectionUseCase.executer(
+                new ValiderSelectionRequest(selection.getIdSelection(), null));
 
-        // 6. Mettre à jour la présélection
-        preselection.changerStatut(StatutCandidature.SELECTIONNEE);
-        preselectionRepository.sauvegarder(preselection);
-
-        // 7. Mettre à jour la candidature
-        candidature.changerStatut(StatutCandidature.SELECTIONNEE);
-        candidatureRepository.sauvegarder(candidature);
-
-        // 8. Réponse
         return new SelectionnerResponse(
-                selection.getIdSelection(),
-                selection.getDateSelection(),
-                selection.getStatutSelection(),
-                selection.getIdPreselection()
-        );
+                resultat.getIdSelection(),
+                resultat.getDateSelection(),
+                resultat.getStatutSelection(),
+                resultat.getIdPreselection());
     }
 }

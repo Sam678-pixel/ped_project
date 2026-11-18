@@ -20,8 +20,11 @@ public final class MiseEnStageGateways {
         @Override public MiseEnStage sauvegarder(MiseEnStage m) { return delegate.sauvegarder(m); }
         @Override public Optional<MiseEnStage> trouverParId(String id) { return delegate.trouverParId(id); }
         @Override public List<MiseEnStage> trouverToutes() { return delegate.trouverToutes(); }
+        @Override public long compterStagesEnCours() { return delegate.compterStagesEnCours(); }
         @Override public Optional trouverParSelection(String id) { return delegate.trouverParSelection(id); }
         @Override public List<MiseEnStage> trouverParEntreprise(String id) { return delegate.trouverParEntreprise(id); }
+        @Override public List<MiseEnStage> trouverParDiplome(String id) { return delegate.trouverParDiplome(id); }
+        @Override public Optional<MiseEnStage> trouverStageActifParDiplome(String id) { return delegate.trouverStageActifParDiplome(id); }
         @Override public boolean existeParId(String id) { return delegate.existeParId(id); }
         @Override public boolean existeParSelection(String id) { return delegate.existeParSelection(id); }
         @Override public void supprimer(String id) { delegate.supprimer(id); }
@@ -35,6 +38,7 @@ public final class MiseEnStageGateways {
         @Override public Decrochage sauvegarder(Decrochage d) { return delegate.sauvegarder(d); }
         @Override public Optional<Decrochage> trouverParId(String id) { return delegate.trouverParId(id); }
         @Override public List<Decrochage> trouverTous() { return delegate.trouverTous(); }
+        @Override public long compterDecrochages() { return delegate.compterDecrochages(); }
         @Override public Optional<Decrochage> trouverParMiseEnStage(String id) { return delegate.trouverParMiseEnStage(id); }
         @Override public boolean existeParId(String id) { return delegate.existeParId(id); }
         @Override public boolean existeParMiseEnStage(String id) { return delegate.existeParMiseEnStage(id); }

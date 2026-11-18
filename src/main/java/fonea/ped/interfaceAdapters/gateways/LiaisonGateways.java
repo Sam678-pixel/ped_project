@@ -93,6 +93,11 @@ public final class LiaisonGateways {
         }
 
         @Override
+        public void supprimerParOffre(String idOffre) {
+            delegate.supprimerParOffre(idOffre);
+        }
+
+        @Override
         public String prochainId() {
             return delegate.prochainId();
         }
@@ -115,6 +120,11 @@ public final class LiaisonGateways {
         @Override
         public List<OffreCompetence> trouverParOffre(String idOffre) {
             return delegate.trouverParOffre(idOffre);
+        }
+
+        @Override
+        public void supprimerParOffre(String idOffre) {
+            delegate.supprimerParOffre(idOffre);
         }
 
         @Override
@@ -143,6 +153,11 @@ public final class LiaisonGateways {
         }
 
         @Override
+        public void supprimerParOffre(String idOffre) {
+            delegate.supprimerParOffre(idOffre);
+        }
+
+        @Override
         public String prochainId() {
             return delegate.prochainId();
         }
@@ -165,6 +180,11 @@ public final class LiaisonGateways {
         @Override
         public List<OffreQualification> trouverParOffre(String idOffre) {
             return delegate.trouverParOffre(idOffre);
+        }
+
+        @Override
+        public void supprimerParOffre(String idOffre) {
+            delegate.supprimerParOffre(idOffre);
         }
 
         @Override

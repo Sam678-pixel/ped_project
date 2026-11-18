@@ -13,14 +13,18 @@ import java.util.*;
 public class JdbcContratRepository implements ContratRepository,ContratInsertionRepository  {
 
     private static final String SQL_SAVE = """
-        INSERT INTO Contrat (idContrat, dateDebut, dateFin, Salaire, idTypeContrat, idInsertion)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO Contrat (idContrat, dateDebut, dateFin, Salaire, idTypeContrat, idInsertion,
+            statutContrat, dateReponse, motifRefus)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
             dateDebut = VALUES(dateDebut),
             dateFin = VALUES(dateFin),
             Salaire = VALUES(Salaire),
             idTypeContrat = VALUES(idTypeContrat),
-            idInsertion = VALUES(idInsertion)
+            idInsertion = VALUES(idInsertion),
+            statutContrat = VALUES(statutContrat),
+            dateReponse = VALUES(dateReponse),
+            motifRefus = VALUES(motifRefus)
         """;
     private static final String SQL_FIND_ID = "SELECT * FROM Contrat WHERE idContrat = ?";
     private static final String SQL_FIND_ALL = "SELECT * FROM Contrat ORDER BY dateDebut DESC";
@@ -38,6 +42,10 @@ public class JdbcContratRepository implements ContratRepository,ContratInsertion
             if (c.getSalaire() != null) ps.setDouble(4, c.getSalaire()); else ps.setNull(4, Types.DECIMAL);
             ps.setString(5, c.getIdTypeContrat());
             ps.setString(6, c.getIdInsertion());
+            ps.setString(7, c.getStatut() != null ? c.getStatut().name() : null);
+            if (c.getDateReponse() != null) ps.setDate(8, Date.valueOf(c.getDateReponse()));
+            else ps.setNull(8, Types.DATE);
+            ps.setString(9, c.getMotifRefus());
             ps.executeUpdate();
             return c;
         } catch (SQLException e) { throw new RuntimeException("JDBC Contrat save", e); }

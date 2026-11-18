@@ -2,21 +2,25 @@ package fonea.ped.useCase.useCaseDiplome.useCase.postuler;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import fonea.ped.domain.Offres.OffresStages;
 import fonea.ped.domain.Offres.Publication;
-import fonea.ped.domain.Offres.StatutOffre;
 import fonea.ped.domain.exceptions.AucunDocumentFourniException;
 import fonea.ped.domain.exceptions.CandidatureDejaExistanteException;
 import fonea.ped.domain.exceptions.DelaiPostulationDepasseException;
 import fonea.ped.domain.exceptions.DiplomeIntrouvableException;
-import fonea.ped.domain.exceptions.DocumentsIncompletsException;
+import fonea.ped.domain.exceptions.DocumentInvalideException;
+import fonea.ped.domain.exceptions.DocumentIntrouvableException;
 import fonea.ped.domain.exceptions.OffreIntrouvableException;
 import fonea.ped.domain.exceptions.OffreNonPublieeException;
+import fonea.ped.domain.exceptions.TypeDocumentIntrouvableException;
 import fonea.ped.domain.recrutement.Candidature;
 import fonea.ped.domain.recrutement.CandidatureDocument;
 import fonea.ped.domain.recrutement.Document;
@@ -27,6 +31,7 @@ import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureDocumentRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.DocumentRepository;
+import fonea.ped.useCase.useCaseRecrutement.ports.TypeDocumentRepository;
 
 /**
  * Cas d'usage « postuler ».
@@ -35,10 +40,10 @@ import fonea.ped.useCase.useCaseRecrutement.ports.DocumentRepository;
  * <ul>
  *   <li>la candidature est <b>créée</b> par ce use case (avant, il exigeait une
  *       candidature préexistante qu'aucun autre use case ne créait) ;</li>
- *   <li>les documents sont réellement persistés puis rattachés à la
- *       candidature via {@code piece_a_joindre} (avant, ils étaient ignorés) ;</li>
- *   <li>les contrôles portent sur les documents de la requête, pas sur ceux
- *       d'une candidature fantôme.</li>
+ *   <li>les documents sont téléversés au préalable et rattachés à la
+ *       candidature via {@code piece_a_joindre} ;</li>
+ *   <li>les contrôles portent sur les documents réellement stockés, pas sur un
+ *       chemin fourni par le client.</li>
  * </ul>
  */
 @Service
@@ -51,19 +56,22 @@ public class PostulerUseCase {
     private final DiplomeRepository diplomeRepository;
     private final DocumentRepository documentRepository;
     private final CandidatureDocumentRepository candidatureDocumentRepository;
+    private final TypeDocumentRepository typeDocumentRepository;
 
     public PostulerUseCase(CandidatureRepository candidatureRepository,
                            OffreRepository offreRepository,
                            PublicationRepository publicationRepository,
                            DiplomeRepository diplomeRepository,
                            DocumentRepository documentRepository,
-                           CandidatureDocumentRepository candidatureDocumentRepository) {
+                           CandidatureDocumentRepository candidatureDocumentRepository,
+                           TypeDocumentRepository typeDocumentRepository) {
         this.candidatureRepository = candidatureRepository;
         this.offreRepository = offreRepository;
         this.publicationRepository = publicationRepository;
         this.diplomeRepository = diplomeRepository;
         this.documentRepository = documentRepository;
         this.candidatureDocumentRepository = candidatureDocumentRepository;
+        this.typeDocumentRepository = typeDocumentRepository;
     }
 
     public PostulerResponse executer(PostulerRequest request) {
@@ -77,9 +85,15 @@ public class PostulerUseCase {
         OffresStages offre = offreRepository.trouverParId(request.getIdOffre())
                 .orElseThrow(() -> new OffreIntrouvableException(request.getIdOffre()));
 
-        // 3. Vérifier le statut de l'offre
-        if (offre.getStatutOffre() != StatutOffre.PUBLIEE) {
+        // 3. Vérifier que l'offre accepte les candidatures : Publiee et
+        //    Suspendue, tant que la date de clôture n'est pas atteinte (RG-10, RG-18).
+        LocalDate aujourdHui = LocalDate.now();
+        if (!offre.estPublique()) {
             throw new OffreNonPublieeException(offre.getIdOffre(), offre.getStatutOffre().name());
+        }
+        if (!offre.estOuverteAuxCandidatures(aujourdHui)) {
+            throw new DelaiPostulationDepasseException(
+                    offre.getIdOffre(), offre.getDateCloture());
         }
 
         // 4. Vérifier la publication active + délai
@@ -99,26 +113,19 @@ public class PostulerUseCase {
                     request.getIdDiplome(), offre.getIdOffre());
         }
 
-        // 6. Vérifier les documents fournis
-        List<Document> documents = request.getDocuments();
-        if (documents == null || documents.isEmpty()) {
-            throw new AucunDocumentFourniException();
-        }
-        List<Document> documentsEnregistres = persisterDocuments(documents, request.getIdDiplome());
+        // 6. Vérifier les documents téléversés et les rattacher au diplômé
+        List<Document> documentsEnregistres = resoudreDocuments(
+                request.getIdDocuments(), request.getIdDiplome());
 
         // 7. Créer la candidature
         Candidature candidature = new Candidature(
                 candidatureRepository.prochainId(),
-                LocalDate.now(),
-                StatutCandidature.EN_COURS,
+                null,
+                StatutCandidature.EN_ATTENTE,
                 request.getIdDiplome(),
                 publication.getIdPublication(),
                 documentsEnregistres
         );
-
-        if (!candidature.sontDocumentsComplets()) {
-            throw new DocumentsIncompletsException();
-        }
 
         candidature.deposer();
         candidatureRepository.sauvegarder(candidature);
@@ -140,21 +147,37 @@ public class PostulerUseCase {
         );
     }
 
-    private List<Document> persisterDocuments(List<Document> documents, String idDiplome) {
-        List<Document> resultat = new ArrayList<>(documents.size());
-        for (Document fourni : documents) {
-            if (fourni == null || fourni.getCheminFichier() == null || fourni.getCheminFichier().isBlank()) {
-                throw new AucunDocumentFourniException();
+    private List<Document> resoudreDocuments(List<String> idDocuments, String idDiplome) {
+        if (idDocuments == null || idDocuments.isEmpty()) {
+            throw new AucunDocumentFourniException();
+        }
+
+        List<Document> resultat = new ArrayList<>(idDocuments.size());
+        Set<String> types = new HashSet<>();
+        for (String idDocument : idDocuments) {
+            if (idDocument == null || idDocument.isBlank()) {
+                throw new DocumentInvalideException(
+                        "Chaque document doit être téléversé avant le dépôt de la candidature.");
             }
-            String idDocument = (fourni.getIdDocument() == null || fourni.getIdDocument().isBlank())
-                    ? documentRepository.prochainId()
-                    : fourni.getIdDocument();
-            Document document = new Document(
-                    idDocument,
-                    fourni.getCheminFichier(),
-                    idDiplome,
-                    fourni.getIdTypeDocument());
-            documentRepository.sauvegarder(document);
+
+            Document document = documentRepository.trouverParId(idDocument)
+                    .orElseThrow(() -> new DocumentIntrouvableException(idDocument));
+
+            if (!idDiplome.equals(document.getIdDiplome())) {
+                throw new DocumentInvalideException(
+                        "Le document " + document.getIdDocument()
+                                + " n'appartient pas au diplômé " + idDiplome + ".");
+            }
+            if (document.getIdTypeDocument() == null
+                    || !typeDocumentRepository.existeParId(document.getIdTypeDocument())) {
+                throw new TypeDocumentIntrouvableException(document.getIdTypeDocument());
+            }
+
+            String type = document.getIdTypeDocument().trim().toUpperCase(Locale.ROOT);
+            if (!types.add(type)) {
+                throw new DocumentInvalideException(
+                        "Un seul document est autorisé par type : " + type + ".");
+            }
             resultat.add(document);
         }
         return resultat;

@@ -14,70 +14,83 @@ import fonea.ped.domain.insertion.StatutContrat;
 import fonea.ped.useCase.useCaseInsertion.ports.ContratRepository;
 import fonea.ped.useCase.useCaseInsertion.ports.InsertionRepository;
 import fonea.ped.useCase.useCaseInsertion.ports.TypeContratRepository;
+import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Cas d'usage « insérer » : l'entreprise propose un contrat de travail au
+ * diplômé à la fin du stage (RG-50, RG-51).
+ *
+ * <p>L'insertion résulte d'une mise en stage {@code TERMINEE} et ne porte
+ * qu'un seul contrat. Le contrat naît {@code EN_ATTENTE} : c'est le diplômé
+ * qui l'accepte ou le refuse (RG-52).</p>
+ */
 @Service
 @Transactional
 public class InsererUseCase {
-	private final MiseEnStageRepository miseEnStageRepository;
+
+    private final MiseEnStageRepository miseEnStageRepository;
     private final InsertionRepository insertionRepository;
     private final ContratRepository contratRepository;
     private final TypeContratRepository typeContratRepository;
     private final PosteRepository posteRepository;
+    private final NotificationsRecrutement notifications;
 
     public InsererUseCase(MiseEnStageRepository miseEnStageRepository,
                           InsertionRepository insertionRepository,
                           ContratRepository contratRepository,
                           TypeContratRepository typeContratRepository,
-                          PosteRepository posteRepository) {
+                          PosteRepository posteRepository,
+                          NotificationsRecrutement notifications) {
         this.miseEnStageRepository = miseEnStageRepository;
         this.insertionRepository = insertionRepository;
         this.contratRepository = contratRepository;
         this.typeContratRepository = typeContratRepository;
         this.posteRepository = posteRepository;
+        this.notifications = notifications;
     }
 
     public InsererResponse executer(InsererRequest request) {
 
-        // 1. Vérifier l'existence de la mise en stage
+        // 1. Vérifier l'existence de la mise en stage.
         MiseEnStage miseEnStage = miseEnStageRepository.trouverParId(request.getIdMiseStage())
                 .orElseThrow(() -> new MiseEnStageIntrouvableException(request.getIdMiseStage()));
 
-        // 2. Vérifier que la mise en stage est TERMINEE
-        if (miseEnStage.getStatutStage() != StatutStage.TERMINE) {
+        // 2. L'insertion résulte d'une mise en stage terminée (RG-50).
+        if (miseEnStage.getStatutStage() != StatutStage.TERMINEE) {
             throw new InsertionImpossibleException(
                     miseEnStage.getIdMiseStage(),
                     miseEnStage.getStatutStage().name());
         }
 
-        // 3. Vérifier qu'aucune insertion n'existe déjà
+        // 3. Une seule insertion — donc un seul contrat — par mise en stage.
         if (insertionRepository.existeParMiseEnStage(miseEnStage.getIdMiseStage())) {
             throw new InsertionDejaExistanteException(miseEnStage.getIdMiseStage());
         }
 
-        // 4. Vérifier le poste
+        // 4. Vérifier le poste.
         if (!posteRepository.existeParId(request.getIdPoste())) {
             throw new PosteIntrouvableException(request.getIdPoste());
         }
 
-        // 5. Vérifier le type de contrat
+        // 5. Vérifier le type de contrat.
         if (!typeContratRepository.existeParId(request.getIdTypeContrat())) {
             throw new TypeContratIntrouvableException(request.getIdTypeContrat());
         }
 
-        // 6. Vérifier la date d'embauche
+        // 6. Vérifier la date d'embauche.
         if (request.getDateEmbauche() == null) {
             throw new DateEmbaucheInvalideException("La date d'embauche est obligatoire.");
         }
 
-        // 7. Vérifier le salaire
+        // 7. Vérifier le salaire.
         if (request.getSalaire() == null || request.getSalaire() <= 0) {
             throw new SalaireInvalideException("Le salaire doit être strictement positif.");
         }
 
-        // 8. Vérifier les dates du contrat
+        // 8. Vérifier les dates du contrat.
         if (request.getDateDebutContrat() == null) {
             throw new DatesContratInvalidesException("La date de début du contrat est obligatoire.");
         }
@@ -87,7 +100,7 @@ public class InsererUseCase {
                     "La date de fin du contrat doit être postérieure ou égale à la date de début.");
         }
 
-        // 9. Création de l'insertion
+        // 9. Création de l'insertion.
         String idInsertion = insertionRepository.prochainId();
         Insertion insertion = new Insertion(
                 idInsertion,
@@ -97,7 +110,7 @@ public class InsererUseCase {
         );
         insertionRepository.sauvegarder(insertion);
 
-        // 10. Création du contrat associé
+        // 10. Création du contrat associé, en attente de la réponse du diplômé.
         String idContrat = contratRepository.prochainId();
         Contrat contrat = new Contrat(
                 idContrat,
@@ -105,12 +118,21 @@ public class InsererUseCase {
                 request.getDateFinContrat(),
                 request.getSalaire(),
                 request.getIdTypeContrat(),
-                insertion.getIdInsertion()
+                insertion.getIdInsertion(),
+                StatutContrat.EN_ATTENTE
         );
-
         contratRepository.sauvegarder(contrat);
 
-        // 11. Réponse
+        // 11. Tant que le diplômé n'a pas accepté, le stage reste sans insertion.
+        miseEnStage.marquerSansInsertion(true);
+        miseEnStageRepository.sauvegarder(miseEnStage);
+
+        // 12. Le diplômé est informé du contrat qui lui est proposé.
+        notifications.notifierCandidatDeSelection(
+                miseEnStage.getIdSelection(),
+                NotificationsRecrutement.CONTRAT_PROPOSE,
+                "Un contrat de travail vous est proposé à l'issue de votre stage.");
+
         return new InsererResponse(
                 insertion.getIdInsertion(),
                 insertion.getDateEmbauche(),
@@ -122,18 +144,6 @@ public class InsererUseCase {
                 contrat.getDateFin(),
                 contrat.getSalaire(),
                 contrat.getStatut()
-                /*
-                 * String idInsertion,
-                           LocalDate dateEmbauche,
-                           String idPoste,
-                           String idTypeContrat,
-                           String idMiseStage,
-                           String idContrat,
-                           LocalDate dateDebutContrat,
-                           LocalDate dateFinContrat,
-                           Double salaire,
-                           StatutContrat statutContrat)
-                 */
         );
     }
 }

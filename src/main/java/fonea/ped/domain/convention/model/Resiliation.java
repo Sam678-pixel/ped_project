@@ -10,29 +10,36 @@ public class Resiliation {
     private String initiateur;
     private String idConvention;
     private MotifResiliation motifResiliation;
+    private String precision;
 
     public Resiliation(String idResiliation, LocalDate dateResiliation,
-                       String initiateur, String idConvention,MotifResiliation motifResiliation) {
+                       String initiateur, String idConvention,
+                       MotifResiliation motifResiliation, String precision) {
         this.idResiliation = idResiliation;
         this.dateResiliation = dateResiliation;
         this.initiateur = initiateur;
         this.idConvention = idConvention;
-        this.motifResiliation= motifResiliation;
+        this.motifResiliation = motifResiliation;
+        this.precision = precision;
     }
 
-    public Resiliation(String idResiliation2, LocalDate dateResiliation2, String initiateur2, String idConvention2) {
-    	this.idResiliation= idResiliation2;
-    	this.dateResiliation=dateResiliation2;
-    	this.initiateur= initiateur2;
-    	this.idConvention= idConvention2;
-    	
-		// TODO Auto-generated constructor stub
-	}
+    public Resiliation(String idResiliation, LocalDate dateResiliation,
+                       String initiateur, String idConvention,
+                       MotifResiliation motifResiliation) {
+        this(idResiliation, dateResiliation, initiateur, idConvention, motifResiliation, null);
+    }
 
-	public String getIdResiliation() { return idResiliation; }
+    public Resiliation(String idResiliation, LocalDate dateResiliation,
+                       String initiateur, String idConvention) {
+        this(idResiliation, dateResiliation, initiateur, idConvention, null, null);
+    }
+
+    public String getIdResiliation() { return idResiliation; }
     public LocalDate getDateResiliation() { return dateResiliation; }
     public String getInitiateur() { return initiateur; }
     public String getIdConvention() { return idConvention; }
+    public MotifResiliation getMotifResiliation() { return motifResiliation; }
+    public String getPrecision() { return precision; }
 
     @Override public boolean equals(Object o) {
         if (this == o) return true;
@@ -46,9 +53,4 @@ public class Resiliation {
                 "', dateResiliation=" + dateResiliation +
                 "', initiateur='" + initiateur + "'}";
     }
-
-	public MotifResiliation getMotifResiliation() {
-		
-		return motifResiliation;
-	}
 }

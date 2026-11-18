@@ -12,9 +12,10 @@ import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
 /**
  * Cas d'usage « le FONEA valide la convention signée par l'entreprise ».
  *
- * <p>Ce cas d'usage manquait : les conventions restaient en {@code BROUILLON}
- * pour toujours, or {@code CreerOffreUseCase} exige une convention
- * {@code ACTIVE}. Tout le flux était donc bloqué dès la première étape.</p>
+ * <p>Une convention est {@code ACTIVE} dès son enregistrement (RG-02) et il
+ * n'existe plus de statut suspendu (section 1.3). Ce cas d'usage est donc
+ * idempotent : il ne fait rien sur une convention déjà active et refuse une
+ * convention résiliée.</p>
  */
 @Service
 @Transactional

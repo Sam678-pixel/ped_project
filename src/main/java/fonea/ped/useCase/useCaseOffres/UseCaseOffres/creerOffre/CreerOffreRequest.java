@@ -1,5 +1,6 @@
 package fonea.ped.useCase.useCaseOffres.UseCaseOffres.creerOffre;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class CreerOffreRequest {
@@ -9,6 +10,7 @@ public class CreerOffreRequest {
     private final String villeStage;
     private final Integer duree;
     private final Integer nbrePlaces;
+    private final LocalDate dateCloture;
 
     // Références obligatoires
     private final String idConvention;
@@ -16,14 +18,16 @@ public class CreerOffreRequest {
     private final String idPoste;
     private final String idMetier;
     private final String idSecteur;
+    /** Conservé pour compatibilité ; l'entreprise est déduite de la convention. */
     private final String idEntreprise;
 
-    // Références multiples
+    // Références multiples (facultatives)
     private final List<String> idsCompetences;
     private final List<String> idsCriteres;
     private final List<String> idsPrerequis;
     private final List<String> idsQualifications;
 
+    /** Constructeur historique (sans date de clôture) conservé pour les appels existants. */
     public CreerOffreRequest(String intitule,
                              String description,
                              String villeStage,
@@ -39,11 +43,33 @@ public class CreerOffreRequest {
                              List<String> idsCriteres,
                              List<String> idsPrerequis,
                              List<String> idsQualifications) {
+        this(intitule, description, villeStage, duree, nbrePlaces, null,
+                idConvention, idDomaine, idPoste, idMetier, idSecteur, idEntreprise,
+                idsCompetences, idsCriteres, idsPrerequis, idsQualifications);
+    }
+
+    public CreerOffreRequest(String intitule,
+                             String description,
+                             String villeStage,
+                             Integer duree,
+                             Integer nbrePlaces,
+                             LocalDate dateCloture,
+                             String idConvention,
+                             String idDomaine,
+                             String idPoste,
+                             String idMetier,
+                             String idSecteur,
+                             String idEntreprise,
+                             List<String> idsCompetences,
+                             List<String> idsCriteres,
+                             List<String> idsPrerequis,
+                             List<String> idsQualifications) {
         this.intitule = intitule;
         this.description = description;
         this.villeStage = villeStage;
         this.duree = duree;
         this.nbrePlaces = nbrePlaces;
+        this.dateCloture = dateCloture;
         this.idConvention = idConvention;
         this.idDomaine = idDomaine;
         this.idPoste = idPoste;
@@ -61,6 +87,7 @@ public class CreerOffreRequest {
     public String getVilleStage() { return villeStage; }
     public Integer getDuree() { return duree; }
     public Integer getNbrePlaces() { return nbrePlaces; }
+    public LocalDate getDateCloture() { return dateCloture; }
     public String getIdConvention() { return idConvention; }
     public String getIdDomaine() { return idDomaine; }
     public String getIdPoste() { return idPoste; }

@@ -2,11 +2,18 @@ package fonea.ped.infrastructure.persistence.mappers;
 
 import fonea.ped.domain.recrutement.Candidature;
 import fonea.ped.domain.recrutement.Document;
+import fonea.ped.domain.recrutement.Entretien;
+import fonea.ped.domain.recrutement.PhaseCandidature;
 import fonea.ped.domain.recrutement.Preselection;
 import fonea.ped.domain.recrutement.Selection;
 import fonea.ped.domain.recrutement.StatutCandidature;
+import fonea.ped.domain.recrutement.StatutEntretien;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -31,6 +38,7 @@ public class RecrutementRowMappers {
 
     public static final RowMapper<Candidature> CANDIDATURE = rs -> {
         String statut = rs.getString("StatutCandidature");
+        String phase = rs.getString("phaseAnnulation");
 
         return new Candidature(
                 rs.getString("idCandidature"),
@@ -38,7 +46,14 @@ public class RecrutementRowMappers {
                 statut != null ? StatutCandidature.valueOf(statut) : null,
                 rs.getString("idDiplomé"),
                 rs.getString("idPublication"),
-                List.of()
+                List.of(),
+                rs.getString("idAuteurAnnulation"),
+                dateTime(rs, "dateAnnulation"),
+                rs.getString("motifAnnulation"),
+                phase != null && !phase.isBlank() ? PhaseCandidature.valueOf(phase) : null,
+                rs.getString("idAuteurRejet"),
+                dateTime(rs, "dateRejet"),
+                rs.getString("motifRejet")
         );
     };
 
@@ -50,7 +65,10 @@ public class RecrutementRowMappers {
                 rs.getObject("datePreselection", LocalDate.class),
                 statut != null ? StatutCandidature.valueOf(statut) : null,
                 rs.getString("idAgent"),
-                rs.getString("idCandidature")
+                rs.getString("idCandidature"),
+                rs.getString("idLot"),
+                rs.getObject("dateValidation", LocalDate.class),
+                rs.getObject("dateFinValidite", LocalDate.class)
         );
     };
 
@@ -61,7 +79,28 @@ public class RecrutementRowMappers {
                 rs.getString("idSelection"),
                 rs.getObject("dateSelection", LocalDate.class),
                 statut != null ? StatutCandidature.valueOf(statut) : null,
-                rs.getString("idPreselection")
+                rs.getString("idPreselection"),
+                rs.getString("idAuteurAnnulation"),
+                dateTime(rs, "dateAnnulation"),
+                rs.getString("motifAnnulation")
         );
     };
+
+    public static final RowMapper<Entretien> ENTRETIEN = rs -> {
+        String statut = rs.getString("statut");
+
+        return new Entretien(
+                rs.getString("idEntretien"),
+                dateTime(rs, "dateHeure"),
+                statut != null ? StatutEntretien.valueOf(statut) : null,
+                rs.getString("idSelection"),
+                rs.getString("idAuteur"),
+                rs.getString("motif")
+        );
+    };
+
+    private static LocalDateTime dateTime(ResultSet rs, String colonne) throws SQLException {
+        Timestamp timestamp = rs.getTimestamp(colonne);
+        return timestamp != null ? timestamp.toLocalDateTime() : null;
+    }
 }

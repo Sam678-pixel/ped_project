@@ -1,19 +1,33 @@
 package fonea.ped.interfaceAdapters.controllers;
 
+import java.io.IOException;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
+import fonea.ped.domain.Offres.OffreImage;
 import fonea.ped.domain.Offres.OffresStages;
+import fonea.ped.domain.Offres.Publication;
 import fonea.ped.domain.Offres.StatutOffre;
+import fonea.ped.domain.exceptions.ImageOffreIntrouvableException;
 import fonea.ped.domain.exceptions.OffreIntrouvableException;
+import fonea.ped.domain.recrutement.Candidature;
 import fonea.ped.infrastructure.securite.AgentFoneaCourant;
 import fonea.ped.infrastructure.securite.UtilisateurCourant;
 import fonea.ped.interfaceAdapters.controllers.dto.ApiDtos;
@@ -21,92 +35,148 @@ import fonea.ped.useCase.useCaseMiseEnStage.service.ChaineRecrutement;
 import fonea.ped.useCase.useCaseOffres.UseCaseOffres.creerOffre.CreerOffreRequest;
 import fonea.ped.useCase.useCaseOffres.UseCaseOffres.creerOffre.CreerOffreResponse;
 import fonea.ped.useCase.useCaseOffres.UseCaseOffres.creerOffre.CreerOffreUseCase;
-import fonea.ped.useCase.useCaseOffres.UseCaseOffres.publierOffre.PublierOffreRequest;
-import fonea.ped.useCase.useCaseOffres.UseCaseOffres.publierOffre.PublierOffreResponse;
-import fonea.ped.useCase.useCaseOffres.UseCaseOffres.publierOffre.PublierOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.images.AjouterImageOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.images.SupprimerImageOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.modifierOffre.ModifierOffreRequest;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.modifierOffre.ModifierOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.retirerOffre.RetirerOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.service.ServiceClotureOffres;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.soumettreOffre.SoumettreOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.supprimerOffre.SupprimerOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.suspendreOffre.SuspendreOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.validerOffre.ValiderOffreRequest;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.validerOffre.ValiderOffreResponse;
+import fonea.ped.useCase.useCaseOffres.UseCaseOffres.validerOffre.ValiderOffreUseCase;
+import fonea.ped.useCase.useCaseOffres.ports.OffreImageRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
+import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
+import fonea.ped.useCase.useCaseOffres.ports.StockageImage;
+import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
 
 /**
  * API des offres de stage.
  *
- * <p>Séparation volontaire des responsabilités : l'entreprise <b>crée</b> une
- * offre (brouillon), le FONEA la <b>publie</b>. Sans cette séparation, une
- * entreprise pouvait publier elle-même une offre sans contrôle.</p>
+ * <p>Le workflow suit ped1.md : création par un agent publication (Brouillon),
+ * soumission, validation par le Directeur de la Publication, suspension,
+ * retrait et clôture automatique. La visibilité est filtrée selon RG-14.</p>
  */
 @RestController
 @RequestMapping("/api/offres")
 public class OffreController {
 
     private final CreerOffreUseCase creerOffreUseCase;
-    private final PublierOffreUseCase publierOffreUseCase;
+    private final ModifierOffreUseCase modifierOffreUseCase;
+    private final SoumettreOffreUseCase soumettreOffreUseCase;
+    private final ValiderOffreUseCase validerOffreUseCase;
+    private final SuspendreOffreUseCase suspendreOffreUseCase;
+    private final RetirerOffreUseCase retirerOffreUseCase;
+    private final SupprimerOffreUseCase supprimerOffreUseCase;
+    private final AjouterImageOffreUseCase ajouterImageOffreUseCase;
+    private final SupprimerImageOffreUseCase supprimerImageOffreUseCase;
+    private final ServiceClotureOffres serviceClotureOffres;
+
     private final OffreRepository offreRepository;
+    private final OffreImageRepository offreImageRepository;
+    private final PublicationRepository publicationRepository;
+    private final CandidatureRepository candidatureRepository;
+    private final StockageImage stockageImage;
+
     private final ChaineRecrutement chaineRecrutement;
     private final AgentFoneaCourant agentFoneaCourant;
     private final UtilisateurCourant utilisateurCourant;
 
     public OffreController(CreerOffreUseCase creerOffreUseCase,
-                           PublierOffreUseCase publierOffreUseCase,
+                           ModifierOffreUseCase modifierOffreUseCase,
+                           SoumettreOffreUseCase soumettreOffreUseCase,
+                           ValiderOffreUseCase validerOffreUseCase,
+                           SuspendreOffreUseCase suspendreOffreUseCase,
+                           RetirerOffreUseCase retirerOffreUseCase,
+                           SupprimerOffreUseCase supprimerOffreUseCase,
+                           AjouterImageOffreUseCase ajouterImageOffreUseCase,
+                           SupprimerImageOffreUseCase supprimerImageOffreUseCase,
+                           ServiceClotureOffres serviceClotureOffres,
                            OffreRepository offreRepository,
+                           OffreImageRepository offreImageRepository,
+                           PublicationRepository publicationRepository,
+                           CandidatureRepository candidatureRepository,
+                           StockageImage stockageImage,
                            ChaineRecrutement chaineRecrutement,
                            AgentFoneaCourant agentFoneaCourant,
                            UtilisateurCourant utilisateurCourant) {
         this.creerOffreUseCase = creerOffreUseCase;
-        this.publierOffreUseCase = publierOffreUseCase;
+        this.modifierOffreUseCase = modifierOffreUseCase;
+        this.soumettreOffreUseCase = soumettreOffreUseCase;
+        this.validerOffreUseCase = validerOffreUseCase;
+        this.suspendreOffreUseCase = suspendreOffreUseCase;
+        this.retirerOffreUseCase = retirerOffreUseCase;
+        this.supprimerOffreUseCase = supprimerOffreUseCase;
+        this.ajouterImageOffreUseCase = ajouterImageOffreUseCase;
+        this.supprimerImageOffreUseCase = supprimerImageOffreUseCase;
+        this.serviceClotureOffres = serviceClotureOffres;
         this.offreRepository = offreRepository;
+        this.offreImageRepository = offreImageRepository;
+        this.publicationRepository = publicationRepository;
+        this.candidatureRepository = candidatureRepository;
+        this.stockageImage = stockageImage;
         this.chaineRecrutement = chaineRecrutement;
         this.agentFoneaCourant = agentFoneaCourant;
         this.utilisateurCourant = utilisateurCourant;
     }
 
+    // ==================== Consultation ====================
+
     @GetMapping
-    @PreAuthorize("hasAuthority('PERM_OFFRE_LIRE')")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_CONSULTER')")
     public List<ApiDtos.OffreVue> lister() {
-        List<OffresStages> offres;
-        if (utilisateurCourant.voitTout()) {
-            offres = offreRepository.trouverToutes();
-        } else if (utilisateurCourant.aRole("ENTREPRISE")) {
-            String idEntreprise = utilisateurCourant.idEntrepriseObligatoire();
-            offres = offreRepository.trouverToutes().stream()
-                    .filter(offre -> chaineRecrutement.entrepriseDeLOffre(offre.getIdOffre())
-                            .map(idEntreprise::equals)
-                            .orElse(false))
-                    .toList();
-        } else {
-            // Un diplômé ne voit que les offres effectivement publiées.
-            offres = offreRepository.offrePubliees();
-        }
-        return offres.stream().map(OffreController::vue).toList();
+        return offreRepository.trouverToutes().stream()
+                .map(serviceClotureOffres::cloturerSiEcheance)
+                .filter(this::estVisible)
+                .sorted(Comparator.comparing(OffresStages::getIntitule,
+                        Comparator.nullsLast(String::compareToIgnoreCase)))
+                .map(OffreController::vue)
+                .toList();
     }
 
     @GetMapping("/{idOffre}")
-    @PreAuthorize("hasAuthority('PERM_OFFRE_LIRE')")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_CONSULTER')")
     public ApiDtos.OffreVue consulter(@PathVariable String idOffre) {
-        OffresStages offre = offreRepository.trouverParId(idOffre)
-                .orElseThrow(() -> new OffreIntrouvableException(idOffre));
-
-        if (!utilisateurCourant.voitTout()) {
-            if (utilisateurCourant.aRole("ENTREPRISE")) {
-                String proprietaire = chaineRecrutement.entrepriseDeLOffre(idOffre)
-                        .orElseThrow(() -> new IllegalStateException(
-                                "Impossible de déterminer l'entreprise de l'offre "
-                                        + idOffre + "."));
-                utilisateurCourant.exigerEntreprise(proprietaire);
-            } else if (offre.getStatutOffre() != StatutOffre.PUBLIEE) {
-                throw new AccessDeniedException("Cette offre n'est pas publiée.");
-            }
-        }
-        return vue(offre);
+        return vue(chargerVisible(idOffre));
     }
+
+    // ==================== Cycle de vie ====================
 
     @PostMapping
     @PreAuthorize("hasAuthority('PERM_OFFRE_CREER')")
     public CreerOffreResponse creer(@RequestBody ApiDtos.CreerOffre corps) {
-        String idEntreprise = corps.idEntreprise() != null
-                ? corps.idEntreprise()
-                : utilisateurCourant.idEntrepriseObligatoire();
-        utilisateurCourant.exigerEntreprise(idEntreprise);
-
         CreerOffreRequest requete = new CreerOffreRequest(
+                corps.intitule(),
+                corps.description(),
+                corps.villeStage(),
+                corps.duree(),
+                corps.nbrePlaces(),
+                corps.dateCloture(),
+                corps.idConvention(),
+                corps.idDomaine(),
+                corps.idPoste(),
+                corps.idMetier(),
+                corps.idSecteur(),
+                corps.idEntreprise(),
+                corps.idsCompetences(),
+                corps.idsCriteres(),
+                corps.idsPrerequis(),
+                corps.idsQualifications());
+
+        return creerOffreUseCase.executer(requete, utilisateurCourant.id());
+    }
+
+    @PutMapping("/{idOffre}")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_MODIFIER')")
+    public ApiDtos.OffreVue modifier(@PathVariable String idOffre,
+                                     @RequestBody ApiDtos.ModifierOffre corps) {
+        chargerVisible(idOffre);
+        ModifierOffreRequest requete = new ModifierOffreRequest(
+                idOffre,
+                corps.version(),
                 corps.intitule(),
                 corps.description(),
                 corps.villeStage(),
@@ -115,26 +185,185 @@ public class OffreController {
                 corps.idConvention(),
                 corps.idDomaine(),
                 corps.idPoste(),
-                corps.idMetier(),
-                corps.idSecteur(),
-                idEntreprise,
+                corps.dateCloture(),
                 corps.idsCompetences(),
                 corps.idsCriteres(),
                 corps.idsPrerequis(),
                 corps.idsQualifications());
-
-        return creerOffreUseCase.executer(requete);
+        return vue(modifierOffreUseCase.executer(requete, utilisateurCourant.id()));
     }
 
-    @PostMapping("/{idOffre}/publier")
-    @PreAuthorize("hasAuthority('PERM_OFFRE_PUBLIER')")
-    public PublierOffreResponse publier(@PathVariable String idOffre,
-                                        @RequestBody ApiDtos.PublierOffre corps) {
-        String idAgent = agentFoneaCourant.idObligatoire();
+    @PostMapping("/{idOffre}/soumettre")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_SOUMETTRE')")
+    public ApiDtos.OffreVue soumettre(@PathVariable String idOffre,
+                                      @RequestBody ApiDtos.ActionOffre corps) {
+        chargerVisible(idOffre);
+        return vue(soumettreOffreUseCase.executer(
+                idOffre, corps.version(), utilisateurCourant.id()));
+    }
 
-        PublierOffreRequest requete = new PublierOffreRequest(
-                idOffre, idAgent, corps.dateExpiration());
-        return publierOffreUseCase.executer(requete);
+    @PostMapping("/{idOffre}/valider")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_VALIDER')")
+    public ValiderOffreResponse valider(@PathVariable String idOffre,
+                                        @RequestBody ApiDtos.ValiderOffre corps) {
+        chargerVisible(idOffre);
+        String idAgent = agentFoneaCourant.idObligatoire();
+        return validerOffreUseCase.executer(new ValiderOffreRequest(
+                idOffre, corps.version(), utilisateurCourant.id(),
+                idAgent, corps.dateCloture()));
+    }
+
+    @PostMapping("/{idOffre}/suspendre")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_SUSPENDRE')")
+    public ApiDtos.OffreVue suspendre(@PathVariable String idOffre,
+                                      @RequestBody ApiDtos.ActionOffre corps) {
+        chargerVisible(idOffre);
+        return vue(suspendreOffreUseCase.executer(
+                idOffre, corps.version(), utilisateurCourant.id()));
+    }
+
+    @PostMapping("/{idOffre}/retirer")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_RETIRER')")
+    public ApiDtos.RetraitOffreVue retirer(@PathVariable String idOffre,
+                                           @RequestBody ApiDtos.ActionOffre corps) {
+        chargerVisible(idOffre);
+        RetirerOffreUseCase.RetirerOffreResultat resultat =
+                retirerOffreUseCase.executer(idOffre, corps.version(), utilisateurCourant.id());
+        return new ApiDtos.RetraitOffreVue(
+                resultat.offre().getIdOffre(),
+                resultat.offre().getStatutOffre().name(),
+                resultat.offre().getVersion(),
+                resultat.candidaturesAnnulees());
+    }
+
+    @DeleteMapping("/{idOffre}")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_SUPPRIMER')")
+    public ResponseEntity<Void> supprimer(@PathVariable String idOffre,
+                                          @RequestParam int version) {
+        chargerVisible(idOffre);
+        supprimerOffreUseCase.executer(idOffre, version);
+        return ResponseEntity.noContent().build();
+    }
+
+    // ==================== Galerie d'images (RG-12) ====================
+
+    @GetMapping("/{idOffre}/images")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_CONSULTER')")
+    public List<ApiDtos.OffreImageVue> listerImages(@PathVariable String idOffre) {
+        chargerVisible(idOffre);
+        return offreImageRepository.trouverParOffre(idOffre).stream()
+                .map(OffreController::vueImage)
+                .toList();
+    }
+
+    @PostMapping(value = "/{idOffre}/images", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasAuthority('PERM_OFFRE_MODIFIER')")
+    public ApiDtos.OffreImageVue ajouterImage(@PathVariable String idOffre,
+                                              @RequestParam int version,
+                                              @RequestParam("fichier") MultipartFile fichier) {
+        chargerVisible(idOffre);
+        byte[] contenu;
+        try {
+            contenu = fichier.getBytes();
+        } catch (IOException e) {
+            throw new IllegalArgumentException("Impossible de lire l'image fournie.", e);
+        }
+        OffreImage image = ajouterImageOffreUseCase.executer(
+                idOffre, version, fichier.getOriginalFilename(), contenu,
+                utilisateurCourant.id());
+        return vueImage(image);
+    }
+
+    @DeleteMapping("/{idOffre}/images/{idImage}")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_MODIFIER')")
+    public ResponseEntity<Void> supprimerImage(@PathVariable String idOffre,
+                                               @PathVariable String idImage,
+                                               @RequestParam int version) {
+        chargerVisible(idOffre);
+        supprimerImageOffreUseCase.executer(
+                idOffre, idImage, version, utilisateurCourant.id());
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{idOffre}/images/{idImage}")
+    @PreAuthorize("hasAuthority('PERM_OFFRE_CONSULTER')")
+    public ResponseEntity<byte[]> telechargerImage(@PathVariable String idOffre,
+                                                   @PathVariable String idImage) {
+        chargerVisible(idOffre);
+        OffreImage image = offreImageRepository.trouverParId(idImage)
+                .filter(candidate -> idOffre.equals(candidate.getIdOffre()))
+                .orElseThrow(() -> new ImageOffreIntrouvableException(idImage));
+        return ResponseEntity.ok()
+                .contentType(typeMedia(image.getChemin()))
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=\"" + idImage + "\"")
+                .body(stockageImage.lire(image.getChemin()));
+    }
+
+    // ==================== Visibilité RG-14 ====================
+
+    private OffresStages chargerVisible(String idOffre) {
+        OffresStages offre = offreRepository.trouverParId(idOffre)
+                .orElseThrow(() -> new OffreIntrouvableException(idOffre));
+        offre = serviceClotureOffres.cloturerSiEcheance(offre);
+        if (!estVisible(offre)) {
+            throw new AccessDeniedException("Cette offre n'est pas accessible.");
+        }
+        return offre;
+    }
+
+    private boolean estVisible(OffresStages offre) {
+        if (utilisateurCourant.voitTout()) {
+            return true;
+        }
+        return switch (offre.getStatutOffre()) {
+            case PUBLIEE, SUSPENDUE -> true;
+            case BROUILLON -> utilisateurCourant.id().equals(offre.getIdCreateur());
+            case EN_ATTENTE -> utilisateurCourant.possede("OFFRE_VOIR_EN_ATTENTE");
+            case CLOTUREE, RETIREE -> estActeurDuProcessus(offre);
+        };
+    }
+
+    private boolean estActeurDuProcessus(OffresStages offre) {
+        if (utilisateurCourant.id().equals(offre.getIdCreateur())
+                || utilisateurCourant.id().equals(offre.getIdDernierModificateur())
+                || utilisateurCourant.id().equals(offre.getIdValidateur())) {
+            return true;
+        }
+        Optional<String> entreprise = utilisateurCourant.idEntreprise();
+        if (entreprise.isPresent()
+                && chaineRecrutement.entrepriseDeLOffre(offre.getIdOffre())
+                        .map(entreprise.get()::equals)
+                        .orElse(false)) {
+            return true;
+        }
+        return diplomeACandidate(offre);
+    }
+
+    private boolean diplomeACandidate(OffresStages offre) {
+        Optional<String> idDiplome = utilisateurCourant.idDiplome();
+        if (idDiplome.isEmpty()) {
+            return false;
+        }
+        for (Publication publication : publicationRepository.trouverParOffre(offre.getIdOffre())) {
+            for (Candidature candidature :
+                    candidatureRepository.trouverParPublication(publication.getIdPublication())) {
+                if (idDiplome.get().equals(candidature.getIdDiplome())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // ==================== Vues ====================
+
+    private static ApiDtos.OffreImageVue vueImage(OffreImage image) {
+        return new ApiDtos.OffreImageVue(
+                image.getIdImage(),
+                "/api/offres/" + image.getIdOffre() + "/images/" + image.getIdImage(),
+                image.getOrdre(),
+                image.getDateAjout());
     }
 
     private static ApiDtos.OffreVue vue(OffresStages offre) {
@@ -148,6 +377,27 @@ public class OffreController {
                 offre.getNbrePlaces(),
                 offre.getIdPoste(),
                 offre.getIdDomaine(),
-                offre.getIdConvention());
+                offre.getIdConvention(),
+                offre.getDateCloture(),
+                offre.getVersion(),
+                offre.getIdCreateur(),
+                offre.getIdDernierModificateur(),
+                offre.getIdValidateur(),
+                offre.getDateCreation(),
+                offre.getDateSoumission(),
+                offre.getDateValidation(),
+                offre.getDateDerniereModification(),
+                offre.isDejaPubliee());
+    }
+
+    private static MediaType typeMedia(String chemin) {
+        if (chemin == null) {
+            return MediaType.APPLICATION_OCTET_STREAM;
+        }
+        String nom = chemin.toLowerCase();
+        if (nom.endsWith(".png")) return MediaType.IMAGE_PNG;
+        if (nom.endsWith(".gif")) return MediaType.IMAGE_GIF;
+        if (nom.endsWith(".webp")) return MediaType.parseMediaType("image/webp");
+        return MediaType.IMAGE_JPEG;
     }
 }

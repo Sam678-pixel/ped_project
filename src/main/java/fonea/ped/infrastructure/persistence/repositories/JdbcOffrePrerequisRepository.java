@@ -22,6 +22,8 @@ public class JdbcOffrePrerequisRepository implements OffrePrerequisRepository {
         "INSERT IGNORE INTO offre_prerequis (idOffre, idPrerequis) VALUES (?, ?)";
     private static final String SQL_FIND_OFFRE =
         "SELECT idOffre, idPrerequis FROM offre_prerequis WHERE idOffre = ?";
+    private static final String SQL_DELETE_OFFRE =
+        "DELETE FROM offre_prerequis WHERE idOffre = ?";
 
     @Override
     public OffrePrerequis sauvegarder(OffrePrerequis liaison) {
@@ -54,5 +56,16 @@ public class JdbcOffrePrerequisRepository implements OffrePrerequisRepository {
     @Override
     public String prochainId() {
         return "OPRE-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    @Override
+    public void supprimerParOffre(String idOffre) {
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_DELETE_OFFRE)) {
+            ps.setString(1, idOffre);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur JDBC supprimerParOffre OffrePrerequis", e);
+        }
     }
 }

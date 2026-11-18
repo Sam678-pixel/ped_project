@@ -13,7 +13,13 @@ public interface MiseEnStageRepository {
 
     List<MiseEnStage> trouverToutes();
     
+    long compterStagesEnCours();
+    
     public List<MiseEnStage> trouverParEntreprise(String idEntreprise);
+
+    List<MiseEnStage> trouverParDiplome(String idDiplome);
+
+    Optional<MiseEnStage> trouverStageActifParDiplome(String idDiplome);
 
     Optional<MiseEnStage> trouverParSelection(String idSelection);
 

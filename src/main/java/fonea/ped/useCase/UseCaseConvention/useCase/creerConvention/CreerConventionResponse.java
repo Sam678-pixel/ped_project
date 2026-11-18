@@ -2,18 +2,18 @@ package fonea.ped.useCase.UseCaseConvention.useCase.creerConvention;
 
 import java.time.LocalDate;
 
-
 import fonea.ped.domain.convention.model.StatutConvention;
 
 public class CreerConventionResponse {
-	
-	private final String idConvention;
+
+    private final String idConvention;
     private final LocalDate dateEffet;
     private final Double tauxFonea;
     private final Double tauxEntreprise;
     private final StatutConvention statut;
     private final String idProgramme;
     private final String idEntreprise;
+    private final String hashPdf;
 
     public CreerConventionResponse(String idConvention,
                                    LocalDate dateEffet,
@@ -21,7 +21,8 @@ public class CreerConventionResponse {
                                    Double tauxEntreprise,
                                    StatutConvention statut,
                                    String idProgramme,
-                                   String idEntreprise) {
+                                   String idEntreprise,
+                                   String hashPdf) {
         this.idConvention = idConvention;
         this.dateEffet = dateEffet;
         this.tauxFonea = tauxFonea;
@@ -29,6 +30,7 @@ public class CreerConventionResponse {
         this.statut = statut;
         this.idProgramme = idProgramme;
         this.idEntreprise = idEntreprise;
+        this.hashPdf = hashPdf;
     }
 
     public String getIdConvention() { return idConvention; }
@@ -38,4 +40,5 @@ public class CreerConventionResponse {
     public StatutConvention getStatut() { return statut; }
     public String getIdProgramme() { return idProgramme; }
     public String getIdEntreprise() { return idEntreprise; }
+    public String getHashPdf() { return hashPdf; }
 }

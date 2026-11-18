@@ -9,7 +9,7 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * Presenter pour le module Conventions.
- * Transforme les Response DTOs en ViewModels formatés pour l'affichage.
+ * Transforme les Response DTOs en ViewModels formates pour l'affichage.
  */
 public class ConventionPresenter {
 
@@ -20,11 +20,11 @@ public class ConventionPresenter {
         ConventionViewModel vm = new ConventionViewModel();
         vm.setId(String.valueOf(response.getIdConvention()));
         vm.setDateEffet(response.getDateEffet() != null
-                ? response.getDateEffet().format(DATE_FORMAT) : "—");
+                ? response.getDateEffet().format(DATE_FORMAT) : "-");
         vm.setTauxFonea(formatTaux(response.getTauxFonea()));
         vm.setTauxEntreprise(formatTaux(response.getTauxEntreprise()));
         vm.setStatut(traduireStatut(response.getStatut()));
-        vm.setMessage("✅ Convention créée avec succès.");
+        vm.setMessage("Convention creee avec succes.");
         return vm;
     }
 
@@ -32,30 +32,28 @@ public class ConventionPresenter {
         ConventionViewModel vm = new ConventionViewModel();
         vm.setId(String.valueOf(response.getIdConvention()));
         vm.setDateResiliation(response.getDateResiliation() != null
-                ? response.getDateResiliation().format(DATE_FORMAT) : "—");
+                ? response.getDateResiliation().format(DATE_FORMAT) : "-");
         vm.setMotif(response.getMotif());
         vm.setInitiateur(response.getInitiateur());
-        vm.setStatut("Résiliée");
-        vm.setMessage("✅ Convention résiliée. Offres annulées : "
-                + (response.getOffresAnnulees() != null ? response.getOffresAnnulees().size() : 0));
+        vm.setStatut("Resiliee");
+        vm.setMessage("Convention resiliee. Offres annulees : "
+                + (response.getOffresAnnulees() != null ? response.getOffresAnnulees().size() : 0)
+                + ", candidatures annulees : " + response.getCandidaturesAnnulees());
         return vm;
     }
 
     // ---- Helpers ----
 
     private String formatTaux(Double taux) {
-        if (taux == null) return "—";
+        if (taux == null) return "-";
         return String.format("%.2f %%", taux);
     }
 
     private String traduireStatut(StatutConvention statut) {
         if (statut == null) return "Inconnu";
         return switch (statut) {
-            case BROUILLON -> "Brouillon";
             case ACTIVE -> "Active";
-            case SUSPENDUE -> "Suspendue";
-            case RESILIEE -> "Résiliée";
-            case EXPIREE -> "Expirée";
+            case RESILIEE -> "Resiliee";
         };
     }
 }

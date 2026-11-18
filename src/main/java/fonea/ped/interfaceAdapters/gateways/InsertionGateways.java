@@ -22,6 +22,7 @@ public final class InsertionGateways {
         @Override public Insertion sauvegarder(Insertion i) { return delegate.sauvegarder(i); }
         @Override public Optional<Insertion> trouverParId(String id) { return delegate.trouverParId(id); }
         @Override public List<Insertion> trouverToutes() { return delegate.trouverToutes(); }
+        @Override public long compterInsertions() { return delegate.compterInsertions(); }
         @Override public Optional trouverParMiseEnStage(String id) { return delegate.trouverParMiseEnStage(id); }
        // @Override public List<Insertion> trouverParPoste(String id) { return delegate.trouverParPoste(id); }
         @Override public boolean existeParId(String id) { return delegate.existeParId(id); }

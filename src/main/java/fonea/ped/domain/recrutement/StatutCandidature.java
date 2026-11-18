@@ -1,9 +1,15 @@
 package fonea.ped.domain.recrutement;
 
+/**
+ * Liste unique des statuts de candidature, conformément à ped1.md (section 1.2 / RG-25).
+ */
 public enum StatutCandidature {
-	EN_COURS,
+    EN_ATTENTE,
     PRESELECTIONNEE,
+    SELECTIONNEE,
+    VALIDEE,
     REJETEE,
-    RETIREE,
-    SELECTIONNEE
+    DESISTEE,
+    CADUQUE,
+    ANNULEE
 }

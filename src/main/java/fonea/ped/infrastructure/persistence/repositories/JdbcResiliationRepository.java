@@ -12,12 +12,13 @@ import java.util.*;
 public class JdbcResiliationRepository implements ResiliationRepository {
 
     private static final String SQL_SAVE = """
-        INSERT INTO Resiliation (idResiliation, dateResiliation, initiateur, idConvention)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO Resiliation (idResiliation, dateResiliation, initiateur, idConvention, `precision`)
+        VALUES (?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
             dateResiliation = VALUES(dateResiliation),
             initiateur = VALUES(initiateur),
-            idConvention = VALUES(idConvention)
+            idConvention = VALUES(idConvention),
+            `precision` = VALUES(`precision`)
         """;
     private static final String SQL_FIND_ID =
         "SELECT * FROM Resiliation WHERE idResiliation = ?";
@@ -39,6 +40,7 @@ public class JdbcResiliationRepository implements ResiliationRepository {
             else ps.setNull(2, Types.DATE);
             ps.setString(3, r.getInitiateur());
             ps.setString(4, r.getIdConvention());
+            ps.setString(5, r.getPrecision());
             ps.executeUpdate();
             return r;
         } catch (SQLException e) {

@@ -12,7 +12,9 @@ public interface DecrochageRepository {
     Optional<Decrochage> trouverParId(String idDecrochage);
 
     List<Decrochage> trouverTous();
-
+    
+    long compterDecrochages();
+    
     Optional<Decrochage> trouverParMiseEnStage(String idMiseStage);
 
     boolean existeParMiseEnStage(String idMiseStage);

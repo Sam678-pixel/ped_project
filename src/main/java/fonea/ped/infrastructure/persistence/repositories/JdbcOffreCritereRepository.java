@@ -24,6 +24,8 @@ public class JdbcOffreCritereRepository implements OffreCritereRepository {
         "SELECT idOffre, idCritere FROM est_soumise_a WHERE idOffre = ?";
     private static final String SQL_FIND_CRITERE =
         "SELECT idOffre, idCritere FROM est_soumise_a WHERE idCritere = ?";
+    private static final String SQL_DELETE_OFFRE =
+        "DELETE FROM est_soumise_a WHERE idOffre = ?";
 
     @Override
     public OffreCritere sauvegarder(OffreCritere liaison) {
@@ -65,5 +67,16 @@ public class JdbcOffreCritereRepository implements OffreCritereRepository {
     @Override
     public String prochainId() {
         return "OCRI-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    @Override
+    public void supprimerParOffre(String idOffre) {
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_DELETE_OFFRE)) {
+            ps.setString(1, idOffre);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur JDBC supprimerParOffre OffreCritere", e);
+        }
     }
 }

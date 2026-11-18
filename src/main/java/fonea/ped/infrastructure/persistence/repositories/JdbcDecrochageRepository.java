@@ -12,17 +12,22 @@ import java.util.*;
 public class JdbcDecrochageRepository implements DecrochageRepository {
 
     private static final String SQL_SAVE = """
-        INSERT INTO Decrochage (idDecrochage, DateDecrochage, idMiseStage)
-        VALUES (?, ?, ?)
+        INSERT INTO Decrochage (idDecrochage, DateDecrochage, idMiseStage, idAuteur,
+            idMotifDecrochage, motif)
+        VALUES (?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
             DateDecrochage = VALUES(DateDecrochage),
-            idMiseStage = VALUES(idMiseStage)
+            idMiseStage = VALUES(idMiseStage),
+            idAuteur = VALUES(idAuteur),
+            idMotifDecrochage = VALUES(idMotifDecrochage),
+            motif = VALUES(motif)
         """;
     private static final String SQL_FIND_ID = "SELECT * FROM Decrochage WHERE idDecrochage = ?";
     private static final String SQL_FIND_ALL = "SELECT * FROM Decrochage ORDER BY DateDecrochage DESC";
     private static final String SQL_FIND_MES = "SELECT * FROM Decrochage WHERE idMiseStage = ?";
     private static final String SQL_EXISTS_MES = "SELECT 1 FROM Decrochage WHERE idMiseStage = ?";
     private static final String SQL_EXISTS = "SELECT 1 FROM Decrochage WHERE idDecrochage = ?";
+    private static final String SQL_COUNT_ALL = "SELECT COUNT(*) FROM Decrochage";
     private static final String SQL_DELETE = "DELETE FROM Decrochage WHERE idDecrochage = ?";
 
     @Override public Decrochage sauvegarder(Decrochage d) {
@@ -32,6 +37,9 @@ public class JdbcDecrochageRepository implements DecrochageRepository {
             if (d.getDateDecrochage() != null) ps.setDate(2, Date.valueOf(d.getDateDecrochage()));
             else ps.setNull(2, Types.DATE);
             ps.setString(3, d.getIdMiseStage());
+            ps.setString(4, d.getIdAuteur());
+            ps.setString(5, d.getIdMotifDecrochage());
+            ps.setString(6, d.getMotif());
             ps.executeUpdate();
             return d;
         } catch (SQLException e) { throw new RuntimeException("JDBC Decrochage save", e); }
@@ -55,6 +63,14 @@ public class JdbcDecrochageRepository implements DecrochageRepository {
             while (rs.next()) list.add(MiseEnStageRowMappers.DECROCHAGE.map(rs));
             return list;
         } catch (SQLException e) { throw new RuntimeException("JDBC Decrochage findAll", e); }
+    }
+
+    @Override public long compterDecrochages() {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_COUNT_ALL);
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getLong(1) : 0L;
+        } catch (SQLException e) { throw new RuntimeException("JDBC Decrochage count", e); }
     }
 
     @Override public Optional<Decrochage> trouverParMiseEnStage(String idMiseStage) {

@@ -38,7 +38,7 @@ public class DiplomeController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('PERM_DIPLOME_CREER')")
+    @PreAuthorize("hasAuthority('PERM_UTILISATEUR_CREER')")
     public CreerDiplomeResponse creer(@RequestBody ApiDtos.CreerDiplome corps) {
         String idUtilisateur = corps.idUtilisateur() != null && !corps.idUtilisateur().isBlank()
                 ? corps.idUtilisateur()

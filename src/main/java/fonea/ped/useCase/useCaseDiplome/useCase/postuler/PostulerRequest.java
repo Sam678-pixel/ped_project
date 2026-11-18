@@ -2,28 +2,27 @@ package fonea.ped.useCase.useCaseDiplome.useCase.postuler;
 
 import java.util.List;
 
-import fonea.ped.domain.recrutement.Document;
-
 /**
  * Entrée du cas d'usage « postuler ».
  *
- * <p>L'ancienne version exigeait une {@code Candidature} complète en paramètre
- * (et plantait en NPE si elle était nulle) : c'est désormais le use case qui
- * crée la candidature.</p>
+ * <p>Les pièces justificatives sont d'abord téléversées via
+ * {@code TeleverserDocumentUseCase}. La postulation ne transporte donc que
+ * leurs identifiants : le serveur recharge le chemin et le type réels, ce qui
+ * empêche un client de forger un chemin de fichier ou un type de document.</p>
  */
 public class PostulerRequest {
 
     private final String idDiplome;
     private final String idOffre;
-    private final List<Document> documents;
+    private final List<String> idDocuments;
 
-    public PostulerRequest(String idDiplome, String idOffre, List<Document> documents) {
+    public PostulerRequest(String idDiplome, String idOffre, List<String> idDocuments) {
         this.idDiplome = idDiplome;
         this.idOffre = idOffre;
-        this.documents = documents;
+        this.idDocuments = idDocuments;
     }
 
     public String getIdDiplome() { return idDiplome; }
     public String getIdOffre() { return idOffre; }
-    public List<Document> getDocuments() { return documents; }
+    public List<String> getIdDocuments() { return idDocuments; }
 }

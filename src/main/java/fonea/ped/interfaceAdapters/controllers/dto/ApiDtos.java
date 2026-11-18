@@ -1,7 +1,9 @@
 package fonea.ped.interfaceAdapters.controllers.dto;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 /**
  * DTO d'entrée de l'API HTTP.
@@ -48,7 +50,7 @@ public final class ApiDtos {
                                   String idEntreprise) {
     }
 
-    public record ResilierConvention(String motif, String initiateur) {
+    public record ResilierConvention(String idMotifResiliation, String precision) {
     }
 
     // ==================== Offre ====================
@@ -58,6 +60,7 @@ public final class ApiDtos {
                              String villeStage,
                              Integer duree,
                              Integer nbrePlaces,
+                             LocalDate dateCloture,
                              String idConvention,
                              String idDomaine,
                              String idPoste,
@@ -70,7 +73,26 @@ public final class ApiDtos {
                              List<String> idsQualifications) {
     }
 
-    public record PublierOffre(LocalDate dateExpiration) {
+    public record ModifierOffre(int version,
+                                String intitule,
+                                String description,
+                                String villeStage,
+                                Integer duree,
+                                Integer nbrePlaces,
+                                LocalDate dateCloture,
+                                String idConvention,
+                                String idDomaine,
+                                String idPoste,
+                                List<String> idsCompetences,
+                                List<String> idsCriteres,
+                                List<String> idsPrerequis,
+                                List<String> idsQualifications) {
+    }
+
+    public record ActionOffre(int version) {
+    }
+
+    public record ValiderOffre(int version, LocalDate dateCloture) {
     }
 
     // ==================== Recrutement ====================
@@ -81,18 +103,46 @@ public final class ApiDtos {
     public record Postuler(String idDiplome, String idOffre, List<Document> documents) {
     }
 
+    public record RetirerCandidature(String motif) {
+    }
+
+    public record RejeterCandidature(String motif) {
+    }
+
     public record Preselectionner(String idCandidature) {
     }
 
     public record Selectionner(String idPreselection) {
     }
 
+    // ==================== Entretiens et sélection ====================
+
+    public record PlanifierEntretien(LocalDateTime dateHeure) {
+    }
+
+    public record ReporterEntretien(LocalDateTime dateHeure, String motif) {
+    }
+
+    public record AnnulerEntretien(String motif) {
+    }
+
+    public record AnnulerSelection(String motif) {
+    }
+
+    public record AffectationPreselection(String idAgent, List<String> idCandidatures) {
+    }
+
+    public record RepartitionPreselection(List<AffectationPreselection> affectations) {
+    }
+
     // ==================== Mise en stage ====================
 
     public record MettreEnStage(String idSelection,
                                 LocalDate dateDebut,
-                                LocalDate dateFinStage,
-                                String idEntreprise) {
+                                LocalDate dateFinStage) {
+    }
+
+    public record AnnulerMiseEnStage(String motif) {
     }
 
     public record DeclarerDecrochage(String idMotifDecrochage) {
@@ -112,6 +162,26 @@ public final class ApiDtos {
                           Double salaire) {
     }
 
+    public record RefuserContrat(String motif) {
+    }
+
+    public record ContratVue(String idContrat,
+                             String idInsertion,
+                             LocalDate dateDebut,
+                             LocalDate dateFin,
+                             Double salaire,
+                             String idTypeContrat,
+                             String statutContrat,
+                             LocalDate dateReponse,
+                             String motifRefus) {
+    }
+
+    public record InsertionVue(String idInsertion,
+                               LocalDate dateEmbauche,
+                               String idPoste,
+                               String idMiseStage) {
+    }
+
     // ==================== Vues de consultation ====================
 
     public record ConventionVue(String idConvention,
@@ -120,7 +190,8 @@ public final class ApiDtos {
                                 Double tauxEntreprise,
                                 String statutConvention,
                                 String idTypeConvention,
-                                String idEntreprise) {
+                                String idEntreprise,
+                                String hashPdf) {
     }
 
     public record OffreVue(String idOffre,
@@ -132,7 +203,25 @@ public final class ApiDtos {
                            Integer nbrePlaces,
                            String idPoste,
                            String idDomaine,
-                           String idConvention) {
+                           String idConvention,
+                           LocalDate dateCloture,
+                           int version,
+                           String idCreateur,
+                           String idDernierModificateur,
+                           String idValidateur,
+                           java.time.LocalDateTime dateCreation,
+                           java.time.LocalDateTime dateSoumission,
+                           java.time.LocalDateTime dateValidation,
+                           java.time.LocalDateTime dateDerniereModification,
+                           boolean dejaPubliee) {
+    }
+
+    public record OffreImageVue(String idImage, String url, int ordre,
+                                java.time.LocalDateTime dateAjout) {
+    }
+
+    public record RetraitOffreVue(String idOffre, String statutOffre, int version,
+                                  int candidaturesAnnulees) {
     }
 
     public record CandidatureVue(String idCandidature,
@@ -140,20 +229,63 @@ public final class ApiDtos {
                                  String statutCandidature,
                                  String idDiplome,
                                  String idPublication,
-                                 List<Document> documents) {
+                                 List<Document> documents,
+                                 String idAuteurAnnulation,
+                                 LocalDateTime dateAnnulation,
+                                 String motifAnnulation,
+                                 String phaseAnnulation,
+                                 String idAuteurRejet,
+                                 LocalDateTime dateRejet,
+                                 String motifRejet) {
     }
 
     public record PreselectionVue(String idPreselection,
                                   LocalDate datePreselection,
                                   String statutPreselection,
                                   String idAgent,
-                                  String idCandidature) {
+                                  String idCandidature,
+                                  String idLot,
+                                  LocalDate dateValidation,
+                                  LocalDate dateFinValidite) {
+    }
+
+    public record LotPreselectionVue(String idLot,
+                                     String idOffre,
+                                     String idAgent,
+                                     int quota,
+                                     String statut,
+                                     LocalDate dateValidation,
+                                     List<String> idCandidatures) {
+    }
+
+    public record PropositionRepartitionVue(String idOffre,
+                                            List<AffectationPreselection> affectations,
+                                            String suggestionAssistant) {
+    }
+
+    public record PreselectionOffreVue(String idOffre,
+                                       boolean validee,
+                                       int nombreLots,
+                                       int lotsValides,
+                                       List<PreselectionVue> preselections) {
     }
 
     public record SelectionVue(String idSelection,
                                LocalDate dateSelection,
                                String statutSelection,
-                               String idPreselection) {
+                               String idPreselection,
+                               String idAuteurAnnulation,
+                               LocalDateTime dateAnnulation,
+                               String motifAnnulation) {
+    }
+
+    public record EntretienVue(String idEntretien,
+                               String idSelection,
+                               String idPreselection,
+                               LocalDateTime dateHeure,
+                               String statutEntretien,
+                               String idAuteur,
+                               String motif) {
     }
 
     public record MiseEnStageVue(String idMiseStage,
@@ -161,7 +293,29 @@ public final class ApiDtos {
                                  LocalDate dateFin,
                                  String statutStage,
                                  String idSelection,
-                                 String idEntreprise) {
+                                 String idEntreprise,
+                                 String idAuteurAnnulation,
+                                 LocalDateTime dateAnnulation,
+                                 String motifAnnulation) {
+    }
+
+    public record StatistiqueVue(long nombreCandidatures,
+                                 Map<String, Long> candidaturesParStatut,
+                                 long nombreStagesEnCours,
+                                 long nombreStagesTermines,
+                                 long nombreDecrochages,
+                                 long nombreInsertions,
+                                 double tauxInsertion) {
+    }
+
+    public record NotificationVue(String idNotification,
+                                  String typeNotification,
+                                  String message,
+                                  boolean lue,
+                                  LocalDateTime dateEnvoi) {
+    }
+
+    public record CompteurNotificationsVue(long total, long nonLues) {
     }
 
     // ==================== Diplôme / Entreprise ====================

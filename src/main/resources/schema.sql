@@ -150,9 +150,11 @@ CREATE TABLE IF NOT EXISTS Convention (
     dateEffet       DATE,
     tauxFonea       DECIMAL(15,2),
     tauxEntreprise       DECIMAL(15,2),
-    SatutConvention VARCHAR(50),
+    StatutConvention VARCHAR(50),
     TypeConvention  VARCHAR(50),
     idEntreprise    VARCHAR(50),
+    cheminPdf       VARCHAR(255),
+    hashPdf         VARCHAR(128),
     FOREIGN KEY (idEntreprise) REFERENCES Entreprise(idEntreprise)
 );
 
@@ -161,6 +163,7 @@ CREATE TABLE IF NOT EXISTS Resiliation (
     dateResiliation DATE,
     initiateur      VARCHAR(50),
     idConvention    VARCHAR(50),
+    `precision`     TEXT,
     FOREIGN KEY (idConvention) REFERENCES Convention(idConvention)
 );
 
@@ -176,6 +179,16 @@ CREATE TABLE IF NOT EXISTS OffresStage (
     idPoste       VARCHAR(50),
     idDomain      VARCHAR(50),
     idConvention  VARCHAR(50),
+    dateCloture   DATE,
+    version       INT NOT NULL DEFAULT 0,
+    idCreateur    VARCHAR(50),
+    idDernierModificateur VARCHAR(50),
+    idValidateur  VARCHAR(50),
+    dateCreation  DATETIME,
+    dateSoumission DATETIME,
+    dateValidation DATETIME,
+    dateDerniereModification DATETIME,
+    dejaPubliee   BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (idPoste) REFERENCES Poste(idPoste),
     FOREIGN KEY (idDomain) REFERENCES Domaine(idDomain),
     FOREIGN KEY (idConvention) REFERENCES Convention(idConvention)
@@ -198,6 +211,13 @@ CREATE TABLE IF NOT EXISTS Candidature (
     StatutCandidature  VARCHAR(50),
     `idDiplomé`        VARCHAR(50),
     idPublication      VARCHAR(50),
+    idAuteurAnnulation VARCHAR(50),
+    dateAnnulation     DATETIME,
+    motifAnnulation    VARCHAR(255),
+    phaseAnnulation    VARCHAR(50),
+    idAuteurRejet      VARCHAR(50),
+    dateRejet          DATETIME,
+    motifRejet         VARCHAR(255),
     FOREIGN KEY (`idDiplomé`) REFERENCES `Diplomé`(`idDiplomé`),
     FOREIGN KEY (idPublication) REFERENCES Publication(idPublication)
 );
@@ -217,15 +237,21 @@ CREATE TABLE IF NOT EXISTS Preselection (
     StatutPreselection VARCHAR(50),
     idAgent            VARCHAR(50),
     idCandidature      VARCHAR(50),
+    idLot              VARCHAR(50),
+    dateValidation     DATE,
+    dateFinValidite    DATE,
     FOREIGN KEY (idAgent) REFERENCES AgentFonea(idAgent),
     FOREIGN KEY (idCandidature) REFERENCES Candidature(idCandidature)
 );
 
 CREATE TABLE IF NOT EXISTS Selection (
-    idSelection     VARCHAR(50) PRIMARY KEY,
-    dateSelection   DATE,
-    StatutSelection VARCHAR(50),
-    idPreselection  VARCHAR(50),
+    idSelection         VARCHAR(50) PRIMARY KEY,
+    dateSelection       DATE,
+    StatutSelection     VARCHAR(50),
+    idPreselection      VARCHAR(50),
+    idAuteurAnnulation  VARCHAR(50),
+    dateAnnulation      DATETIME,
+    motifAnnulation     VARCHAR(255),
     FOREIGN KEY (idPreselection) REFERENCES Preselection(idPreselection)
 );
 
@@ -237,6 +263,10 @@ CREATE TABLE IF NOT EXISTS MiseEnStage (
     StatutStage   VARCHAR(50),
     idSelection   VARCHAR(50),
     idEntreprise  VARCHAR(50),
+    idAuteurAnnulation VARCHAR(50),
+    dateAnnulation     DATETIME,
+    motifAnnulation    VARCHAR(255),
+    sansInsertion      BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (idSelection) REFERENCES Selection(idSelection),
     FOREIGN KEY (idEntreprise) REFERENCES Entreprise(idEntreprise)
 );
@@ -245,7 +275,11 @@ CREATE TABLE IF NOT EXISTS Decrochage (
     idDecrochage   VARCHAR(50) PRIMARY KEY,
     DateDecrochage DATE,
     idMiseStage    VARCHAR(50),
-    FOREIGN KEY (idMiseStage) REFERENCES MiseEnStage(idMiseStage)
+    idAuteur       VARCHAR(50),
+    idMotifDecrochage VARCHAR(50),
+    motif          VARCHAR(255),
+    FOREIGN KEY (idMiseStage) REFERENCES MiseEnStage(idMiseStage),
+    FOREIGN KEY (idMotifDecrochage) REFERENCES MotifDecrochage(idMotifDecrochage)
 );
 
 CREATE TABLE IF NOT EXISTS Renouvellement (
@@ -273,6 +307,9 @@ CREATE TABLE IF NOT EXISTS Contrat (
     Salaire       DECIMAL(12,2),
     idTypeContrat VARCHAR(50),
     idInsertion   VARCHAR(50),
+    statutContrat VARCHAR(50),
+    dateReponse   DATE,
+    motifRefus    VARCHAR(255),
     FOREIGN KEY (idTypeContrat) REFERENCES TypeContrat(idTypeContrat),
     FOREIGN KEY (idInsertion) REFERENCES Insertion(idInsertion)
 );
@@ -417,4 +454,189 @@ CREATE TABLE IF NOT EXISTS Programme (
 -- Le hash BCrypt fait 60 caractères : la colonne doit être élargie.
 -- MODIFY est idempotent, l'instruction peut être rejouée à chaque démarrage.
 ALTER TABLE Utilisateur MODIFY COLUMN password VARCHAR(100);
+
+-- ==================== MIGRATIONS PED1 ====================
+-- Colonne historique mal nommée : SatutConvention -> StatutConvention.
+SET @sql = IF(
+    EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE()
+           AND TABLE_NAME = 'Convention' AND COLUMN_NAME = 'SatutConvention')
+    AND NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE()
+           AND TABLE_NAME = 'Convention' AND COLUMN_NAME = 'StatutConvention'),
+    'ALTER TABLE Convention CHANGE COLUMN SatutConvention StatutConvention VARCHAR(50)',
+    'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Convention : PDF signé et empreinte (RG-02).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Convention' AND COLUMN_NAME = 'cheminPdf'), 'ALTER TABLE Convention ADD COLUMN cheminPdf VARCHAR(255)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Convention' AND COLUMN_NAME = 'hashPdf'), 'ALTER TABLE Convention ADD COLUMN hashPdf VARCHAR(128)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Resiliation : precision libre en complement du motif du referentiel (RG-04).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Resiliation' AND COLUMN_NAME = 'precision'), 'ALTER TABLE Resiliation ADD COLUMN `precision` TEXT', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Offre : concurrence, date de clôture et audit minimal (RG-18 à RG-20).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'version'), 'ALTER TABLE OffresStage ADD COLUMN version INT NOT NULL DEFAULT 0', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'dateCloture'), 'ALTER TABLE OffresStage ADD COLUMN dateCloture DATE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'idCreateur'), 'ALTER TABLE OffresStage ADD COLUMN idCreateur VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'idDernierModificateur'), 'ALTER TABLE OffresStage ADD COLUMN idDernierModificateur VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'idValidateur'), 'ALTER TABLE OffresStage ADD COLUMN idValidateur VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'dateCreation'), 'ALTER TABLE OffresStage ADD COLUMN dateCreation DATETIME', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'dateSoumission'), 'ALTER TABLE OffresStage ADD COLUMN dateSoumission DATETIME', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'dateValidation'), 'ALTER TABLE OffresStage ADD COLUMN dateValidation DATETIME', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'dateDerniereModification'), 'ALTER TABLE OffresStage ADD COLUMN dateDerniereModification DATETIME', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+-- Marqueur de première publication (RG-22) : la première publication notifie
+-- tous les diplômés (voir ValiderOffreUseCase), les republications non.
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OffresStage' AND COLUMN_NAME = 'dejaPubliee'), 'ALTER TABLE OffresStage ADD COLUMN dejaPubliee BOOLEAN NOT NULL DEFAULT FALSE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Candidature : traçabilité des annulations (RG-29).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Candidature' AND COLUMN_NAME = 'idAuteurAnnulation'), 'ALTER TABLE Candidature ADD COLUMN idAuteurAnnulation VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Candidature' AND COLUMN_NAME = 'dateAnnulation'), 'ALTER TABLE Candidature ADD COLUMN dateAnnulation DATETIME', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Candidature' AND COLUMN_NAME = 'motifAnnulation'), 'ALTER TABLE Candidature ADD COLUMN motifAnnulation VARCHAR(255)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Candidature' AND COLUMN_NAME = 'phaseAnnulation'), 'ALTER TABLE Candidature ADD COLUMN phaseAnnulation VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Candidature : traçabilité des rejets (RG-23, §1.2).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Candidature' AND COLUMN_NAME = 'idAuteurRejet'), 'ALTER TABLE Candidature ADD COLUMN idAuteurRejet VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Candidature' AND COLUMN_NAME = 'dateRejet'), 'ALTER TABLE Candidature ADD COLUMN dateRejet DATETIME', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Candidature' AND COLUMN_NAME = 'motifRejet'), 'ALTER TABLE Candidature ADD COLUMN motifRejet VARCHAR(255)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Présélection : lots et validité de 3 mois (RG-31 à RG-38).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Preselection' AND COLUMN_NAME = 'idLot'), 'ALTER TABLE Preselection ADD COLUMN idLot VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Preselection' AND COLUMN_NAME = 'dateValidation'), 'ALTER TABLE Preselection ADD COLUMN dateValidation DATE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Preselection' AND COLUMN_NAME = 'dateFinValidite'), 'ALTER TABLE Preselection ADD COLUMN dateFinValidite DATE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Sélection : traçabilité des annulations.
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Selection' AND COLUMN_NAME = 'idAuteurAnnulation'), 'ALTER TABLE Selection ADD COLUMN idAuteurAnnulation VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Selection' AND COLUMN_NAME = 'dateAnnulation'), 'ALTER TABLE Selection ADD COLUMN dateAnnulation DATETIME', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Selection' AND COLUMN_NAME = 'motifAnnulation'), 'ALTER TABLE Selection ADD COLUMN motifAnnulation VARCHAR(255)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Mise en stage : annulation et stage terminé sans insertion (RG-28, RG-52).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'MiseEnStage' AND COLUMN_NAME = 'idAuteurAnnulation'), 'ALTER TABLE MiseEnStage ADD COLUMN idAuteurAnnulation VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'MiseEnStage' AND COLUMN_NAME = 'dateAnnulation'), 'ALTER TABLE MiseEnStage ADD COLUMN dateAnnulation DATETIME', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'MiseEnStage' AND COLUMN_NAME = 'motifAnnulation'), 'ALTER TABLE MiseEnStage ADD COLUMN motifAnnulation VARCHAR(255)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'MiseEnStage' AND COLUMN_NAME = 'sansInsertion'), 'ALTER TABLE MiseEnStage ADD COLUMN sansInsertion BOOLEAN NOT NULL DEFAULT FALSE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Contrat : statut d'acceptation et réponse du diplômé (RG-50 à RG-52).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Contrat' AND COLUMN_NAME = 'statutContrat'), 'ALTER TABLE Contrat ADD COLUMN statutContrat VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Contrat' AND COLUMN_NAME = 'dateReponse'), 'ALTER TABLE Contrat ADD COLUMN dateReponse DATE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Contrat' AND COLUMN_NAME = 'motifRefus'), 'ALTER TABLE Contrat ADD COLUMN motifRefus VARCHAR(255)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Décrochage : auteur et motif du référentiel (RG-47).
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Decrochage' AND COLUMN_NAME = 'idAuteur'), 'ALTER TABLE Decrochage ADD COLUMN idAuteur VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Decrochage' AND COLUMN_NAME = 'motif'), 'ALTER TABLE Decrochage ADD COLUMN motif VARCHAR(255)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Decrochage' AND COLUMN_NAME = 'idMotifDecrochage'), 'ALTER TABLE Decrochage ADD COLUMN idMotifDecrochage VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- Galerie d'images d'une offre (RG-12).
+CREATE TABLE IF NOT EXISTS offre_image (
+    idImage   VARCHAR(50) PRIMARY KEY,
+    chemin    VARCHAR(255) NOT NULL,
+    dateAjout DATETIME,
+    ordre     INT,
+    idOffre   VARCHAR(50),
+    FOREIGN KEY (idOffre) REFERENCES OffresStage(idOffre)
+);
+
+-- Lots de présélection (RG-31 à RG-34).
+CREATE TABLE IF NOT EXISTS lot_preselection (
+    idLot          VARCHAR(50) PRIMARY KEY,
+    idOffre        VARCHAR(50),
+    idAgent        VARCHAR(50),
+    quota          INT,
+    statut         VARCHAR(50),
+    dateValidation DATE,
+    FOREIGN KEY (idOffre) REFERENCES OffresStage(idOffre),
+    FOREIGN KEY (idAgent) REFERENCES AgentFonea(idAgent)
+);
+
+CREATE TABLE IF NOT EXISTS ligne_lot (
+    idLot         VARCHAR(50),
+    idCandidature VARCHAR(50),
+    PRIMARY KEY (idLot, idCandidature),
+    FOREIGN KEY (idLot) REFERENCES lot_preselection(idLot),
+    FOREIGN KEY (idCandidature) REFERENCES Candidature(idCandidature)
+);
+
+-- Entretiens planifiés par l'entreprise (RG-40).
+CREATE TABLE IF NOT EXISTS entretien (
+    idEntretien VARCHAR(50) PRIMARY KEY,
+    dateHeure   DATETIME,
+    statut      VARCHAR(50),
+    idSelection VARCHAR(50),
+    idAuteur    VARCHAR(50),
+    motif       VARCHAR(255),
+    FOREIGN KEY (idSelection) REFERENCES Selection(idSelection)
+);
+
+-- ==================== LOT 8 : NETTOYAGE RBAC ====================
+-- Le rôle cible doit exister avant la réaffectation : la clé étrangère
+-- Utilisateur.idRole → Role.idRole est vérifiée à chaque UPDATE.
+INSERT INTO Role (idRole, codeRole, libelleRole)
+SELECT 'ROL_AGENT_PRESELECTION', 'AGENT_PRESELECTION', 'Agent de présélection'
+WHERE NOT EXISTS (SELECT 1 FROM Role WHERE idRole = 'ROL_AGENT_PRESELECTION');
+
+-- Les comptes qui portaient le rôle transitoire passent agent de présélection
+-- avant la suppression du rôle (RG-53, RG-55).
+UPDATE Utilisateur SET idRole = 'ROL_AGENT_PRESELECTION' WHERE idRole = 'ROL_AGENT_FONEA';
+DELETE FROM accorder WHERE idRole = 'ROL_AGENT_FONEA';
+DELETE FROM Role WHERE idRole = 'ROL_AGENT_FONEA';
+
+-- Retrait des alias de permissions : seuls les codes de la matrice subsistent.
+DELETE FROM accorder WHERE idPermission IN (
+    'PRM_CONVENTION_LIRE', 'PRM_CONVENTION_VALIDER', 'PRM_OFFRE_LIRE',
+    'PRM_OFFRE_PUBLIER', 'PRM_CANDIDATURE_LIRE', 'PRM_STAGE_GERER',
+    'PRM_STAGE_LIRE', 'PRM_INSERTION_FAIRE', 'PRM_REFERENTIEL_LIRE',
+    'PRM_DIPLOME_CREER', 'PRM_ENTREPRISE_CREER'
+);
+DELETE FROM Permission WHERE idPermission IN (
+    'PRM_CONVENTION_LIRE', 'PRM_CONVENTION_VALIDER', 'PRM_OFFRE_LIRE',
+    'PRM_OFFRE_PUBLIER', 'PRM_CANDIDATURE_LIRE', 'PRM_STAGE_GERER',
+    'PRM_STAGE_LIRE', 'PRM_INSERTION_FAIRE', 'PRM_REFERENTIEL_LIRE',
+    'PRM_DIPLOME_CREER', 'PRM_ENTREPRISE_CREER'
+);
+
+-- ==================== VALEURS HÉRITÉES ====================
+-- Lot 1 : BROUILLON/SUSPENDUE ne font plus partie de StatutConvention.
+UPDATE Convention SET StatutConvention = 'ACTIVE'
+WHERE StatutConvention IN ('BROUILLON', 'SUSPENDUE');
+
+-- Lot 6 : une mise en stage naît directement EN_COURS.
+UPDATE MiseEnStage SET StatutStage = 'EN_COURS'
+WHERE StatutStage = 'EN_ATTENTE';
+-- Ancienne graphie du statut terminé.
+UPDATE MiseEnStage SET StatutStage = 'TERMINEE'
+WHERE StatutStage = 'TERMINE';
 

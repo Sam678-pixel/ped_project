@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -32,49 +33,43 @@ class PublicationTest {
     }
 
     @Test
-    @DisplayName("Expirer fixe la date d'expiration a aujourd'hui et desactive la publication")
-    void expirerDesactivePublication() {
+    @DisplayName("expirer positionne l'expiration a aujourd'hui")
+    void expirer() {
         Publication p = creerPublication(LocalDate.now().plusDays(10));
+
         p.expirer();
+
         assertThat(p.getDateExpiration()).isEqualTo(LocalDate.now());
         assertThat(p.estActive()).isFalse();
     }
 
     @Test
-    @DisplayName("Prolonger avec une date posterieure")
-    void doitProlonger() {
-        Publication p = creerPublication(LocalDate.now().plusDays(5));
-        LocalDate nouvelle = LocalDate.now().plusDays(20);
-        p.prolonger(nouvelle);
+    @DisplayName("replanifier realigne la publication sur la cloture de l'offre")
+    void replanifier() {
+        Publication p = creerPublication(LocalDate.now().plusDays(10));
+        LocalDate nouvelle = LocalDate.now().plusDays(40);
+
+        p.replanifier(nouvelle);
+
         assertThat(p.getDateExpiration()).isEqualTo(nouvelle);
     }
 
     @Test
-    @DisplayName("Refuser une prolongation vers une date anterieure")
-    void refuserProlongationAnterieure() {
-        Publication p = creerPublication(LocalDate.now().plusDays(5));
-        assertThatThrownBy(() -> p.prolonger(LocalDate.now().plusDays(1)))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("postérieure");
-    }
+    @DisplayName("replanifier refuse une date nulle")
+    void replanifierRefuseNull() {
+        Publication p = creerPublication(LocalDate.now().plusDays(10));
 
-    @Test
-    @DisplayName("Refuser une prolongation avec une date null")
-    void refuserProlongationNull() {
-        Publication p = creerPublication(LocalDate.now());
-        assertThatThrownBy(() -> p.prolonger(null))
+        assertThatThrownBy(() -> p.replanifier(null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
-    @DisplayName("Getters et egalite par identifiant")
-    void gettersEtEgalite() {
-        Publication p = creerPublication(LocalDate.of(2027, 1, 1));
-        assertThat(p.getIdPublication()).isEqualTo("PUB1");
-        assertThat(p.getDatePublication()).isEqualTo(LocalDate.now().minusDays(2));
-        assertThat(p.getDateExpiration()).isEqualTo(LocalDate.of(2027, 1, 1));
-        assertThat(p.getIdAgent()).isEqualTo("AG1");
-        assertThat(p.getIdOffre()).isEqualTo("O1");
-        assertThat(p).isEqualTo(new Publication("PUB1", LocalDate.now(), null, "AG9", "O9"));
+    @DisplayName("Deux publications sont egales par identifiant")
+    void egaliteParIdentifiant() {
+        Publication a = new Publication("PUB1", LocalDate.now(), LocalDate.now().plusDays(1), "AG1", "O1");
+        Publication b = new Publication("PUB1", LocalDate.now(), LocalDate.now().plusDays(2), "AG2", "O2");
+
+        assertThat(a).isEqualTo(b);
+        assertThat(a).hasSameHashCodeAs(b);
     }
 }

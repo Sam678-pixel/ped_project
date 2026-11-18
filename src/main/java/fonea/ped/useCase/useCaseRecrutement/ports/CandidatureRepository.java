@@ -13,8 +13,10 @@ public interface CandidatureRepository {
 
     List<Candidature> trouverToutes();
     
-    List<Candidature> trouverParPublication(String idPublication);
+    long compterToutes();
     
+    List<Candidature> trouverParPublication(String idPublication);
+
     List<Candidature> candidaturesParDiplome(String idDiplome);
 
     List<Candidature> trouverParOffre(String idPublication);

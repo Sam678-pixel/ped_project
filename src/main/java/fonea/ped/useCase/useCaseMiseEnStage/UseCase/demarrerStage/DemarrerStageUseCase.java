@@ -10,10 +10,9 @@ import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
 /**
  * Cas d'usage « démarrer un stage ».
  *
- * <p>Fait passer une mise en stage de {@code EN_ATTENTE} à {@code EN_COURS}.
- * Sans ce cas d'usage, aucun stage créé par l'API ne pouvait atteindre le
- * statut {@code TERMINE}, et l'insertion professionnelle restait donc
- * inatteignable.</p>
+ * <p>Fait passer une mise en stage {@code EN_COURS} : l'opération est
+ * idempotente et complète la date de début si elle est absente. Une mise en
+ * stage est créée directement {@code EN_COURS} (ped1.md, section 1.3).</p>
  */
 @Service
 @Transactional

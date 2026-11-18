@@ -31,7 +31,7 @@ import fonea.ped.useCase.useCaseRecrutement.ports.TypeDocumentRepository;
  */
 @RestController
 @RequestMapping("/api/referentiel")
-@PreAuthorize("hasAuthority('PERM_REFERENTIEL_LIRE')")
+@PreAuthorize("hasAuthority('PERM_REFERENTIEL_CONSULTER')")
 public class ReferentielController {
 
     private final SecteurRepository secteurRepository;

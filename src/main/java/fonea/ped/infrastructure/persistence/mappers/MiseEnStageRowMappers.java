@@ -6,6 +6,7 @@ import fonea.ped.domain.MiseEnStage.Renouvellement;
 import fonea.ped.domain.MiseEnStage.StatutStage;
 
 import java.sql.Date;
+import java.sql.Timestamp;
 
 public final class MiseEnStageRowMappers {
 
@@ -15,13 +16,18 @@ public final class MiseEnStageRowMappers {
         Date debut = rs.getDate("dateDebut");
         Date fin = rs.getDate("dateFin");
         String statut = rs.getString("StatutStage");
+        Timestamp annulation = rs.getTimestamp("dateAnnulation");
         return new MiseEnStage(
                 rs.getString("idMiseStage"),
                 debut != null ? debut.toLocalDate() : null,
                 fin != null ? fin.toLocalDate() : null,
                 statut != null ? StatutStage.valueOf(statut) : null,
                 rs.getString("idSelection"),
-                rs.getString("idEntreprise")
+                rs.getString("idEntreprise"),
+                rs.getString("idAuteurAnnulation"),
+                annulation != null ? annulation.toLocalDateTime() : null,
+                rs.getString("motifAnnulation"),
+                rs.getBoolean("sansInsertion")
         );
     };
 
@@ -30,7 +36,10 @@ public final class MiseEnStageRowMappers {
         return new Decrochage(
                 rs.getString("idDecrochage"),
                 date != null ? date.toLocalDate() : null,
-                rs.getString("idMiseStage")
+                rs.getString("idMiseStage"),
+                rs.getString("idAuteur"),
+                rs.getString("idMotifDecrochage"),
+                rs.getString("motif")
         );
     };
 

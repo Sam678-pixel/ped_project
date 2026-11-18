@@ -8,5 +8,6 @@ public interface OffreQualificationRepository {
 	
 	OffreQualification sauvegarder(OffreQualification liaison);
     List<OffreQualification> trouverParOffre(String idOffre);
+    void supprimerParOffre(String idOffre);
     String prochainId();
 }

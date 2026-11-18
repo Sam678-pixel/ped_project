@@ -42,6 +42,7 @@ import fonea.ped.useCase.useCaseOffres.ports.EntrepriseSecteurRepository;
 import fonea.ped.useCase.useCaseOffres.ports.MetierRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreCompetenceRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreCritereRepository;
+import fonea.ped.useCase.useCaseOffres.ports.OffreImageRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffrePrerequisRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreQualificationRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
@@ -55,6 +56,8 @@ import fonea.ped.useCase.useCaseOffres.ports.TechniqueLinguistiqueRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureDocumentRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.DocumentRepository;
+import fonea.ped.useCase.useCaseRecrutement.ports.EntretienRepository;
+import fonea.ped.useCase.useCaseRecrutement.ports.LotPreselectionRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionCritereRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
@@ -156,6 +159,11 @@ public class GatewayConfiguration {
     }
 
     @Bean
+    public OffreImageRepository offreImageRepository() {
+        return new OffreGateways.OffreImageGateway();
+    }
+
+    @Bean
     public PublicationRepository publicationRepository() {
         return new OffreGateways.PublicationGateway();
     }
@@ -223,8 +231,18 @@ public class GatewayConfiguration {
     }
 
     @Bean
+    public LotPreselectionRepository lotPreselectionRepository() {
+        return new RecrutementGateways.LotPreselectionGateway();
+    }
+
+    @Bean
     public SelectionRepository selectionRepository() {
         return new RecrutementGateways.SelectionGateway();
+    }
+
+    @Bean
+    public EntretienRepository entretienRepository() {
+        return new RecrutementGateways.EntretienGateway();
     }
 
     @Bean

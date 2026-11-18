@@ -7,6 +7,7 @@ import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
 
 import java.sql.*;
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.*;
 
 /**
@@ -18,13 +19,17 @@ public class JdbcPreselectionRepository implements PreselectionRepository {
     // ============ SQL ============
 
     private static final String SQL_SAVE = """
-        INSERT INTO Preselection (idPreselection, datePreselection, StatutPreselection, idAgent, idCandidature)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO Preselection (idPreselection, datePreselection, StatutPreselection,
+            idAgent, idCandidature, idLot, dateValidation, dateFinValidite)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
             datePreselection = VALUES(datePreselection),
             StatutPreselection = VALUES(StatutPreselection),
             idAgent = VALUES(idAgent),
-            idCandidature = VALUES(idCandidature)
+            idCandidature = VALUES(idCandidature),
+            idLot = VALUES(idLot),
+            dateValidation = VALUES(dateValidation),
+            dateFinValidite = VALUES(dateFinValidite)
         """;
 
     private static final String SQL_FIND_ID =
@@ -38,6 +43,22 @@ public class JdbcPreselectionRepository implements PreselectionRepository {
 
     private static final String SQL_FIND_BY_AGENT =
         "SELECT * FROM Preselection WHERE idAgent = ?";
+
+    private static final String SQL_FIND_BY_OFFRE = """
+        SELECT p.* FROM Preselection p
+        JOIN Candidature c ON c.idCandidature = p.idCandidature
+        JOIN Publication pub ON pub.idPublication = c.idPublication
+        WHERE pub.idOffre = ?
+        ORDER BY p.idPreselection
+        """;
+
+    private static final String SQL_FIND_PERIMEES = """
+        SELECT * FROM Preselection
+        WHERE dateValidation IS NOT NULL
+          AND dateFinValidite IS NOT NULL
+          AND dateFinValidite <= ?
+          AND StatutPreselection = 'PRESELECTIONNEE'
+        """;
 
     private static final String SQL_EXISTS_CAND =
         "SELECT 1 FROM Preselection WHERE idCandidature = ?";
@@ -66,6 +87,17 @@ public class JdbcPreselectionRepository implements PreselectionRepository {
             ps.setString(3, preselection.getStatutPreselection().name());
             ps.setString(4, preselection.getIdAgent());
             ps.setString(5, preselection.getIdCandidature());
+            ps.setString(6, preselection.getIdLot());
+            if (preselection.getDateValidation() != null) {
+                ps.setDate(7, Date.valueOf(preselection.getDateValidation()));
+            } else {
+                ps.setNull(7, Types.DATE);
+            }
+            if (preselection.getDateFinValidite() != null) {
+                ps.setDate(8, Date.valueOf(preselection.getDateFinValidite()));
+            } else {
+                ps.setNull(8, Types.DATE);
+            }
 
             ps.executeUpdate();
             return preselection;
@@ -117,6 +149,33 @@ public class JdbcPreselectionRepository implements PreselectionRepository {
     @Override
     public List<Preselection> trouverParAgent(String idAgent) {
         return trouverListe(SQL_FIND_BY_AGENT, idAgent);
+    }
+
+    @Override
+    public List<Preselection> trouverParOffre(String idOffre) {
+        return trouverListe(SQL_FIND_BY_OFFRE, idOffre);
+    }
+
+    @Override
+    public List<Preselection> trouverPerimees(LocalDate date) {
+        if (date == null) {
+            throw new IllegalArgumentException("La date de référence est obligatoire.");
+        }
+        List<Preselection> resultats = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_FIND_PERIMEES)) {
+
+            ps.setDate(1, Date.valueOf(date));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    resultats.add(RecrutementRowMappers.PRESELECTION.map(rs));
+                }
+            }
+            return resultats;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur JDBC trouverPerimees Preselection", e);
+        }
     }
 
     private List<Preselection> trouverListe(String sql, String param) {

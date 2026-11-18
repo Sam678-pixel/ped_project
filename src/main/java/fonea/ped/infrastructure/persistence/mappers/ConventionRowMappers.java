@@ -6,12 +6,8 @@ import fonea.ped.domain.convention.model.StatutConvention;
 import fonea.ped.domain.convention.model.TypeConvention;
 
 import java.sql.Date;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.time.LocalDate;
 
 public final class ConventionRowMappers {
-	
 
     private ConventionRowMappers() {}
 
@@ -22,11 +18,12 @@ public final class ConventionRowMappers {
                 de != null ? de.toLocalDate() : null,
                 rs.getObject("tauxFonea") != null ? rs.getDouble("tauxFonea") : null,
                 rs.getObject("tauxEntreprise") != null ? rs.getDouble("tauxEntreprise") : null,
-                rs.getString("SatutConvention")!= null ? StatutConvention.valueOf(rs.getString("SatutConvention")) : null,
-                rs.getString("TypeConvention")!= null ? new TypeConvention(rs.getString("TypeConvention")) : null,
-                rs.getString("idEntreprise")
+                rs.getString("StatutConvention") != null ? StatutConvention.valueOf(rs.getString("StatutConvention")) : null,
+                rs.getString("TypeConvention") != null ? new TypeConvention(rs.getString("TypeConvention")) : null,
+                rs.getString("idEntreprise"),
+                rs.getString("cheminPdf"),
+                rs.getString("hashPdf")
         );
-
     };
 
     public static final RowMapper<Resiliation> RESILIATION = rs -> {
@@ -35,7 +32,9 @@ public final class ConventionRowMappers {
                 rs.getString("idResiliation"),
                 dr != null ? dr.toLocalDate() : null,
                 rs.getString("initiateur"),
-                rs.getString("idConvention")
+                rs.getString("idConvention"),
+                null,
+                rs.getString("precision")
         );
     };
 }

@@ -38,26 +38,13 @@ class ValiderConventionUseCaseTest {
                 5.0,
                 statut,
                 new TypeConvention("TYP_STAGE"),
-                "ENT-1");
+                "ENT-1",
+                "storage/conventions/CNV-1.pdf",
+                "hash-1");
     }
 
     @Test
-    @DisplayName("Une convention en brouillon passe à ACTIVE et est persistée")
-    void valideUneConventionEnBrouillon() {
-        Convention convention = convention(StatutConvention.BROUILLON);
-        when(conventionRepository.trouverParId("CNV-1")).thenReturn(Optional.of(convention));
-
-        ValiderConventionResponse reponse =
-                useCase.executer(new ValiderConventionRequest("CNV-1"));
-
-        assertThat(reponse.getIdConvention()).isEqualTo("CNV-1");
-        assertThat(reponse.getStatut()).isEqualTo(StatutConvention.ACTIVE);
-        assertThat(convention.getStatutConvention()).isEqualTo(StatutConvention.ACTIVE);
-        verify(conventionRepository).sauvegarder(convention);
-    }
-
-    @Test
-    @DisplayName("Une convention introuvable est signalée")
+    @DisplayName("Une convention introuvable est signalee")
     void refuseUneConventionIntrouvable() {
         when(conventionRepository.trouverParId("CNV-X")).thenReturn(Optional.empty());
 
@@ -66,7 +53,7 @@ class ValiderConventionUseCaseTest {
     }
 
     @Test
-    @DisplayName("Une convention résiliée ne peut plus être validée")
+    @DisplayName("Une convention resiliee ne peut plus etre validee")
     void refuseUneConventionResiliee() {
         when(conventionRepository.trouverParId("CNV-1"))
                 .thenReturn(Optional.of(convention(StatutConvention.RESILIEE)));
@@ -78,7 +65,7 @@ class ValiderConventionUseCaseTest {
     }
 
     @Test
-    @DisplayName("Valider une convention déjà active est idempotent")
+    @DisplayName("Valider une convention deja active est idempotent")
     void neReecritPasUneConventionDejaActive() {
         when(conventionRepository.trouverParId("CNV-1"))
                 .thenReturn(Optional.of(convention(StatutConvention.ACTIVE)));

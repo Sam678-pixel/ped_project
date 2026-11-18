@@ -21,7 +21,7 @@ import fonea.ped.domain.exceptions.MiseEnStageIntrouvableException;
 import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
 
 /**
- * Tests du cas d'usage « démarrer un stage ».
+ * Tests du cas d'usage « demarrer un stage ».
  */
 class DemarrerStageUseCaseTest {
 
@@ -31,15 +31,15 @@ class DemarrerStageUseCaseTest {
     private final DemarrerStageUseCase useCase =
             new DemarrerStageUseCase(miseEnStageRepository);
 
-    private static MiseEnStage stage(StatutStage statut) {
-        return new MiseEnStage("MES-1", LocalDate.of(2026, 9, 1),
+    private static MiseEnStage stage(StatutStage statut, LocalDate dateDebut) {
+        return new MiseEnStage("MES-1", dateDebut,
                 LocalDate.of(2026, 12, 1), statut, "SEL-1", "ENT-1");
     }
 
     @Test
-    @DisplayName("Un stage en attente passe en cours et est persiste")
-    void demarreUnStageEnAttente() {
-        MiseEnStage miseEnStage = stage(StatutStage.EN_ATTENTE);
+    @DisplayName("Un stage en cours sans date de debut est complete et persiste")
+    void demarreUnStageEnCours() {
+        MiseEnStage miseEnStage = stage(StatutStage.EN_COURS, null);
         when(miseEnStageRepository.trouverParId("MES-1"))
                 .thenReturn(Optional.of(miseEnStage));
 
@@ -48,11 +48,25 @@ class DemarrerStageUseCaseTest {
 
         assertThat(reponse.getIdMiseStage()).isEqualTo("MES-1");
         assertThat(reponse.getStatutStage()).isEqualTo(StatutStage.EN_COURS);
-        assertThat(reponse.getDateDebut()).isEqualTo(LocalDate.of(2026, 9, 1));
+        assertThat(reponse.getDateDebut()).isEqualTo(LocalDate.now());
 
         ArgumentCaptor<MiseEnStage> captor = ArgumentCaptor.forClass(MiseEnStage.class);
         verify(miseEnStageRepository).sauvegarder(captor.capture());
         assertThat(captor.getValue().getStatutStage()).isEqualTo(StatutStage.EN_COURS);
+    }
+
+    @Test
+    @DisplayName("Demarrer un stage deja en cours conserve sa date planifiee")
+    void demarrerEstIdempotent() {
+        LocalDate debutPlanifie = LocalDate.of(2026, 9, 1);
+        when(miseEnStageRepository.trouverParId("MES-1"))
+                .thenReturn(Optional.of(stage(StatutStage.EN_COURS, debutPlanifie)));
+
+        DemarrerStageResponse reponse =
+                useCase.executer(new DemarrerStageRequest("MES-1"));
+
+        assertThat(reponse.getDateDebut()).isEqualTo(debutPlanifie);
+        assertThat(reponse.getStatutStage()).isEqualTo(StatutStage.EN_COURS);
     }
 
     @Test
@@ -68,22 +82,10 @@ class DemarrerStageUseCaseTest {
     }
 
     @Test
-    @DisplayName("Un stage deja en cours ne peut pas etre redemarre")
-    void refuseUnStageDejaEnCours() {
-        when(miseEnStageRepository.trouverParId("MES-1"))
-                .thenReturn(Optional.of(stage(StatutStage.EN_COURS)));
-
-        assertThatThrownBy(() -> useCase.executer(new DemarrerStageRequest("MES-1")))
-                .isInstanceOf(IllegalStateException.class);
-
-        verify(miseEnStageRepository, never()).sauvegarder(any());
-    }
-
-    @Test
     @DisplayName("Un stage termine ne peut pas etre redemarre")
     void refuseUnStageTermine() {
         when(miseEnStageRepository.trouverParId("MES-1"))
-                .thenReturn(Optional.of(stage(StatutStage.TERMINE)));
+                .thenReturn(Optional.of(stage(StatutStage.TERMINEE, LocalDate.of(2026, 9, 1))));
 
         assertThatThrownBy(() -> useCase.executer(new DemarrerStageRequest("MES-1")))
                 .isInstanceOf(IllegalStateException.class);

@@ -13,6 +13,8 @@ public interface InsertionRepository {
 
     List<Insertion> trouverToutes();
     
+    long compterInsertions();
+    
     //public List<Insertion> trouverParPoste (String id);
 
     Optional<Insertion> trouverParMiseEnStage(String idMiseStage);

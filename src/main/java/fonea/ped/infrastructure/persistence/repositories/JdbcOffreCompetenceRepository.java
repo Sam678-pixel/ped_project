@@ -22,6 +22,8 @@ public class JdbcOffreCompetenceRepository implements OffreCompetenceRepository 
         "INSERT IGNORE INTO offre_competence (idOffre, idCompetence) VALUES (?, ?)";
     private static final String SQL_FIND_OFFRE =
         "SELECT idOffre, idCompetence FROM offre_competence WHERE idOffre = ?";
+    private static final String SQL_DELETE_OFFRE =
+        "DELETE FROM offre_competence WHERE idOffre = ?";
 
     @Override
     public OffreCompetence sauvegarder(OffreCompetence liaison) {
@@ -54,5 +56,16 @@ public class JdbcOffreCompetenceRepository implements OffreCompetenceRepository 
     @Override
     public String prochainId() {
         return "OCOM-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    @Override
+    public void supprimerParOffre(String idOffre) {
+        try (Connection c = DatabaseConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_DELETE_OFFRE)) {
+            ps.setString(1, idOffre);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur JDBC supprimerParOffre OffreCompetence", e);
+        }
     }
 }

@@ -46,32 +46,36 @@ class TerminerStageUseCaseTest {
         TerminerStageResponse reponse =
                 useCase.executer(new TerminerStageRequest("MES-1"));
 
-        assertThat(reponse.getStatutStage()).isEqualTo(StatutStage.TERMINE);
+        assertThat(reponse.getStatutStage()).isEqualTo(StatutStage.TERMINEE);
         assertThat(reponse.getDateFin()).isEqualTo(LocalDate.now());
 
         ArgumentCaptor<MiseEnStage> captor = ArgumentCaptor.forClass(MiseEnStage.class);
         verify(miseEnStageRepository).sauvegarder(captor.capture());
-        assertThat(captor.getValue().getStatutStage()).isEqualTo(StatutStage.TERMINE);
+        assertThat(captor.getValue().getStatutStage()).isEqualTo(StatutStage.TERMINEE);
+        // Un stage termine est enregistre par defaut comme sans insertion (RG-52).
+        assertThat(captor.getValue().isSansInsertion()).isTrue();
     }
 
     @Test
-    @DisplayName("Un stage renouvele peut etre termine")
+    @DisplayName("Un stage renouvele reste en cours et peut etre termine")
     void termineUnStageRenouvele() {
+        MiseEnStage renouvele = new MiseEnStage("MES-1", LocalDate.of(2027, 1, 1),
+                LocalDate.of(2027, 4, 1), StatutStage.EN_COURS, "SEL-1", "ENT-1");
         when(miseEnStageRepository.trouverParId("MES-1"))
-                .thenReturn(Optional.of(stage(StatutStage.RENOUVELE)));
+                .thenReturn(Optional.of(renouvele));
 
         TerminerStageResponse reponse =
                 useCase.executer(new TerminerStageRequest("MES-1"));
 
-        assertThat(reponse.getStatutStage()).isEqualTo(StatutStage.TERMINE);
+        assertThat(reponse.getStatutStage()).isEqualTo(StatutStage.TERMINEE);
         verify(miseEnStageRepository).sauvegarder(any());
     }
 
     @Test
-    @DisplayName("Un stage en attente ne peut pas etre termine")
-    void refuseUnStageEnAttente() {
+    @DisplayName("Un stage annule ne peut pas etre termine")
+    void refuseUnStageAnnule() {
         when(miseEnStageRepository.trouverParId("MES-1"))
-                .thenReturn(Optional.of(stage(StatutStage.EN_ATTENTE)));
+                .thenReturn(Optional.of(stage(StatutStage.ANNULEE)));
 
         assertThatThrownBy(() -> useCase.executer(new TerminerStageRequest("MES-1")))
                 .isInstanceOf(IllegalStateException.class);

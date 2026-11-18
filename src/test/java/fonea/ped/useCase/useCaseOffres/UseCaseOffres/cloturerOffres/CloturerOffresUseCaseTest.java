@@ -1,0 +1,72 @@
+package fonea.ped.useCase.useCaseOffres.UseCaseOffres.cloturerOffres;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import fonea.ped.domain.Offres.OffresStages;
+import fonea.ped.domain.Offres.StatutOffre;
+import fonea.ped.domain.exceptions.ConflitVersionException;
+import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
+
+/** Tests de la clôture automatique des offres échues (RG-18). */
+class CloturerOffresUseCaseTest {
+
+    private final OffreRepository offreRepository = mock(OffreRepository.class);
+    private final CloturerOffresUseCase useCase = new CloturerOffresUseCase(offreRepository);
+
+    private static OffresStages offreEchue(int version) {
+        return new OffresStages(
+                "OFF-1", "Stage", "Description", "Bujumbura", 6, StatutOffre.PUBLIEE, 2,
+                "POS-1", "DOM-1", "CNV-1", LocalDate.now().minusDays(1), version,
+                "AG-1", "AG-1", null,
+                LocalDateTime.now().minusDays(10), null, null, null, true);
+    }
+
+    @Test
+    @DisplayName("Les offres échues sont clôturées et leur version mise à jour")
+    void clotureLesOffresEchues() {
+        OffresStages offre = offreEchue(3);
+        when(offreRepository.trouverACloturer(LocalDate.now())).thenReturn(List.of(offre));
+
+        int cloturees = useCase.executer();
+
+        assertThat(cloturees).isEqualTo(1);
+        assertThat(offre.getStatutOffre()).isEqualTo(StatutOffre.CLOTUREE);
+        verify(offreRepository).mettreAJour(offre, 3);
+    }
+
+    @Test
+    @DisplayName("Un conflit de version n'interrompt pas le traitement des autres offres")
+    void ignoreUnConflitDeVersion() {
+        OffresStages offre = offreEchue(1);
+        when(offreRepository.trouverACloturer(LocalDate.now())).thenReturn(List.of(offre));
+        when(offreRepository.mettreAJour(any(OffresStages.class), anyInt()))
+                .thenThrow(new ConflitVersionException("OFF-1", 1, 2));
+
+        int cloturees = useCase.executer();
+
+        assertThat(cloturees).isZero();
+        verify(offreRepository).mettreAJour(offre, 1);
+    }
+
+    @Test
+    @DisplayName("Aucune offre à clôturer : aucun appel d'écriture")
+    void rienAFaireSiAucuneOffre() {
+        when(offreRepository.trouverACloturer(LocalDate.now())).thenReturn(List.of());
+
+        assertThat(useCase.executer()).isZero();
+        verify(offreRepository, never()).mettreAJour(any(), anyInt());
+    }
+}

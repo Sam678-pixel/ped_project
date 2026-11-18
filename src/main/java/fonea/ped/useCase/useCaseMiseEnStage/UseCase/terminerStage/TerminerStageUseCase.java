@@ -10,8 +10,9 @@ import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
 /**
  * Cas d'usage « terminer un stage ».
  *
- * <p>Fait passer une mise en stage de {@code EN_COURS} (ou {@code RENOUVELE})
- * à {@code TERMINE}. C'est la condition nécessaire à l'insertion
+ * <p>Fait passer une mise en stage {@code EN_COURS} à {@code TERMINEE}.
+ * Le renouvellement ne crée pas de statut : la période prolongée reste
+ * {@code EN_COURS}. C'est la condition nécessaire à l'insertion
  * professionnelle, qui exige un stage terminé.</p>
  */
 @Service
@@ -31,6 +32,9 @@ public class TerminerStageUseCase {
                         request.getIdMiseStage()));
 
         miseEnStage.terminer();
+        // Par défaut, un stage terminé est enregistré comme sans insertion :
+        // seul un contrat accepté par le diplômé inversera ce marqueur (RG-52).
+        miseEnStage.marquerSansInsertion(true);
         miseEnStageRepository.sauvegarder(miseEnStage);
 
         return new TerminerStageResponse(

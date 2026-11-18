@@ -10,6 +10,7 @@ import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
 import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
+import fonea.ped.useCase.useCaseRecrutement.ports.EntretienRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
 
@@ -26,6 +27,7 @@ import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
 public class ChaineRecrutement {
 
     private final SelectionRepository selectionRepository;
+    private final EntretienRepository entretienRepository;
     private final PreselectionRepository preselectionRepository;
     private final CandidatureRepository candidatureRepository;
     private final PublicationRepository publicationRepository;
@@ -34,6 +36,7 @@ public class ChaineRecrutement {
     private final MiseEnStageRepository miseEnStageRepository;
 
     public ChaineRecrutement(SelectionRepository selectionRepository,
+                             EntretienRepository entretienRepository,
                              PreselectionRepository preselectionRepository,
                              CandidatureRepository candidatureRepository,
                              PublicationRepository publicationRepository,
@@ -41,6 +44,7 @@ public class ChaineRecrutement {
                              ConventionRepository conventionRepository,
                              MiseEnStageRepository miseEnStageRepository) {
         this.selectionRepository = selectionRepository;
+        this.entretienRepository = entretienRepository;
         this.preselectionRepository = preselectionRepository;
         this.candidatureRepository = candidatureRepository;
         this.publicationRepository = publicationRepository;
@@ -80,9 +84,39 @@ public class ChaineRecrutement {
                 .flatMap(selection -> entrepriseDeLaPreselection(selection.getIdPreselection()));
     }
 
+    /** @return l'id de l'entreprise propriétaire de l'entretien (RG-40). */
+    public Optional<String> entrepriseDeLEntretien(String idEntretien) {
+        return entretienRepository.trouverParId(idEntretien)
+                .flatMap(entretien -> entrepriseDeLaSelection(entretien.getIdSelection()));
+    }
+
     /** @return l'id de l'entreprise propriétaire de la mise en stage, si la chaîne est complète. */
     public Optional<String> entrepriseDeLaMiseEnStage(String idMiseStage) {
         return miseEnStageRepository.trouverParId(idMiseStage)
                 .flatMap(mise -> entrepriseDeLaSelection(mise.getIdSelection()));
+    }
+
+    /** @return l'id du diplômé propriétaire de la candidature. */
+    public Optional<String> diplomeDeLaCandidature(String idCandidature) {
+        return candidatureRepository.trouverParId(idCandidature)
+                .map(candidature -> candidature.getIdDiplome());
+    }
+
+    /** @return l'id du diplômé propriétaire de la présélection. */
+    public Optional<String> diplomeDeLaPreselection(String idPreselection) {
+        return preselectionRepository.trouverParId(idPreselection)
+                .flatMap(preselection -> diplomeDeLaCandidature(preselection.getIdCandidature()));
+    }
+
+    /** @return l'id du diplômé propriétaire de la sélection. */
+    public Optional<String> diplomeDeLaSelection(String idSelection) {
+        return selectionRepository.trouverParId(idSelection)
+                .flatMap(selection -> diplomeDeLaPreselection(selection.getIdPreselection()));
+    }
+
+    /** @return l'id du diplômé propriétaire de la mise en stage. */
+    public Optional<String> diplomeDeLaMiseEnStage(String idMiseStage) {
+        return miseEnStageRepository.trouverParId(idMiseStage)
+                .flatMap(mise -> diplomeDeLaSelection(mise.getIdSelection()));
     }
 }

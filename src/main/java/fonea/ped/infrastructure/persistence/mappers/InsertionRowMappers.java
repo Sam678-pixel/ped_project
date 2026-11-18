@@ -25,14 +25,19 @@ public final class InsertionRowMappers {
     public static final RowMapper<Contrat> CONTRAT = rs -> {
         Date debut = rs.getDate("dateDebut");
         Date fin = rs.getDate("dateFin");
+        Date reponse = rs.getDate("dateReponse");
         Double salaire = rs.getObject("Salaire") != null ? rs.getDouble("Salaire") : null;
+        String statut = rs.getString("statutContrat");
         return new Contrat(
                 rs.getString("idContrat"),
                 debut != null ? debut.toLocalDate() : null,
                 fin != null ? fin.toLocalDate() : null,
                 salaire,
                 rs.getString("idTypeContrat"),
-                rs.getString("idInsertion")
+                rs.getString("idInsertion"),
+                statut != null ? fonea.ped.domain.insertion.StatutContrat.valueOf(statut) : null,
+                reponse != null ? reponse.toLocalDate() : null,
+                rs.getString("motifRefus")
         );
     };
 }

@@ -15,13 +15,13 @@ public class OffrePresenter {
         vm.setIntitule(response.getIntitule());
         vm.setVilleStage(response.getVilleStage());
         vm.setDuree(response.getDuree() != null
-                ? response.getDuree() + " jours" : "—");
+                ? response.getDuree() + " jours" : "-");
         vm.setNbrePlaces(String.valueOf(response.getNbrePlaces()));
         vm.setStatut(traduireStatut(response.getStatut()));
         vm.setIdConvention(String.valueOf(response.getIdConvention()));
         vm.setIdDomaine(String.valueOf(response.getIdDomaine()));
         vm.setIdPoste(String.valueOf(response.getIdPoste()));
-        vm.setMessage("✅ Offre créée avec succès.");
+        vm.setMessage("Offre creee avec succes.");
         return vm;
     }
 
@@ -29,10 +29,11 @@ public class OffrePresenter {
         if (statut == null) return "Inconnu";
         return switch (statut) {
             case BROUILLON -> "Brouillon";
-            case PUBLIEE -> "Publiée";
-            case CLOTUREE -> "Clôturée";
-            case ANNULEE -> "Annulée";
-		default -> throw new IllegalArgumentException("Unexpected value: " + statut);
+            case EN_ATTENTE -> "En attente";
+            case PUBLIEE -> "Publiee";
+            case SUSPENDUE -> "Suspendue";
+            case CLOTUREE -> "Cloturee";
+            case RETIREE -> "Retiree";
         };
     }
 }

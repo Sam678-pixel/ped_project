@@ -12,15 +12,17 @@ import java.util.*;
 public class JdbcConventionRepository implements ConventionRepository {
 
     private static final String SQL_SAVE = """
-        INSERT INTO Convention (idConvention, dateEffet, tauxFonea, tauxEntreprise, SatutConvention, TypeConvention, idEntreprise)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO Convention (idConvention, dateEffet, tauxFonea, tauxEntreprise, StatutConvention, TypeConvention, idEntreprise, cheminPdf, hashPdf)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
             dateEffet = VALUES(dateEffet),
             tauxFonea = VALUES(tauxFonea),
             tauxEntreprise = VALUES(tauxEntreprise),
-            SatutConvention = VALUES(SatutConvention),
+            StatutConvention = VALUES(StatutConvention),
             TypeConvention = VALUES(TypeConvention),
-            idEntreprise = VALUES(idEntreprise)
+            idEntreprise = VALUES(idEntreprise),
+            cheminPdf = VALUES(cheminPdf),
+            hashPdf = VALUES(hashPdf)
         """;
     private static final String SQL_FIND_ID =
         "SELECT * FROM Convention WHERE idConvention = ?";
@@ -29,7 +31,7 @@ public class JdbcConventionRepository implements ConventionRepository {
     private static final String SQL_FIND_BY_ENTREPRISE =
         "SELECT * FROM Convention WHERE idEntreprise = ? ORDER BY dateEffet DESC";
     private static final String SQL_FIND_ACTIVES =
-        "SELECT * FROM Convention WHERE SatutConvention = 'ACTIVE'";
+        "SELECT * FROM Convention WHERE StatutConvention = 'ACTIVE'";
     private static final String SQL_EXISTS =
         "SELECT 1 FROM Convention WHERE idConvention = ?";
     private static final String SQL_DELETE =
@@ -49,6 +51,8 @@ public class JdbcConventionRepository implements ConventionRepository {
             ps.setString(5, c.getStatutConvention()!=null ? c.getStatutConvention().name():null);
             ps.setString(6, c.getTypeConvention().getIdTypeConvention());
             ps.setString(7, c.getIdEntreprise());
+            ps.setString(8, c.getCheminPdf());
+            ps.setString(9, c.getHashPdf());
             ps.executeUpdate();
             return c;
         } catch (SQLException e) {

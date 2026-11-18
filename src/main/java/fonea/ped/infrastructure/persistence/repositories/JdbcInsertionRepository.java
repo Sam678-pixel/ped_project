@@ -24,6 +24,7 @@ public class JdbcInsertionRepository implements InsertionRepository {
     private static final String SQL_FIND_MES = "SELECT * FROM Insertion WHERE idMiseStage = ?";
     private static final String SQL_EXISTS_MES = "SELECT 1 FROM Insertion WHERE idMiseStage = ?";
     private static final String SQL_EXISTS = "SELECT 1 FROM Insertion WHERE idInsertion = ?";
+    private static final String SQL_COUNT_ALL = "SELECT COUNT(*) FROM Insertion";
     private static final String SQL_DELETE = "DELETE FROM Insertion WHERE idInsertion = ?";
 
     @Override public Insertion sauvegarder(Insertion i) {
@@ -57,6 +58,14 @@ public class JdbcInsertionRepository implements InsertionRepository {
             while (rs.next()) list.add(InsertionRowMappers.INSERTION.map(rs));
             return list;
         } catch (SQLException e) { throw new RuntimeException("JDBC Insertion findAll", e); }
+    }
+
+    @Override public long compterInsertions() {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(SQL_COUNT_ALL);
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getLong(1) : 0L;
+        } catch (SQLException e) { throw new RuntimeException("JDBC Insertion count", e); }
     }
 
     @Override public Optional<Insertion> trouverParMiseEnStage(String idMiseStage) {

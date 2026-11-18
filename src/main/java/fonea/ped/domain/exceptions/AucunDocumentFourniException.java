@@ -1,8 +1,9 @@
 package fonea.ped.domain.exceptions;
 
-public class AucunDocumentFourniException extends DomaineException{
-	public AucunDocumentFourniException(){
-		super("La candidature doit contenir au moins un document.");
-	}
+public class AucunDocumentFourniException extends DomaineException {
 
+    public AucunDocumentFourniException() {
+        super("Les documents de candidature sont obligatoires "
+                + "(CV, CNI, diplôme, récépissé, photo).");
+    }
 }
