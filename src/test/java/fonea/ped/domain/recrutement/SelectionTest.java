@@ -1,4 +1,4 @@
-package fonea.ped.domain.recrutement;
+package fonea.ped.entity.recrutement;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -101,7 +101,7 @@ class SelectionTest {
         s.annuler("UTIL-1", java.time.LocalDateTime.now(), "Motif");
 
         assertThatThrownBy(() -> s.annuler("UTIL-2", java.time.LocalDateTime.now(), "Autre"))
-                .isInstanceOf(fonea.ped.domain.exceptions.SelectionDejaAnnuleeException.class);
+                .isInstanceOf(fonea.ped.entity.exceptions.SelectionDejaAnnuleeException.class);
     }
 
     @Test
@@ -110,7 +110,7 @@ class SelectionTest {
         Selection s = creerSelection(StatutCandidature.VALIDEE);
 
         assertThatThrownBy(() -> s.annuler("UTIL-1", java.time.LocalDateTime.now(), "Motif"))
-                .isInstanceOf(fonea.ped.domain.exceptions.SelectionNonAnnulableException.class);
+                .isInstanceOf(fonea.ped.entity.exceptions.SelectionNonAnnulableException.class);
     }
 
     @Test
@@ -118,10 +118,10 @@ class SelectionTest {
     void annulationExigeAuteurEtMotif() {
         assertThatThrownBy(() -> creerSelection(StatutCandidature.SELECTIONNEE)
                 .annuler(null, java.time.LocalDateTime.now(), "Motif"))
-                .isInstanceOf(fonea.ped.domain.exceptions.AuteurDecisionObligatoireException.class);
+                .isInstanceOf(fonea.ped.entity.exceptions.AuteurDecisionObligatoireException.class);
         assertThatThrownBy(() -> creerSelection(StatutCandidature.SELECTIONNEE)
                 .annuler("UTIL-1", java.time.LocalDateTime.now(), " "))
-                .isInstanceOf(fonea.ped.domain.exceptions.MotifCandidatureObligatoireException.class);
+                .isInstanceOf(fonea.ped.entity.exceptions.MotifCandidatureObligatoireException.class);
     }
 
     @Test

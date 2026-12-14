@@ -20,3 +20,4 @@ public class PedApplication {
         SpringApplication.run(PedApplication.class, args);
     }
 }
+

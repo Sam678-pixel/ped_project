@@ -10,13 +10,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.OffreImage;
+import fonea.ped.entity.Offres.OffreImage;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.OffreRowMappers;
-import fonea.ped.useCase.useCaseOffres.ports.OffreImageRepository;
 
 /** Implémentation JDBC de la galerie d'images d'une offre (RG-12). */
-public class JdbcOffreImageRepository implements OffreImageRepository {
+public class JdbcOffreImageRepository {
 
     private static final String SQL_SAVE = """
         INSERT INTO offre_image (idImage, chemin, dateAjout, ordre, idOffre)
@@ -46,7 +45,6 @@ public class JdbcOffreImageRepository implements OffreImageRepository {
     private static final String SQL_DELETE_OFFRE =
         "DELETE FROM offre_image WHERE idOffre = ?";
 
-    @Override
     public OffreImage sauvegarder(OffreImage image) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_SAVE)) {
@@ -66,7 +64,6 @@ public class JdbcOffreImageRepository implements OffreImageRepository {
         }
     }
 
-    @Override
     public Optional<OffreImage> trouverParId(String idImage) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_FIND_ID)) {
@@ -81,7 +78,6 @@ public class JdbcOffreImageRepository implements OffreImageRepository {
         }
     }
 
-    @Override
     public List<OffreImage> trouverParOffre(String idOffre) {
         List<OffreImage> resultats = new ArrayList<>();
         try (Connection c = DatabaseConnection.getConnection();
@@ -96,7 +92,6 @@ public class JdbcOffreImageRepository implements OffreImageRepository {
         }
     }
 
-    @Override
     public int compterParOffre(String idOffre) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_COUNT_OFFRE)) {
@@ -109,7 +104,6 @@ public class JdbcOffreImageRepository implements OffreImageRepository {
         }
     }
 
-    @Override
     public void mettreAJourOrdre(String idImage, int ordre) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_UPDATE_ORDRE)) {
@@ -121,7 +115,6 @@ public class JdbcOffreImageRepository implements OffreImageRepository {
         }
     }
 
-    @Override
     public void supprimer(String idImage) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_DELETE)) {
@@ -132,7 +125,6 @@ public class JdbcOffreImageRepository implements OffreImageRepository {
         }
     }
 
-    @Override
     public void supprimerParOffre(String idOffre) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_DELETE_OFFRE)) {
@@ -143,8 +135,8 @@ public class JdbcOffreImageRepository implements OffreImageRepository {
         }
     }
 
-    @Override
     public String prochainId() {
         return "IMG-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+

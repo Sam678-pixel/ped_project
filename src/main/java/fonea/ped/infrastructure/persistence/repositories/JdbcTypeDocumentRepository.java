@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.recrutement.TypeDocument;
+import fonea.ped.entity.recrutement.TypeDocument;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseRecrutement.ports.TypeDocumentRepository;
+import fonea.ped.usecase.parametres.TypeDocumentRepository;
 
 /**
  * Implementation JDBC du port TypeDocumentRepository (table TypeDocument).
@@ -94,3 +94,5 @@ public class JdbcTypeDocumentRepository implements TypeDocumentRepository {
         return "TDOC-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

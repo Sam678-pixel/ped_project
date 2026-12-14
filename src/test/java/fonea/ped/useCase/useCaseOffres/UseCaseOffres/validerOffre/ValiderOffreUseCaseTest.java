@@ -19,20 +19,20 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.Publication;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.convention.model.Convention;
-import fonea.ped.domain.convention.model.StatutConvention;
-import fonea.ped.domain.convention.model.TypeConvention;
-import fonea.ped.domain.exceptions.ConflitVersionException;
-import fonea.ped.domain.exceptions.ConventionNonActiveException;
-import fonea.ped.domain.exceptions.DateInvalideException;
-import fonea.ped.domain.exceptions.OffreIntrouvableException;
-import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.Publication;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.convention.model.Convention;
+import fonea.ped.entity.convention.model.StatutConvention;
+import fonea.ped.entity.convention.model.TypeConvention;
+import fonea.ped.entity.exceptions.ConflitVersionException;
+import fonea.ped.entity.exceptions.ConventionNonActiveException;
+import fonea.ped.entity.exceptions.DateInvalideException;
+import fonea.ped.entity.exceptions.OffreIntrouvableException;
+import fonea.ped.usecase.convention.ConventionRepository;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.offres.PublicationRepository;
+import fonea.ped.usecase.notification.NotificationsRecrutement;
 
 /**
  * Tests de la validation/publication d'une offre par le Directeur de la
@@ -179,7 +179,7 @@ class ValiderOffreUseCaseTest {
 
         assertThatThrownBy(() -> useCase.executer(
                 new ValiderOffreRequest("OFF-1", 0, "DIR-1", "AG-1", null)))
-                .isInstanceOf(fonea.ped.domain.exceptions.TransitionOffreImpossibleException.class);
+                .isInstanceOf(fonea.ped.entity.exceptions.TransitionOffreImpossibleException.class);
 
         verify(publicationRepository, never()).sauvegarder(any());
     }

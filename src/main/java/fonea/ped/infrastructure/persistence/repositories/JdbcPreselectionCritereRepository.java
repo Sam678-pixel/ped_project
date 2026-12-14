@@ -7,15 +7,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import fonea.ped.domain.Offres.PreselectionCritere;
+import fonea.ped.entity.Offres.PreselectionCritere;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionCritereRepository;
 
 /**
  * Implementation JDBC du port PreselectionCritereRepository (table evaluer).
  */
-public class JdbcPreselectionCritereRepository implements PreselectionCritereRepository {
+public class JdbcPreselectionCritereRepository {
 
     private static final String SQL_SAVE = """
         INSERT INTO evaluer (idPreselection, idCritere, estSatisfait)
@@ -37,7 +36,6 @@ public class JdbcPreselectionCritereRepository implements PreselectionCritereRep
             rs.getString("estSatisfait")
     );
 
-    @Override
     public PreselectionCritere sauvegarder(PreselectionCritere liaison) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_SAVE)) {
@@ -51,12 +49,10 @@ public class JdbcPreselectionCritereRepository implements PreselectionCritereRep
         }
     }
 
-    @Override
     public List<PreselectionCritere> trouverParPreselection(String idPreselection) {
         return trouver(SQL_FIND_PRESELECTION, idPreselection);
     }
 
-    @Override
     public List<PreselectionCritere> trouverParCritere(String idCritere) {
         return trouver(SQL_FIND_CRITERE, idCritere);
     }
@@ -75,7 +71,6 @@ public class JdbcPreselectionCritereRepository implements PreselectionCritereRep
         }
     }
 
-    @Override
     public boolean existe(String idPreselection, String idCritere) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_EXISTS)) {
@@ -89,7 +84,6 @@ public class JdbcPreselectionCritereRepository implements PreselectionCritereRep
         }
     }
 
-    @Override
     public void supprimer(String idPreselection, String idCritere) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_DELETE)) {
@@ -101,3 +95,4 @@ public class JdbcPreselectionCritereRepository implements PreselectionCritereRep
         }
     }
 }
+

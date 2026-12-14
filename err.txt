@@ -1,0 +1,351 @@
+[ERROR] COMPILATION ERROR : 
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[7,2] cannot find symbol
+  symbol: class Entity
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[8,2] cannot find symbol
+  symbol: class Table
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[4,1] package jakarta.persistence does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[4,27] package jakarta.persistence does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[5,47] package org.springframework.data.jpa.repository does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[6,49] package org.springframework.data.repository.query does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[6,13] cannot find symbol
+  symbol:   class RoleDto
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[7,28] cannot find symbol
+  symbol:   class RoleDto
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[13,59] cannot find symbol
+  symbol:   class RoleDto
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[13,94] cannot find symbol
+  symbol:   class RoleDto
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[24,12] cannot find symbol
+  symbol:   class RoleDto
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[25,31] cannot find symbol
+  symbol:   class RoleDto
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[26,27] cannot find symbol
+  symbol:   class RoleDto
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[27,41] cannot find symbol
+  symbol:   class RoleDto
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[5,38] package fonea.ped.entity.securite.util does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[7,49] package fonea.ped.usecase.utilisateur.role.mapper does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[11,14] package lombok does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[19,2] cannot find symbol
+  symbol: class RequiredArgsConstructor
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[23,19] cannot find symbol
+  symbol:   class UtilisateurRepository
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[24,19] cannot find symbol
+  symbol:   class RoleRepository
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[25,19] cannot find symbol
+  symbol:   class RolePermissionRepository
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[27,19] cannot find symbol
+  symbol:   class RoleMapper
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[33,69] cannot find symbol
+  symbol:   class RoleType
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[49,68] cannot find symbol
+  symbol:   class RoleType
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[66,63] cannot find symbol
+  symbol:   class RoleType
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryDto.java:[3,8] duplicate class: fonea.ped.usecase.utilisateur.role.dto.RoleHistoryDto
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[83,17] cannot access fonea.ped.usecase.utilisateur.role.RoleHistoryDto
+  bad source file: D:\projet_Soutenance\ped\src\main\java\fonea\ped\usecase\utilisateur\role\RoleHistoryDto.java
+    file does not contain class fonea.ped.usecase.utilisateur.role.RoleHistoryDto
+    Please remove or make sure it appears in the correct subdirectory of the sourcepath.
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[98,29] cannot find symbol
+  symbol:   class RoleType
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[11,6] cannot find symbol
+  symbol:   class Id
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[12,6] cannot find symbol
+  symbol:   class GeneratedValue
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[12,32] cannot find symbol
+  symbol:   variable GenerationType
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[15,6] cannot find symbol
+  symbol:   class ManyToOne
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[15,24] cannot find symbol
+  symbol:   variable FetchType
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[16,6] cannot find symbol
+  symbol:   class JoinColumn
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[19,6] cannot find symbol
+  symbol:   class Column
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[22,6] cannot find symbol
+  symbol:   class Column
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[25,6] cannot find symbol
+  symbol:   class Column
+  location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[14,44] cannot find symbol
+  symbol:   class Param
+  location: interface fonea.ped.usecase.utilisateur.role.repository.RoleHistoryRepository
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[13,6] cannot find symbol
+  symbol:   class Query
+  location: interface fonea.ped.usecase.utilisateur.role.repository.RoleHistoryRepository
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[24,9] cannot find symbol
+  symbol:   class RoleHistory
+  location: class fonea.ped.usecase.utilisateur.role.service.RoleHistoryService
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[24,35] cannot find symbol
+  symbol:   class RoleHistory
+  location: class fonea.ped.usecase.utilisateur.role.service.RoleHistoryService
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[33,9] cannot find symbol
+  symbol:   class RoleHistory
+  location: class fonea.ped.usecase.utilisateur.role.service.RoleHistoryService
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[33,35] cannot find symbol
+  symbol:   class RoleHistory
+  location: class fonea.ped.usecase.utilisateur.role.service.RoleHistoryService
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[42,37] cannot find symbol
+  symbol:   method findByUtilisateurIdOrderByDateAffectationDesc(java.lang.Long)
+  location: variable roleHistoryRepository of type fonea.ped.usecase.utilisateur.role.repository.RoleHistoryRepository
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[35,40] cannot find symbol
+  symbol:   class UtilisateurNonTrouveException
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[39,20] cannot find symbol
+  symbol:   method getRoles()
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[43,20] cannot find symbol
+  symbol:   method addRole(fonea.ped.entity.securite.Role)
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[51,40] cannot find symbol
+  symbol:   class UtilisateurNonTrouveException
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[53,38] cannot find symbol
+  symbol:   method getPrimaryRole()
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[54,40] cannot find symbol
+  symbol:   class AucunRoleAssigneException
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[60,20] cannot find symbol
+  symbol:   method replaceRole(fonea.ped.entity.securite.Role,fonea.ped.entity.securite.Role)
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[68,40] cannot find symbol
+  symbol:   class UtilisateurNonTrouveException
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[70,40] cannot find symbol
+  symbol:   method getRoles()
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[73,40] cannot find symbol
+  symbol:   class RoleNonAssigneException
+  location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[75,60] incompatible types: fonea.ped.entity.securite.Role cannot be converted to java.lang.String
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[77,20] cannot find symbol
+  symbol:   method removeRole(fonea.ped.entity.securite.Role)
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[88,28] cannot find symbol
+  symbol:   method builder()
+  location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[89,43] cannot find symbol
+  symbol:   method getId()
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[90,35] cannot find symbol
+  symbol:   method getLogin()
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[91,57] cannot find symbol
+  symbol:   method getPrimaryRole()
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[92,52] cannot find symbol
+  symbol:   method getRoles()
+  location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[99,21] no suitable constructor found for Role(no arguments)
+    constructor fonea.ped.entity.securite.Role.Role(java.lang.String,java.lang.String,java.lang.String) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor fonea.ped.entity.securite.Role.Role(java.lang.String,java.lang.String,java.lang.String,boolean) is not applicable
+      (actual and formal argument lists differ in length)
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[101,13] cannot find symbol
+  symbol:   method setActif(boolean)
+  location: variable role of type fonea.ped.entity.securite.Role
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project ped: Compilation failure: Compilation failure: 
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[7,2] cannot find symbol
+[ERROR]   symbol: class Entity
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[8,2] cannot find symbol
+[ERROR]   symbol: class Table
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[4,1] package jakarta.persistence does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[4,27] package jakarta.persistence does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[5,47] package org.springframework.data.jpa.repository does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[6,49] package org.springframework.data.repository.query does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[6,13] cannot find symbol
+[ERROR]   symbol:   class RoleDto
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[7,28] cannot find symbol
+[ERROR]   symbol:   class RoleDto
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[13,59] cannot find symbol
+[ERROR]   symbol:   class RoleDto
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[13,94] cannot find symbol
+[ERROR]   symbol:   class RoleDto
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[24,12] cannot find symbol
+[ERROR]   symbol:   class RoleDto
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[25,31] cannot find symbol
+[ERROR]   symbol:   class RoleDto
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[26,27] cannot find symbol
+[ERROR]   symbol:   class RoleDto
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleResponse.java:[27,41] cannot find symbol
+[ERROR]   symbol:   class RoleDto
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[5,38] package fonea.ped.entity.securite.util does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[7,49] package fonea.ped.usecase.utilisateur.role.mapper does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[11,14] package lombok does not exist
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[19,2] cannot find symbol
+[ERROR]   symbol: class RequiredArgsConstructor
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[23,19] cannot find symbol
+[ERROR]   symbol:   class UtilisateurRepository
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[24,19] cannot find symbol
+[ERROR]   symbol:   class RoleRepository
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[25,19] cannot find symbol
+[ERROR]   symbol:   class RolePermissionRepository
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[27,19] cannot find symbol
+[ERROR]   symbol:   class RoleMapper
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[33,69] cannot find symbol
+[ERROR]   symbol:   class RoleType
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[49,68] cannot find symbol
+[ERROR]   symbol:   class RoleType
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[66,63] cannot find symbol
+[ERROR]   symbol:   class RoleType
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryDto.java:[3,8] duplicate class: fonea.ped.usecase.utilisateur.role.dto.RoleHistoryDto
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[83,17] cannot access fonea.ped.usecase.utilisateur.role.RoleHistoryDto
+[ERROR]   bad source file: D:\projet_Soutenance\ped\src\main\java\fonea\ped\usecase\utilisateur\role\RoleHistoryDto.java
+[ERROR]     file does not contain class fonea.ped.usecase.utilisateur.role.RoleHistoryDto
+[ERROR]     Please remove or make sure it appears in the correct subdirectory of the sourcepath.
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[98,29] cannot find symbol
+[ERROR]   symbol:   class RoleType
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[11,6] cannot find symbol
+[ERROR]   symbol:   class Id
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[12,6] cannot find symbol
+[ERROR]   symbol:   class GeneratedValue
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[12,32] cannot find symbol
+[ERROR]   symbol:   variable GenerationType
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[15,6] cannot find symbol
+[ERROR]   symbol:   class ManyToOne
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[15,24] cannot find symbol
+[ERROR]   symbol:   variable FetchType
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[16,6] cannot find symbol
+[ERROR]   symbol:   class JoinColumn
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[19,6] cannot find symbol
+[ERROR]   symbol:   class Column
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[22,6] cannot find symbol
+[ERROR]   symbol:   class Column
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistory.java:[25,6] cannot find symbol
+[ERROR]   symbol:   class Column
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleHistory
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[14,44] cannot find symbol
+[ERROR]   symbol:   class Param
+[ERROR]   location: interface fonea.ped.usecase.utilisateur.role.repository.RoleHistoryRepository
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryRepository.java:[13,6] cannot find symbol
+[ERROR]   symbol:   class Query
+[ERROR]   location: interface fonea.ped.usecase.utilisateur.role.repository.RoleHistoryRepository
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[24,9] cannot find symbol
+[ERROR]   symbol:   class RoleHistory
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.service.RoleHistoryService
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[24,35] cannot find symbol
+[ERROR]   symbol:   class RoleHistory
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.service.RoleHistoryService
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[33,9] cannot find symbol
+[ERROR]   symbol:   class RoleHistory
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.service.RoleHistoryService
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[33,35] cannot find symbol
+[ERROR]   symbol:   class RoleHistory
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.service.RoleHistoryService
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleHistoryService.java:[42,37] cannot find symbol
+[ERROR]   symbol:   method findByUtilisateurIdOrderByDateAffectationDesc(java.lang.Long)
+[ERROR]   location: variable roleHistoryRepository of type fonea.ped.usecase.utilisateur.role.repository.RoleHistoryRepository
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[35,40] cannot find symbol
+[ERROR]   symbol:   class UtilisateurNonTrouveException
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[39,20] cannot find symbol
+[ERROR]   symbol:   method getRoles()
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[43,20] cannot find symbol
+[ERROR]   symbol:   method addRole(fonea.ped.entity.securite.Role)
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[51,40] cannot find symbol
+[ERROR]   symbol:   class UtilisateurNonTrouveException
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[53,38] cannot find symbol
+[ERROR]   symbol:   method getPrimaryRole()
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[54,40] cannot find symbol
+[ERROR]   symbol:   class AucunRoleAssigneException
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[60,20] cannot find symbol
+[ERROR]   symbol:   method replaceRole(fonea.ped.entity.securite.Role,fonea.ped.entity.securite.Role)
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[68,40] cannot find symbol
+[ERROR]   symbol:   class UtilisateurNonTrouveException
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[70,40] cannot find symbol
+[ERROR]   symbol:   method getRoles()
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[73,40] cannot find symbol
+[ERROR]   symbol:   class RoleNonAssigneException
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.RoleUseCase
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[75,60] incompatible types: fonea.ped.entity.securite.Role cannot be converted to java.lang.String
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[77,20] cannot find symbol
+[ERROR]   symbol:   method removeRole(fonea.ped.entity.securite.Role)
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[88,28] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class fonea.ped.usecase.utilisateur.role.response.RoleResponse
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[89,43] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[90,35] cannot find symbol
+[ERROR]   symbol:   method getLogin()
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[91,57] cannot find symbol
+[ERROR]   symbol:   method getPrimaryRole()
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[92,52] cannot find symbol
+[ERROR]   symbol:   method getRoles()
+[ERROR]   location: variable utilisateur of type fonea.ped.entity.securite.Utilisateur
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[99,21] no suitable constructor found for Role(no arguments)
+[ERROR]     constructor fonea.ped.entity.securite.Role.Role(java.lang.String,java.lang.String,java.lang.String) is not applicable
+[ERROR]       (actual and formal argument lists differ in length)
+[ERROR]     constructor fonea.ped.entity.securite.Role.Role(java.lang.String,java.lang.String,java.lang.String,boolean) is not applicable
+[ERROR]       (actual and formal argument lists differ in length)
+[ERROR] /D:/projet_Soutenance/ped/src/main/java/fonea/ped/usecase/utilisateur/role/RoleUseCase.java:[101,13] cannot find symbol
+[ERROR]   symbol:   method setActif(boolean)
+[ERROR]   location: variable role of type fonea.ped.entity.securite.Role
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

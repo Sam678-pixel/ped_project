@@ -39,3 +39,4 @@ public final class DatabaseConnection {
         return dataSource != null;
     }
 }
+

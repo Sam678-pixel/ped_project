@@ -1,4 +1,4 @@
-package fonea.ped.domain.diplome;
+package fonea.ped.entity.diplome;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

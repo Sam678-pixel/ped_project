@@ -14,16 +14,16 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.EntretienNonPlanifieException;
-import fonea.ped.domain.exceptions.PreselectionNonValideeException;
-import fonea.ped.domain.recrutement.Preselection;
-import fonea.ped.domain.recrutement.Selection;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.useCase.validerSelection.ValiderSelectionRequest;
-import fonea.ped.useCase.useCaseRecrutement.useCase.validerSelection.ValiderSelectionResponse;
-import fonea.ped.useCase.useCaseRecrutement.useCase.validerSelection.ValiderSelectionUseCase;
+import fonea.ped.entity.exceptions.EntretienNonPlanifieException;
+import fonea.ped.entity.exceptions.PreselectionNonValideeException;
+import fonea.ped.entity.recrutement.Preselection;
+import fonea.ped.entity.recrutement.Selection;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.usecase.preselection.PreselectionRepository;
+import fonea.ped.usecase.selection.SelectionRepository;
+import fonea.ped.usecase.selection.ValiderSelectionRequest;
+import fonea.ped.usecase.selection.ValiderSelectionResponse;
+import fonea.ped.usecase.selection.ValiderSelectionUseCase;
 
 class SelectionnerUseCaseTest {
 

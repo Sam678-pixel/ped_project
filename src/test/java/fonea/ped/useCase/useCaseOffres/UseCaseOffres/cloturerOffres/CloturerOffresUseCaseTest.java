@@ -1,5 +1,7 @@
 package fonea.ped.useCase.useCaseOffres.UseCaseOffres.cloturerOffres;
 
+import fonea.ped.usecase.offres.CloturerOffresUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -15,10 +17,10 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.exceptions.ConflitVersionException;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.exceptions.ConflitVersionException;
+import fonea.ped.usecase.offres.OffreRepository;
 
 /** Tests de la clôture automatique des offres échues (RG-18). */
 class CloturerOffresUseCaseTest {

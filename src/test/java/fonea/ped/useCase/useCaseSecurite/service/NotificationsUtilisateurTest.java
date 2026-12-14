@@ -8,8 +8,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.access.AccessDeniedException;
 
-import fonea.ped.domain.exceptions.NotificationIntrouvableException;
-import fonea.ped.domain.securite.Notification;
+import fonea.ped.entity.exceptions.NotificationIntrouvableException;
+import fonea.ped.entity.securite.Notification;
 import fonea.ped.support.NotificationRepositoryEnMemoire;
 
 /**

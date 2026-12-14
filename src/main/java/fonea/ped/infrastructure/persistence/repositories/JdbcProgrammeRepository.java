@@ -1,8 +1,8 @@
 package fonea.ped.infrastructure.persistence.repositories;
 
-import fonea.ped.domain.convention.model.Programme;
+import fonea.ped.entity.convention.model.Programme;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
-import fonea.ped.useCase.UseCaseConvention.ports.ProgrammeRepository;
+import fonea.ped.usecase.parametres.ProgrammeRepository;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -11,10 +11,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Implémentation JDBC du port ProgrammeRepository.
+ * ImplÃ©mentation JDBC du port ProgrammeRepository.
  *
- * <p>Ce repository manquait : {@code CreerConventionUseCase} dépendait d'un port
- * sans aucune implémentation, ce qui rendait le câblage Spring impossible.</p>
+ * <p>Ce repository manquait : {@code CreerConventionUseCase} dÃ©pendait d'un port
+ * sans aucune implÃ©mentation, ce qui rendait le cÃ¢blage Spring impossible.</p>
  */
 public class JdbcProgrammeRepository implements ProgrammeRepository {
 
@@ -100,3 +100,5 @@ public class JdbcProgrammeRepository implements ProgrammeRepository {
                 rs.getString("typeProgramme"));
     }
 }
+
+

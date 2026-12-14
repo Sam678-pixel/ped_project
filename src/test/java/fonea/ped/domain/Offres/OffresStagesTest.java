@@ -1,4 +1,4 @@
-package fonea.ped.domain.Offres;
+package fonea.ped.entity.Offres;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -9,10 +9,10 @@ import java.time.LocalDateTime;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.DateInvalideException;
-import fonea.ped.domain.exceptions.ModificationOffreImpossibleException;
-import fonea.ped.domain.exceptions.OffreIncompleteException;
-import fonea.ped.domain.exceptions.TransitionOffreImpossibleException;
+import fonea.ped.entity.exceptions.DateInvalideException;
+import fonea.ped.entity.exceptions.ModificationOffreImpossibleException;
+import fonea.ped.entity.exceptions.OffreIncompleteException;
+import fonea.ped.entity.exceptions.TransitionOffreImpossibleException;
 
 class OffresStagesTest {
 

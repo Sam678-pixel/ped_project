@@ -82,22 +82,30 @@ CREATE TABLE IF NOT EXISTS Critere (
 CREATE TABLE IF NOT EXISTS Role (
     idRole      VARCHAR(50) PRIMARY KEY,
     codeRole    VARCHAR(50),
-    libelleRole VARCHAR(50)
+    libelleRole VARCHAR(50),
+    actif       BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 CREATE TABLE IF NOT EXISTS Permission (
     idPermission   VARCHAR(50) PRIMARY KEY,
     codePermission VARCHAR(50),
-    description    TEXT
+    description    TEXT,
+    actif          BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+-- Utilisateur = (idUtilisateur, email, password, derniereConnexion, telephone, #idRole)
+-- La colonne password fait 100 caracteres et non 50 : le hash BCrypt en
+-- occupe 60 ($2a$10$ + 53). La reduire a 50 rendrait toute connexion impossible.
+-- L'email est l'identifiant de connexion : il doit etre unique.
 CREATE TABLE IF NOT EXISTS Utilisateur (
     idUtilisateur      VARCHAR(50) PRIMARY KEY,
     email              VARCHAR(50),
     password           VARCHAR(100),
-    derniereConnexion  TIMESTAMP,
+    derniereConnexion  DATETIME,
     telephone          VARCHAR(50),
     idRole             VARCHAR(50),
+    actif              BOOLEAN NOT NULL DEFAULT TRUE,
+    CONSTRAINT uq_utilisateur_email UNIQUE (email),
     FOREIGN KEY (idRole) REFERENCES Role(idRole)
 );
 
@@ -107,7 +115,73 @@ CREATE TABLE IF NOT EXISTS AgentFonea (
     prenom        VARCHAR(50),
     fonction      VARCHAR(50),
     idUtilisateur VARCHAR(50),
+    email         VARCHAR(100),
+    sexe          VARCHAR(10),
+    telephone     VARCHAR(50),
+    adresse       VARCHAR(255),
     FOREIGN KEY (idUtilisateur) REFERENCES Utilisateur(idUtilisateur)
+);
+
+-- Compte de connexion rattaché à un agent FONEA.
+-- Le login est unique ; le mot de passe stocke un hash BCrypt (60 caracteres,
+-- d'ou VARCHAR(255) pour absorber un futur changement d'algorithme).
+CREATE TABLE IF NOT EXISTS Compte (
+    idCompte VARCHAR(50) PRIMARY KEY,
+    idAgent  VARCHAR(50),
+    login    VARCHAR(100),
+    password VARCHAR(255),
+    profil   VARCHAR(50),
+    CONSTRAINT uq_compte_login UNIQUE (login),
+    FOREIGN KEY (idAgent) REFERENCES AgentFonea(idAgent)
+);
+
+-- Sessions JWT, tentatives de connexion et verrouillage temporaire des utilisateurs.
+CREATE TABLE IF NOT EXISTS SessionUtilisateur (
+    idSession       VARCHAR(36) PRIMARY KEY,
+    idUtilisateur   VARCHAR(50) NOT NULL,
+    dateOuverture   DATETIME NOT NULL,
+    dateExpiration  DATETIME NOT NULL,
+    adresseIp       VARCHAR(64),
+    userAgent       VARCHAR(512),
+    revoquee        BOOLEAN NOT NULL DEFAULT FALSE,
+    INDEX idx_session_utilisateur_active (idUtilisateur, revoquee, dateExpiration),
+    CONSTRAINT fk_session_utilisateur FOREIGN KEY (idUtilisateur)
+        REFERENCES Utilisateur(idUtilisateur) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS TentativeConnexion (
+    idTentative     BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    idUtilisateur   VARCHAR(50),
+    identifiant     VARCHAR(255) NOT NULL,
+    dateTentative   DATETIME NOT NULL,
+    reussie         BOOLEAN NOT NULL,
+    adresseIp       VARCHAR(64),
+    motif           VARCHAR(255),
+    suspecte        BOOLEAN NOT NULL DEFAULT FALSE,
+    INDEX idx_tentative_identifiant_date (identifiant, dateTentative),
+    INDEX idx_tentative_suspecte_date (suspecte, dateTentative),
+    CONSTRAINT fk_tentative_utilisateur FOREIGN KEY (idUtilisateur)
+        REFERENCES Utilisateur(idUtilisateur) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS VerrouillageUtilisateur (
+    idUtilisateur   VARCHAR(50) PRIMARY KEY,
+    verrouilleJusqua DATETIME NOT NULL,
+    motif            VARCHAR(255),
+    CONSTRAINT fk_verrouillage_utilisateur FOREIGN KEY (idUtilisateur)
+        REFERENCES Utilisateur(idUtilisateur) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS HistoriqueAdministration (
+    idEvenement     BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    typeEvenement   VARCHAR(80) NOT NULL,
+    entite          VARCHAR(40) NOT NULL,
+    idEntite        VARCHAR(100),
+    idAdministrateur VARCHAR(50),
+    description     TEXT,
+    dateEvenement   DATETIME NOT NULL,
+    INDEX idx_historique_entite (entite, idEntite, dateEvenement),
+    INDEX idx_historique_admin (idAdministrateur, dateEvenement)
 );
 
 CREATE TABLE IF NOT EXISTS Notification (
@@ -454,6 +528,54 @@ CREATE TABLE IF NOT EXISTS Programme (
 -- Le hash BCrypt fait 60 caractères : la colonne doit être élargie.
 -- MODIFY est idempotent, l'instruction peut être rejouée à chaque démarrage.
 ALTER TABLE Utilisateur MODIFY COLUMN password VARCHAR(100);
+
+-- derniereConnexion : TIMESTAMP -> DATETIME (plage 1000-9999, pas de limite
+-- 2038 et pas de conversion automatique de fuseau). MODIFY est idempotent.
+ALTER TABLE Utilisateur MODIFY COLUMN derniereConnexion DATETIME NULL;
+
+-- Email unique : c'est l'identifiant de connexion (verifie avant ajout,
+-- aucun doublon ni valeur vide en base). La contrainte n'est posee qu'une fois.
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.STATISTICS
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Utilisateur'
+          AND INDEX_NAME = 'uq_utilisateur_email'),
+    'ALTER TABLE Utilisateur ADD CONSTRAINT uq_utilisateur_email UNIQUE (email)',
+    'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- ==================== MIGRATIONS COMPTES / ROLES ====================
+-- Etat d'activation des utilisateurs et des roles (Modules A et B).
+-- Ajout idempotent pour les bases creees avant ces colonnes.
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Utilisateur' AND COLUMN_NAME = 'actif'), 'ALTER TABLE Utilisateur ADD COLUMN actif BOOLEAN NOT NULL DEFAULT TRUE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Role' AND COLUMN_NAME = 'actif'), 'ALTER TABLE Role ADD COLUMN actif BOOLEAN NOT NULL DEFAULT TRUE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+-- Module C : état d'activation des permissions.
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Permission' AND COLUMN_NAME = 'actif'), 'ALTER TABLE Permission ADD COLUMN actif BOOLEAN NOT NULL DEFAULT TRUE', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- ==================== MIGRATIONS AGENTFONEA ====================
+-- Coordonnées complètes de l'agent : email, sexe, téléphone et adresse.
+-- Ajout idempotent pour les bases créées avant cet enrichissement.
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'AgentFonea' AND COLUMN_NAME = 'email'), 'ALTER TABLE AgentFonea ADD COLUMN email VARCHAR(100)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'AgentFonea' AND COLUMN_NAME = 'sexe'), 'ALTER TABLE AgentFonea ADD COLUMN sexe VARCHAR(10)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'AgentFonea' AND COLUMN_NAME = 'telephone'), 'ALTER TABLE AgentFonea ADD COLUMN telephone VARCHAR(50)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'AgentFonea' AND COLUMN_NAME = 'adresse'), 'ALTER TABLE AgentFonea ADD COLUMN adresse VARCHAR(255)', 'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
+
+-- ==================== MIGRATIONS FK ====================
+-- FK Decrochage.idMotifDecrochage absente des bases creees avant l'ajout du
+-- motif de decrochage (presente dans le CREATE TABLE ci-dessus). La table
+-- decrochage etant vide, l'ajout ne peut rencontrer d'orphelin.
+SET @sql = IF(NOT EXISTS(SELECT 1 FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Decrochage'
+          AND COLUMN_NAME = 'idMotifDecrochage'
+          AND REFERENCED_TABLE_NAME = 'MotifDecrochage'),
+    'ALTER TABLE Decrochage ADD FOREIGN KEY (idMotifDecrochage) REFERENCES MotifDecrochage(idMotifDecrochage)',
+    'SELECT 1');
+PREPARE m FROM @sql; EXECUTE m; DEALLOCATE PREPARE m;
 
 -- ==================== MIGRATIONS PED1 ====================
 -- Colonne historique mal nommée : SatutConvention -> StatutConvention.

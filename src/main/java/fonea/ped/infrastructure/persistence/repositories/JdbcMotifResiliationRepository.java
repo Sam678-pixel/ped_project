@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.convention.model.MotifResiliation;
+import fonea.ped.entity.convention.model.MotifResiliation;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.UseCaseConvention.ports.MotifResiliationRepository;
+import fonea.ped.usecase.convention.MotifResiliationRepository;
 
 /**
  * Implementation JDBC du port MotifResiliationRepository (table MotifResiliation).
@@ -95,3 +95,5 @@ public class JdbcMotifResiliationRepository implements MotifResiliationRepositor
         return "MRES-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

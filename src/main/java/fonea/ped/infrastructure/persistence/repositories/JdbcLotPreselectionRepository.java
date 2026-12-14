@@ -1,9 +1,8 @@
 package fonea.ped.infrastructure.persistence.repositories;
 
-import fonea.ped.domain.recrutement.LotPreselection;
-import fonea.ped.domain.recrutement.StatutLot;
+import fonea.ped.entity.recrutement.LotPreselection;
+import fonea.ped.entity.recrutement.StatutLot;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
-import fonea.ped.useCase.useCaseRecrutement.ports.LotPreselectionRepository;
 
 import java.sql.Connection;
 import java.sql.Date;
@@ -21,7 +20,7 @@ import java.util.UUID;
  * Implémentation JDBC des lots de présélection (RG-31 à RG-34).
  * La table {@code ligne_lot} porte les candidatures de chaque lot.
  */
-public class JdbcLotPreselectionRepository implements LotPreselectionRepository {
+public class JdbcLotPreselectionRepository {
 
     private static final String SQL_SAVE_LOT = """
         INSERT INTO lot_preselection (idLot, idOffre, idAgent, quota, statut, dateValidation)
@@ -69,7 +68,6 @@ public class JdbcLotPreselectionRepository implements LotPreselectionRepository 
     private static final String SQL_DELETE_LOTS_PAR_OFFRE =
         "DELETE FROM lot_preselection WHERE idOffre = ?";
 
-    @Override
     public LotPreselection sauvegarder(LotPreselection lot) {
         try (Connection conn = DatabaseConnection.getConnection()) {
             try (PreparedStatement ps = conn.prepareStatement(SQL_SAVE_LOT)) {
@@ -105,7 +103,6 @@ public class JdbcLotPreselectionRepository implements LotPreselectionRepository 
         }
     }
 
-    @Override
     public Optional<LotPreselection> trouverParId(String idLot) {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(SQL_FIND_ID)) {
@@ -120,22 +117,18 @@ public class JdbcLotPreselectionRepository implements LotPreselectionRepository 
         }
     }
 
-    @Override
     public List<LotPreselection> trouverToutes() {
         return trouverListe(SQL_FIND_ALL, null);
     }
 
-    @Override
     public List<LotPreselection> trouverParOffre(String idOffre) {
         return trouverListe(SQL_FIND_BY_OFFRE, idOffre);
     }
 
-    @Override
     public List<LotPreselection> trouverParAgent(String idAgent) {
         return trouverListe(SQL_FIND_BY_AGENT, idAgent);
     }
 
-    @Override
     public Optional<LotPreselection> trouverParCandidature(String idCandidature) {
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(SQL_FIND_BY_CANDIDATURE)) {
@@ -151,7 +144,6 @@ public class JdbcLotPreselectionRepository implements LotPreselectionRepository 
         }
     }
 
-    @Override
     public void supprimerParOffre(String idOffre) {
         try (Connection conn = DatabaseConnection.getConnection()) {
             try (PreparedStatement ps = conn.prepareStatement(SQL_DELETE_LIGNES_PAR_OFFRE)) {
@@ -168,7 +160,6 @@ public class JdbcLotPreselectionRepository implements LotPreselectionRepository 
         }
     }
 
-    @Override
     public String prochainId() {
         return "LOT-" + UUID.randomUUID().toString().substring(0, 8);
     }
@@ -224,3 +215,4 @@ public class JdbcLotPreselectionRepository implements LotPreselectionRepository 
         return ids;
     }
 }
+

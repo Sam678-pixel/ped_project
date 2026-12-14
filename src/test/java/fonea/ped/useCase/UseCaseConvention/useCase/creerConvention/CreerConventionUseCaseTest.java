@@ -1,5 +1,8 @@
 package fonea.ped.useCase.UseCaseConvention.useCase.creerConvention;
 
+import fonea.ped.usecase.convention.CreerConventionRequest;
+import fonea.ped.usecase.convention.CreerConventionUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -16,14 +19,14 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import fonea.ped.domain.convention.model.Convention;
-import fonea.ped.domain.convention.model.Programme;
-import fonea.ped.domain.convention.model.StatutConvention;
-import fonea.ped.domain.convention.model.TypeConvention;
-import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
-import fonea.ped.useCase.UseCaseConvention.ports.ProgrammeRepository;
-import fonea.ped.useCase.UseCaseConvention.ports.StockagePdf;
-import fonea.ped.useCase.useCaseEntreprise.port.EntrepriseRepository;
+import fonea.ped.entity.convention.model.Convention;
+import fonea.ped.entity.convention.model.Programme;
+import fonea.ped.entity.convention.model.StatutConvention;
+import fonea.ped.entity.convention.model.TypeConvention;
+import fonea.ped.usecase.convention.ConventionRepository;
+import fonea.ped.usecase.parametres.ProgrammeRepository;
+import fonea.ped.usecase.StockagePdf;
+import fonea.ped.usecase.entreprise.EntrepriseRepository;
 
 class CreerConventionUseCaseTest {
 

@@ -1,13 +1,13 @@
 package fonea.ped.infrastructure.persistence.mappers;
 
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.Document;
-import fonea.ped.domain.recrutement.Entretien;
-import fonea.ped.domain.recrutement.PhaseCandidature;
-import fonea.ped.domain.recrutement.Preselection;
-import fonea.ped.domain.recrutement.Selection;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.domain.recrutement.StatutEntretien;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.Document;
+import fonea.ped.entity.recrutement.Entretien;
+import fonea.ped.entity.recrutement.PhaseCandidature;
+import fonea.ped.entity.recrutement.Preselection;
+import fonea.ped.entity.recrutement.Selection;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.entity.recrutement.StatutEntretien;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -104,3 +104,4 @@ public class RecrutementRowMappers {
         return timestamp != null ? timestamp.toLocalDateTime() : null;
     }
 }
+

@@ -1,5 +1,7 @@
 package fonea.ped.useCase.UseCaseConvention.useCase.validerConvention;
 
+import fonea.ped.usecase.convention.ValiderConventionUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -14,12 +16,12 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.convention.model.Convention;
-import fonea.ped.domain.convention.model.StatutConvention;
-import fonea.ped.domain.convention.model.TypeConvention;
-import fonea.ped.domain.exceptions.ConventionDejaResilieeException;
-import fonea.ped.domain.exceptions.ConventionIntrouvableException;
-import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
+import fonea.ped.entity.convention.model.Convention;
+import fonea.ped.entity.convention.model.StatutConvention;
+import fonea.ped.entity.convention.model.TypeConvention;
+import fonea.ped.entity.exceptions.ConventionDejaResilieeException;
+import fonea.ped.entity.exceptions.ConventionIntrouvableException;
+import fonea.ped.usecase.convention.ConventionRepository;
 
 /**
  * Tests du cas d'usage « le FONEA valide une convention ».

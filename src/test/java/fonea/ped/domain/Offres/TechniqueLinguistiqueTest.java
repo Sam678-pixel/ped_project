@@ -1,4 +1,4 @@
-package fonea.ped.domain.Offres;
+package fonea.ped.entity.Offres;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

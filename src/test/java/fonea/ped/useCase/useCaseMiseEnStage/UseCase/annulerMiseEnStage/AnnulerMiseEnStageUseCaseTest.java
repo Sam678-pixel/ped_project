@@ -1,5 +1,7 @@
 package fonea.ped.useCase.useCaseMiseEnStage.UseCase.annulerMiseEnStage;
 
+import fonea.ped.usecase.miseEnStage.AnnulerMiseEnStageUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -16,20 +18,20 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.MiseEnStage.MiseEnStage;
-import fonea.ped.domain.MiseEnStage.StatutStage;
-import fonea.ped.domain.exceptions.MiseEnStageDejaAnnuleeException;
-import fonea.ped.domain.exceptions.MiseEnStageIntrouvableException;
-import fonea.ped.domain.exceptions.MiseEnStageNonAnnulableException;
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.Preselection;
-import fonea.ped.domain.recrutement.Selection;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
+import fonea.ped.entity.MiseEnStage.MiseEnStage;
+import fonea.ped.entity.MiseEnStage.StatutStage;
+import fonea.ped.entity.exceptions.MiseEnStageDejaAnnuleeException;
+import fonea.ped.entity.exceptions.MiseEnStageIntrouvableException;
+import fonea.ped.entity.exceptions.MiseEnStageNonAnnulableException;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.Preselection;
+import fonea.ped.entity.recrutement.Selection;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.usecase.miseEnStage.MiseEnStageRepository;
+import fonea.ped.usecase.candidature.CandidatureRepository;
+import fonea.ped.usecase.preselection.PreselectionRepository;
+import fonea.ped.usecase.selection.SelectionRepository;
+import fonea.ped.usecase.notification.NotificationsRecrutement;
 
 /**
  * Tests de l'annulation d'une mise en stage par un responsable FONEA (RG-28).

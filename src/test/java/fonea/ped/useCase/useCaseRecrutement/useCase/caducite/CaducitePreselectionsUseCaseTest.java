@@ -16,12 +16,12 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.Preselection;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.Preselection;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.usecase.candidature.CandidatureRepository;
+import fonea.ped.usecase.preselection.PreselectionRepository;
+import fonea.ped.usecase.notification.NotificationsRecrutement;
 
 class CaducitePreselectionsUseCaseTest {
 

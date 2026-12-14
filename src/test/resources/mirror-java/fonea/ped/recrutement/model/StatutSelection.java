@@ -1,7 +1,8 @@
-package fonea.ped.recrutement.model;
+package fonea.ped.recrutement.model;
+
+public enum StatutSelection {
+	EN_ATTENTE,
+    CONFIRMEE,
+    ANNULEE
+}
 
-public enum StatutSelection {
-	EN_ATTENTE,
-    CONFIRMEE,
-    ANNULEE
-}

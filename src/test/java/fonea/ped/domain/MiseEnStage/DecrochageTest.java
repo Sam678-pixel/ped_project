@@ -1,4 +1,4 @@
-package fonea.ped.domain.MiseEnStage;
+package fonea.ped.entity.MiseEnStage;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

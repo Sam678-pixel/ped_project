@@ -14,15 +14,15 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.DateEntretienInvalideException;
-import fonea.ped.domain.recrutement.Entretien;
-import fonea.ped.domain.recrutement.Selection;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.domain.recrutement.StatutEntretien;
-import fonea.ped.useCase.useCaseRecrutement.ports.EntretienRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
-import fonea.ped.useCase.useCaseRecrutement.useCase.entretien.EntretienResponse;
+import fonea.ped.entity.exceptions.DateEntretienInvalideException;
+import fonea.ped.entity.recrutement.Entretien;
+import fonea.ped.entity.recrutement.Selection;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.entity.recrutement.StatutEntretien;
+import fonea.ped.usecase.entretien.EntretienRepository;
+import fonea.ped.usecase.selection.SelectionRepository;
+import fonea.ped.usecase.notification.NotificationsRecrutement;
+import fonea.ped.usecase.entretien.EntretienResponse;
 
 class ReporterEntretienUseCaseTest {
 

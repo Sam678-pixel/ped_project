@@ -1,12 +1,14 @@
 package fonea.ped.interfaceAdapters.gateways;
 
+import fonea.ped.interfaceAdapter.gateways.SseDiffusionNotifications;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.securite.Notification;
+import fonea.ped.entity.securite.Notification;
 
 /**
  * Diffusion temps réel des notifications (RG-57).

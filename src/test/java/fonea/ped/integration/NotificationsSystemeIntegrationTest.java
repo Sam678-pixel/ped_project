@@ -14,26 +14,26 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.convention.model.Convention;
-import fonea.ped.domain.convention.model.StatutConvention;
-import fonea.ped.domain.convention.model.TypeConvention;
-import fonea.ped.domain.diplome.Diplome;
-import fonea.ped.domain.securite.Notification;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.convention.model.Convention;
+import fonea.ped.entity.convention.model.StatutConvention;
+import fonea.ped.entity.convention.model.TypeConvention;
+import fonea.ped.entity.diplome.Diplome;
+import fonea.ped.entity.securite.Notification;
 import fonea.ped.support.NotificationRepositoryEnMemoire;
-import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
-import fonea.ped.useCase.useCaseDiplome.port.DiplomeRepository;
-import fonea.ped.useCase.useCaseOffres.UseCaseOffres.validerOffre.ValiderOffreRequest;
-import fonea.ped.useCase.useCaseOffres.UseCaseOffres.validerOffre.ValiderOffreUseCase;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
-import fonea.ped.useCase.useCaseSecurite.AgentFoneaRepository;
-import fonea.ped.useCase.useCaseSecurite.DiffusionNotifications;
+import fonea.ped.usecase.convention.ConventionRepository;
+import fonea.ped.usecase.diplome.DiplomeRepository;
+import fonea.ped.usecase.offres.ValiderOffreRequest;
+import fonea.ped.usecase.offres.ValiderOffreUseCase;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.offres.PublicationRepository;
+import fonea.ped.usecase.candidature.CandidatureRepository;
+import fonea.ped.usecase.preselection.PreselectionRepository;
+import fonea.ped.usecase.selection.SelectionRepository;
+import fonea.ped.usecase.notification.NotificationsRecrutement;
+import fonea.ped.usecase.utilisateur.AgentFoneaRepository;
+import fonea.ped.usecase.notification.DiffusionNotifications;
 
 /**
  * Test d'intégration du systeme de notifications (RG-22, RG-57).

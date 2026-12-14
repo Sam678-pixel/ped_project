@@ -1,8 +1,9 @@
-package fonea.ped.Offres.model;
+package fonea.ped.Offres.model;
+
+public enum StatutOffre {
+	 INACTIVE,
+	 PUBLIEE,
+	 CLOTUREE,
+	 ANNULEE
+}
 
-public enum StatutOffre {
-	 INACTIVE,
-	 PUBLIEE,
-	 CLOTUREE,
-	 ANNULEE
-}

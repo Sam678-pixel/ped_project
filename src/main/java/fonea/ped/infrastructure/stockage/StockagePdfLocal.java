@@ -11,7 +11,7 @@ import java.util.Locale;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import fonea.ped.useCase.UseCaseConvention.ports.StockagePdf;
+import fonea.ped.usecase.StockagePdf;
 
 /**
  * Stockage local des PDF de convention.
@@ -94,3 +94,4 @@ public class StockagePdfLocal implements StockagePdf {
         }
     }
 }
+

@@ -14,18 +14,18 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.exceptions.ConflitVersionException;
-import fonea.ped.domain.exceptions.SuppressionOffreImpossibleException;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.exceptions.ConflitVersionException;
+import fonea.ped.entity.exceptions.SuppressionOffreImpossibleException;
 import fonea.ped.useCase.useCaseOffres.ports.OffreCompetenceRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreCritereRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreImageRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffrePrerequisRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreQualificationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.StockageImage;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.offres.PublicationRepository;
+import fonea.ped.usecase.StockageImage;
 
 /** Tests de la suppression d'une offre (RG-21). */
 class SupprimerOffreUseCaseTest {

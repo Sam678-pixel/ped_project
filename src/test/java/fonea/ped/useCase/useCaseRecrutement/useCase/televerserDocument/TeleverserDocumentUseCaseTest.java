@@ -12,11 +12,11 @@ import static org.mockito.Mockito.when;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.TypeDocumentIntrouvableException;
-import fonea.ped.domain.recrutement.Document;
+import fonea.ped.entity.exceptions.TypeDocumentIntrouvableException;
+import fonea.ped.entity.recrutement.Document;
 import fonea.ped.useCase.useCaseRecrutement.ports.DocumentRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.StockageDocument;
-import fonea.ped.useCase.useCaseRecrutement.ports.TypeDocumentRepository;
+import fonea.ped.usecase.StockageDocument;
+import fonea.ped.usecase.parametres.TypeDocumentRepository;
 
 class TeleverserDocumentUseCaseTest {
 

@@ -1,5 +1,7 @@
 package fonea.ped.useCase.useCaseMiseEnStage.UseCase.demarrerStage;
 
+import fonea.ped.usecase.miseEnStage.DemarrerStageUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -15,10 +17,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import fonea.ped.domain.MiseEnStage.MiseEnStage;
-import fonea.ped.domain.MiseEnStage.StatutStage;
-import fonea.ped.domain.exceptions.MiseEnStageIntrouvableException;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
+import fonea.ped.entity.MiseEnStage.MiseEnStage;
+import fonea.ped.entity.MiseEnStage.StatutStage;
+import fonea.ped.entity.exceptions.MiseEnStageIntrouvableException;
+import fonea.ped.usecase.miseEnStage.MiseEnStageRepository;
 
 /**
  * Tests du cas d'usage « demarrer un stage ».

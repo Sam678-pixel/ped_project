@@ -4,82 +4,68 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import fonea.ped.infrastructure.persistence.repositories.JdbcProgrammeRepository;
-import fonea.ped.interfaceAdapters.gateways.ConventionGateways;
-import fonea.ped.interfaceAdapters.gateways.DiplomeGateway;
-import fonea.ped.interfaceAdapters.gateways.EntrepriseGateway;
-import fonea.ped.interfaceAdapters.gateways.InsertionGateways;
-import fonea.ped.interfaceAdapters.gateways.LiaisonGateways;
-import fonea.ped.interfaceAdapters.gateways.MiseEnStageGateways;
-import fonea.ped.interfaceAdapters.gateways.OffreGateways;
-import fonea.ped.interfaceAdapters.gateways.RecrutementGateways;
-import fonea.ped.interfaceAdapters.gateways.ReferentielGateways;
-import fonea.ped.interfaceAdapters.gateways.SecuriteGateways;
+import fonea.ped.interfaceAdapter.gateways.ConventionGateways;
+import fonea.ped.interfaceAdapter.gateways.DiplomeGateway;
+import fonea.ped.interfaceAdapter.gateways.EntrepriseGateway;
+import fonea.ped.interfaceAdapter.gateways.InsertionGateways;
+import fonea.ped.interfaceAdapter.gateways.LiaisonGateways;
+import fonea.ped.interfaceAdapter.gateways.MiseEnStageGateways;
+import fonea.ped.interfaceAdapter.gateways.OffreGateways;
+import fonea.ped.interfaceAdapter.gateways.RecrutementGateways;
+import fonea.ped.interfaceAdapter.gateways.ReferentielGateways;
+import fonea.ped.interfaceAdapter.gateways.SecuriteGateways;
 
-import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
-import fonea.ped.useCase.UseCaseConvention.ports.MotifResiliationRepository;
-import fonea.ped.useCase.UseCaseConvention.ports.ProgrammeRepository;
-import fonea.ped.useCase.UseCaseConvention.ports.ResiliationMotifRepository;
-import fonea.ped.useCase.UseCaseConvention.ports.ResiliationRepository;
-import fonea.ped.useCase.useCaseDiplome.port.DiplomeRepository;
-import fonea.ped.useCase.useCaseEntreprise.port.EntrepriseRepository;
-import fonea.ped.useCase.useCaseInsertion.ports.ContratRepository;
-import fonea.ped.useCase.useCaseInsertion.ports.InsertionRepository;
-import fonea.ped.useCase.useCaseInsertion.ports.TypeContratRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.DecrochageMotifRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.DecrochageRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MotifDecrochageRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.RenouvellementRepository;
-import fonea.ped.useCase.useCaseOffres.ports.CompetencePosteRepository;
-import fonea.ped.useCase.useCaseOffres.ports.CompetenceRepository;
-import fonea.ped.useCase.useCaseOffres.ports.CritereCompetenceRepository;
-import fonea.ped.useCase.useCaseOffres.ports.CriterePrerequisRepository;
-import fonea.ped.useCase.useCaseOffres.ports.CritereRepository;
-import fonea.ped.useCase.useCaseOffres.ports.CritereTechniqueLinguistiqueRepository;
-import fonea.ped.useCase.useCaseOffres.ports.DiplomeCompetenceRepository;
-import fonea.ped.useCase.useCaseOffres.ports.DomaineRepository;
-import fonea.ped.useCase.useCaseOffres.ports.EntrepriseSecteurRepository;
-import fonea.ped.useCase.useCaseOffres.ports.MetierRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreCompetenceRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreCritereRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreImageRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffrePrerequisRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreQualificationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PosteRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PrerequisRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.QualificationCompetenceRepository;
-import fonea.ped.useCase.useCaseOffres.ports.QualificationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.SecteurRepository;
-import fonea.ped.useCase.useCaseOffres.ports.TechniqueLinguistiqueRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureDocumentRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.DocumentRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.EntretienRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.LotPreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionCritereRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.SelectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.TypeDocumentRepository;
-import fonea.ped.useCase.useCaseSecurite.AgentFoneaRepository;
-import fonea.ped.useCase.useCaseSecurite.NotificationRepository;
-import fonea.ped.useCase.useCaseSecurite.PermissionRepository;
-import fonea.ped.useCase.useCaseSecurite.RolePermissionRepository;
-import fonea.ped.useCase.useCaseSecurite.RoleRepository;
-import fonea.ped.useCase.useCaseSecurite.UtilisateurRepository;
+import fonea.ped.usecase.convention.ConventionRepository;
+import fonea.ped.usecase.convention.MotifResiliationRepository;
+import fonea.ped.usecase.parametres.ProgrammeRepository;
+import fonea.ped.usecase.diplome.DiplomeRepository;
+import fonea.ped.usecase.entreprise.EntrepriseRepository;
+import fonea.ped.usecase.contrat.ContratRepository;
+import fonea.ped.usecase.insertion.InsertionRepository;
+import fonea.ped.usecase.parametres.TypeContratRepository;
+import fonea.ped.usecase.miseEnStage.DecrochageMotifRepository;
+import fonea.ped.usecase.miseEnStage.MiseEnStageRepository;
+import fonea.ped.usecase.miseEnStage.MotifDecrochageRepository;
+import fonea.ped.usecase.parametres.CompetencePosteRepository;
+import fonea.ped.usecase.parametres.CompetenceRepository;
+import fonea.ped.usecase.parametres.CritereCompetenceRepository;
+import fonea.ped.usecase.parametres.CriterePrerequisRepository;
+import fonea.ped.usecase.parametres.CritereRepository;
+import fonea.ped.usecase.parametres.CritereTechniqueLinguistiqueRepository;
+import fonea.ped.usecase.parametres.DomaineRepository;
+import fonea.ped.usecase.*;
+import fonea.ped.usecase.parametres.MetierRepository;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.parametres.PosteRepository;
+import fonea.ped.usecase.parametres.PrerequisRepository;
+import fonea.ped.usecase.offres.PublicationRepository;
+import fonea.ped.usecase.parametres.QualificationCompetenceRepository;
+import fonea.ped.usecase.parametres.QualificationRepository;
+import fonea.ped.usecase.parametres.SecteurRepository;
+import fonea.ped.usecase.parametres.TechniqueLinguistiqueRepository;
+import fonea.ped.usecase.candidature.CandidatureRepository;
+import fonea.ped.usecase.entretien.EntretienRepository;
+import fonea.ped.usecase.preselection.PreselectionRepository;
+import fonea.ped.usecase.selection.SelectionRepository;
+import fonea.ped.usecase.parametres.TypeDocumentRepository;
+import fonea.ped.usecase.utilisateur.AgentFoneaRepository;
+import fonea.ped.usecase.notification.NotificationRepository;
+import fonea.ped.usecase.utilisateur.permission.PermissionRepository;
+import fonea.ped.usecase.utilisateur.permission.RolePermissionRepository;
+import fonea.ped.usecase.parametres.RoleRepository;
+import fonea.ped.usecase.utilisateur.UtilisateurRepository;
 
 /**
- * Câblage des adaptateurs secondaires : chaque port est relié à son gateway,
- * lui-même déléguant au repository JDBC.
+ * CÃ¢blage des adaptateurs secondaires : chaque port est reliÃ© Ã  son gateway,
+ * lui-mÃªme dÃ©lÃ©guant au repository JDBC.
  *
- * <p>Avant cette classe, aucun gateway n'était un bean Spring : l'application
- * démarrait mais aucun use case n'était instanciable.</p>
+ * <p>Avant cette classe, aucun gateway n'Ã©tait un bean Spring : l'application
+ * dÃ©marrait mais aucun use case n'Ã©tait instanciable.</p>
  */
 @Configuration(proxyBeanMethods = false)
 public class GatewayConfiguration {
 
-    // ==================== Référentiel ====================
+    // ==================== RÃ©fÃ©rentiel ====================
 
     @Bean
     public SecteurRepository secteurRepository() {
@@ -159,33 +145,8 @@ public class GatewayConfiguration {
     }
 
     @Bean
-    public OffreImageRepository offreImageRepository() {
-        return new OffreGateways.OffreImageGateway();
-    }
-
-    @Bean
     public PublicationRepository publicationRepository() {
         return new OffreGateways.PublicationGateway();
-    }
-
-    @Bean
-    public OffreCompetenceRepository offreCompetenceRepository() {
-        return new LiaisonGateways.OffreCompetenceGateway();
-    }
-
-    @Bean
-    public OffreCritereRepository offreCritereRepository() {
-        return new LiaisonGateways.OffreCritereGateway();
-    }
-
-    @Bean
-    public OffrePrerequisRepository offrePrerequisRepository() {
-        return new LiaisonGateways.OffrePrerequisGateway();
-    }
-
-    @Bean
-    public OffreQualificationRepository offreQualificationRepository() {
-        return new LiaisonGateways.OffreQualificationGateway();
     }
 
     @Bean
@@ -221,18 +182,8 @@ public class GatewayConfiguration {
     }
 
     @Bean
-    public DocumentRepository documentRepository() {
-        return new RecrutementGateways.DocumentGateway();
-    }
-
-    @Bean
     public PreselectionRepository preselectionRepository() {
         return new RecrutementGateways.PreselectionGateway();
-    }
-
-    @Bean
-    public LotPreselectionRepository lotPreselectionRepository() {
-        return new RecrutementGateways.LotPreselectionGateway();
     }
 
     @Bean
@@ -245,31 +196,11 @@ public class GatewayConfiguration {
         return new RecrutementGateways.EntretienGateway();
     }
 
-    @Bean
-    public CandidatureDocumentRepository candidatureDocumentRepository() {
-        return new LiaisonGateways.CandidatureDocumentGateway();
-    }
-
-    @Bean
-    public PreselectionCritereRepository preselectionCritereRepository() {
-        return new LiaisonGateways.PreselectionCritereGateway();
-    }
-
     // ==================== Mise en stage ====================
 
     @Bean
     public MiseEnStageRepository miseEnStageRepository() {
         return new MiseEnStageGateways.MiseEnStageGateway();
-    }
-
-    @Bean
-    public DecrochageRepository decrochageRepository() {
-        return new MiseEnStageGateways.DecrochageGateway();
-    }
-
-    @Bean
-    public RenouvellementRepository renouvellementRepository() {
-        return new MiseEnStageGateways.RenouvellementGateway();
     }
 
     @Bean
@@ -296,17 +227,7 @@ public class GatewayConfiguration {
         return new ConventionGateways.ConventionGateway();
     }
 
-    @Bean
-    public ResiliationRepository resiliationRepository() {
-        return new ConventionGateways.ResiliationGateway();
-    }
-
-    @Bean
-    public ResiliationMotifRepository resiliationMotifRepository() {
-        return new LiaisonGateways.ResiliationMotifGateway();
-    }
-
-    // ==================== Diplôme / Entreprise ====================
+    // ==================== DiplÃ´me / Entreprise ====================
 
     @Bean
     public DiplomeRepository diplomeRepository() {
@@ -318,17 +239,7 @@ public class GatewayConfiguration {
         return new EntrepriseGateway();
     }
 
-    @Bean
-    public EntrepriseSecteurRepository entrepriseSecteurRepository() {
-        return new LiaisonGateways.EntrepriseSecteurGateway();
-    }
-
-    @Bean
-    public DiplomeCompetenceRepository diplomeCompetenceRepository() {
-        return new LiaisonGateways.DiplomeCompetenceGateway();
-    }
-
-    // ==================== Sécurité ====================
+    // ==================== SÃ©curitÃ© ====================
 
     @Bean
     public UtilisateurRepository utilisateurRepository() {
@@ -360,3 +271,12 @@ public class GatewayConfiguration {
         return new SecuriteGateways.NotificationGateway();
     }
 }
+
+
+
+
+
+
+
+
+

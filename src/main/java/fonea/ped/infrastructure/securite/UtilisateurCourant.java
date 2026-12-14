@@ -7,11 +7,11 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
-import fonea.ped.domain.entreprise.Entreprise;
-import fonea.ped.domain.exceptions.DiplomeIntrouvableException;
-import fonea.ped.domain.diplome.Diplome;
-import fonea.ped.useCase.useCaseDiplome.port.DiplomeRepository;
-import fonea.ped.useCase.useCaseEntreprise.port.EntrepriseRepository;
+import fonea.ped.entity.entreprise.Entreprise;
+import fonea.ped.entity.exceptions.DiplomeIntrouvableException;
+import fonea.ped.entity.diplome.Diplome;
+import fonea.ped.usecase.diplome.DiplomeRepository;
+import fonea.ped.usecase.entreprise.EntrepriseRepository;
 
 /**
  * Contexte de l'appelant : qui est connecté, à quelle entreprise il est
@@ -163,3 +163,5 @@ public class UtilisateurCourant {
         }
     }
 }
+
+

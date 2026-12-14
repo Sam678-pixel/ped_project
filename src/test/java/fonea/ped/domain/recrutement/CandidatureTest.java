@@ -1,4 +1,4 @@
-package fonea.ped.domain.recrutement;
+package fonea.ped.entity.recrutement;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -12,10 +12,10 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.AuteurDecisionObligatoireException;
-import fonea.ped.domain.exceptions.DocumentsIncompletsException;
-import fonea.ped.domain.exceptions.MotifCandidatureObligatoireException;
-import fonea.ped.domain.exceptions.TransitionCandidatureImpossibleException;
+import fonea.ped.entity.exceptions.AuteurDecisionObligatoireException;
+import fonea.ped.entity.exceptions.DocumentsIncompletsException;
+import fonea.ped.entity.exceptions.MotifCandidatureObligatoireException;
+import fonea.ped.entity.exceptions.TransitionCandidatureImpossibleException;
 
 class CandidatureTest {
 

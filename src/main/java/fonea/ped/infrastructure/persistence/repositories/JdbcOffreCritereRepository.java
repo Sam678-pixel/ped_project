@@ -8,15 +8,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.OffreCritere;
+import fonea.ped.entity.Offres.OffreCritere;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.OffreRowMappers;
-import fonea.ped.useCase.useCaseOffres.ports.OffreCritereRepository;
 
 /**
  * Implementation JDBC du port OffreCritereRepository (table est_soumise_a).
  */
-public class JdbcOffreCritereRepository implements OffreCritereRepository {
+public class JdbcOffreCritereRepository {
 
     private static final String SQL_SAVE =
         "INSERT IGNORE INTO est_soumise_a (idOffre, idCritere) VALUES (?, ?)";
@@ -27,7 +26,6 @@ public class JdbcOffreCritereRepository implements OffreCritereRepository {
     private static final String SQL_DELETE_OFFRE =
         "DELETE FROM est_soumise_a WHERE idOffre = ?";
 
-    @Override
     public OffreCritere sauvegarder(OffreCritere liaison) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_SAVE)) {
@@ -40,12 +38,10 @@ public class JdbcOffreCritereRepository implements OffreCritereRepository {
         }
     }
 
-    @Override
     public List<OffreCritere> trouverParOffre(String idOffre) {
         return trouver(SQL_FIND_OFFRE, idOffre);
     }
 
-    @Override
     public List<OffreCritere> trouverParCritere(String idCritere) {
         return trouver(SQL_FIND_CRITERE, idCritere);
     }
@@ -64,12 +60,10 @@ public class JdbcOffreCritereRepository implements OffreCritereRepository {
         }
     }
 
-    @Override
     public String prochainId() {
         return "OCRI-" + UUID.randomUUID().toString().substring(0, 8);
     }
 
-    @Override
     public void supprimerParOffre(String idOffre) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_DELETE_OFFRE)) {
@@ -80,3 +74,4 @@ public class JdbcOffreCritereRepository implements OffreCritereRepository {
         }
     }
 }
+

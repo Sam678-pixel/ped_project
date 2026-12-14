@@ -1,4 +1,4 @@
-package fonea.ped.domain.recrutement;
+package fonea.ped.entity.recrutement;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.TransitionCandidatureImpossibleException;
+import fonea.ped.entity.exceptions.TransitionCandidatureImpossibleException;
 
 class PreselectionTest {
 

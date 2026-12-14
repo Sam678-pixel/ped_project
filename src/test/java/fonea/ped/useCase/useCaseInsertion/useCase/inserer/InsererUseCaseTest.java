@@ -1,5 +1,8 @@
 package fonea.ped.useCase.useCaseInsertion.useCase.inserer;
 
+import fonea.ped.usecase.insertion.InsererRequest;
+import fonea.ped.usecase.insertion.InsererUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -17,25 +20,25 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import fonea.ped.domain.MiseEnStage.MiseEnStage;
-import fonea.ped.domain.MiseEnStage.StatutStage;
-import fonea.ped.domain.exceptions.DateEmbaucheInvalideException;
-import fonea.ped.domain.exceptions.DatesContratInvalidesException;
-import fonea.ped.domain.exceptions.InsertionDejaExistanteException;
-import fonea.ped.domain.exceptions.InsertionImpossibleException;
-import fonea.ped.domain.exceptions.MiseEnStageIntrouvableException;
-import fonea.ped.domain.exceptions.PosteIntrouvableException;
-import fonea.ped.domain.exceptions.SalaireInvalideException;
-import fonea.ped.domain.exceptions.TypeContratIntrouvableException;
-import fonea.ped.domain.insertion.Contrat;
-import fonea.ped.domain.insertion.Insertion;
-import fonea.ped.domain.insertion.StatutContrat;
-import fonea.ped.useCase.useCaseInsertion.ports.ContratRepository;
-import fonea.ped.useCase.useCaseInsertion.ports.InsertionRepository;
-import fonea.ped.useCase.useCaseInsertion.ports.TypeContratRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PosteRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
+import fonea.ped.entity.MiseEnStage.MiseEnStage;
+import fonea.ped.entity.MiseEnStage.StatutStage;
+import fonea.ped.entity.exceptions.DateEmbaucheInvalideException;
+import fonea.ped.entity.exceptions.DatesContratInvalidesException;
+import fonea.ped.entity.exceptions.InsertionDejaExistanteException;
+import fonea.ped.entity.exceptions.InsertionImpossibleException;
+import fonea.ped.entity.exceptions.MiseEnStageIntrouvableException;
+import fonea.ped.entity.exceptions.PosteIntrouvableException;
+import fonea.ped.entity.exceptions.SalaireInvalideException;
+import fonea.ped.entity.exceptions.TypeContratIntrouvableException;
+import fonea.ped.entity.insertion.Contrat;
+import fonea.ped.entity.insertion.Insertion;
+import fonea.ped.entity.insertion.StatutContrat;
+import fonea.ped.usecase.contrat.ContratRepository;
+import fonea.ped.usecase.insertion.InsertionRepository;
+import fonea.ped.usecase.parametres.TypeContratRepository;
+import fonea.ped.usecase.miseEnStage.MiseEnStageRepository;
+import fonea.ped.usecase.parametres.PosteRepository;
+import fonea.ped.usecase.notification.NotificationsRecrutement;
 
 /**
  * Tests du cas d'usage « inserer » : l'entreprise propose un contrat a

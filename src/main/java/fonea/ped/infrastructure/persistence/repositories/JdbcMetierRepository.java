@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.Metier;
+import fonea.ped.entity.Offres.Metier;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseOffres.ports.MetierRepository;
+import fonea.ped.usecase.parametres.MetierRepository;
 
 /**
  * Implementation JDBC du port MetierRepository (table Metier).
@@ -99,3 +99,5 @@ public class JdbcMetierRepository implements MetierRepository {
         return "MET-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

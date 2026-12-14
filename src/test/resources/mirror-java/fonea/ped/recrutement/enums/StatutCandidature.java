@@ -1,5 +1,6 @@
-package fonea.ped.recrutement.enums;
+package fonea.ped.recrutement.enums;
+
+public enum StatutCandidature {
+
+}
 
-public enum StatutCandidature {
-
-}

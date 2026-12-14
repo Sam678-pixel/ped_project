@@ -20,3 +20,4 @@ public class DatabaseConnectionBinder {
         DatabaseConnection.utiliser(new TransactionAwareDataSourceProxy(dataSource));
     }
 }
+

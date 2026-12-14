@@ -16,27 +16,27 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.Publication;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.exceptions.OffreNonClotureeException;
-import fonea.ped.domain.exceptions.RepartitionPreselectionInvalideException;
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.LotPreselection;
-import fonea.ped.domain.recrutement.Preselection;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.domain.securite.AgentFonea;
-import fonea.ped.domain.securite.Utilisateur;
-import fonea.ped.useCase.useCaseOffres.UseCaseOffres.service.ServiceClotureOffres;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.Publication;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.exceptions.OffreNonClotureeException;
+import fonea.ped.entity.exceptions.RepartitionPreselectionInvalideException;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.LotPreselection;
+import fonea.ped.entity.recrutement.Preselection;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.entity.securite.AgentFonea;
+import fonea.ped.entity.securite.Utilisateur;
+import fonea.ped.usecase.offres.ServiceClotureOffres;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.offres.PublicationRepository;
+import fonea.ped.usecase.candidature.CandidatureRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.LotPreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.CandidaturesDeLOffre;
-import fonea.ped.useCase.useCaseRecrutement.service.EquipePreselection;
-import fonea.ped.useCase.useCaseSecurite.AgentFoneaRepository;
-import fonea.ped.useCase.useCaseSecurite.UtilisateurRepository;
+import fonea.ped.usecase.preselection.PreselectionRepository;
+import fonea.ped.usecase.candidature.CandidaturesDeLOffre;
+import fonea.ped.usecase.preselection.EquipePreselection;
+import fonea.ped.usecase.utilisateur.AgentFoneaRepository;
+import fonea.ped.usecase.utilisateur.UtilisateurRepository;
 
 class RepartirPreselectionUseCaseTest {
 

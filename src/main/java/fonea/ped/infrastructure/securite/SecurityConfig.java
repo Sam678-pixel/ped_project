@@ -77,3 +77,4 @@ public class SecurityConfig {
                 "{\"statut\":" + statut + ",\"message\":\"" + message + "\"}");
     }
 }
+

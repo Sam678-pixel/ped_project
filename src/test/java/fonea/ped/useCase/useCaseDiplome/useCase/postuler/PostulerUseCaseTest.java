@@ -1,5 +1,7 @@
 package fonea.ped.useCase.useCaseDiplome.useCase.postuler;
 
+import fonea.ped.usecase.candidature.PostulerUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -18,24 +20,24 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.Publication;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.exceptions.CandidatureDejaExistanteException;
-import fonea.ped.domain.exceptions.DocumentIntrouvableException;
-import fonea.ped.domain.exceptions.DocumentsIncompletsException;
-import fonea.ped.domain.exceptions.OffreNonPublieeException;
-import fonea.ped.domain.exceptions.TypeDocumentIntrouvableException;
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.Document;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.useCase.useCaseDiplome.port.DiplomeRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.Publication;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.exceptions.CandidatureDejaExistanteException;
+import fonea.ped.entity.exceptions.DocumentIntrouvableException;
+import fonea.ped.entity.exceptions.DocumentsIncompletsException;
+import fonea.ped.entity.exceptions.OffreNonPublieeException;
+import fonea.ped.entity.exceptions.TypeDocumentIntrouvableException;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.Document;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.usecase.diplome.DiplomeRepository;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.offres.PublicationRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureDocumentRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
+import fonea.ped.usecase.candidature.CandidatureRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.DocumentRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.TypeDocumentRepository;
+import fonea.ped.usecase.parametres.TypeDocumentRepository;
 
 /**
  * Tests du cas d'usage « un diplômé postule à une offre publiée ».
@@ -131,7 +133,7 @@ class PostulerUseCaseTest {
 
         assertThatThrownBy(() -> useCase.executer(
                 new PostulerRequest("DIP-1", "OFF-1", List.of("DOC-AUTRE"))))
-                .isInstanceOf(fonea.ped.domain.exceptions.DocumentInvalideException.class);
+                .isInstanceOf(fonea.ped.entity.exceptions.DocumentInvalideException.class);
     }
 
     @Test
@@ -197,7 +199,7 @@ class PostulerUseCaseTest {
 
         assertThatThrownBy(() -> useCase.executer(
                 new PostulerRequest("DIP-1", "OFF-1", IDS_DOCUMENTS)))
-                .isInstanceOf(fonea.ped.domain.exceptions.DelaiPostulationDepasseException.class);
+                .isInstanceOf(fonea.ped.entity.exceptions.DelaiPostulationDepasseException.class);
 
         verify(candidatureRepository, never()).sauvegarder(any());
     }

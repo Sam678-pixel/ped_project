@@ -11,21 +11,21 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import fonea.ped.domain.securite.Permission;
-import fonea.ped.domain.securite.Role;
-import fonea.ped.domain.securite.RolePermission;
-import fonea.ped.domain.securite.Utilisateur;
-import fonea.ped.useCase.useCaseSecurite.PermissionRepository;
-import fonea.ped.useCase.useCaseSecurite.RolePermissionRepository;
-import fonea.ped.useCase.useCaseSecurite.RoleRepository;
-import fonea.ped.useCase.useCaseSecurite.UtilisateurRepository;
+import fonea.ped.entity.securite.Permission;
+import fonea.ped.entity.securite.Role;
+import fonea.ped.entity.securite.RolePermission;
+import fonea.ped.entity.securite.Utilisateur;
+import fonea.ped.usecase.utilisateur.permission.PermissionRepository;
+import fonea.ped.usecase.utilisateur.permission.RolePermissionRepository;
+import fonea.ped.usecase.parametres.RoleRepository;
+import fonea.ped.usecase.utilisateur.UtilisateurRepository;
 
 /**
  * Charge un utilisateur et ses autorisations depuis la base.
  *
- * <p>Le modèle {@code Role → Permission} existait déjà en base mais n'était
- * relié à rien : chaque permission est exposée comme autorité Spring
- * {@code PERM_<CODE>} et chaque rôle comme {@code ROLE_<CODE>}.</p>
+ * <p>Le modÃ¨le {@code Role â†’ Permission} existait dÃ©jÃ  en base mais n'Ã©tait
+ * reliÃ© Ã  rien : chaque permission est exposÃ©e comme autoritÃ© Spring
+ * {@code PERM_<CODE>} et chaque rÃ´le comme {@code ROLE_<CODE>}.</p>
  */
 @Service
 public class UtilisateurDetailsService implements UserDetailsService {
@@ -54,6 +54,7 @@ public class UtilisateurDetailsService implements UserDetailsService {
 
         return User.withUsername(utilisateur.getIdUtilisateur())
                 .password(utilisateur.getPassword())
+                .disabled(!utilisateur.isActif())
                 .authorities(authorities(utilisateur))
                 .build();
     }
@@ -64,7 +65,7 @@ public class UtilisateurDetailsService implements UserDetailsService {
             return autorites;
         }
         Role role = roleRepository.trouverParId(utilisateur.getIdRole()).orElse(null);
-        if (role == null) {
+        if (role == null || !role.isActif()) {
             return autorites;
         }
         autorites.add(new SimpleGrantedAuthority("ROLE_" + role.getCodeRole()));
@@ -72,7 +73,7 @@ public class UtilisateurDetailsService implements UserDetailsService {
             Permission permission = permissionRepository
                     .trouverParId(liaison.getIdPermission())
                     .orElse(null);
-            if (permission != null) {
+            if (permission != null && permission.isActif()) {
                 autorites.add(new SimpleGrantedAuthority("PERM_" + permission.getCodePermission()));
             }
         }
@@ -88,3 +89,7 @@ public class UtilisateurDetailsService implements UserDetailsService {
                 .orElse(null);
     }
 }
+
+
+
+

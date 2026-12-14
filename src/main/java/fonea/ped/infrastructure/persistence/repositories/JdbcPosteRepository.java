@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.Poste;
+import fonea.ped.entity.Offres.Poste;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseOffres.ports.PosteRepository;
+import fonea.ped.usecase.parametres.PosteRepository;
 
 /**
  * Implementation JDBC du port PosteRepository (table Poste).
@@ -99,3 +99,5 @@ public class JdbcPosteRepository implements PosteRepository {
         return "POST-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

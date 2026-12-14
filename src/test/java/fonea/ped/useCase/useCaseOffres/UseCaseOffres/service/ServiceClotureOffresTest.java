@@ -15,10 +15,10 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.exceptions.ConflitVersionException;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.exceptions.ConflitVersionException;
+import fonea.ped.usecase.offres.OffreRepository;
 
 /** Tests de la clôture paresseuse à la lecture et à la postulation (RG-18). */
 class ServiceClotureOffresTest {

@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.Competence;
+import fonea.ped.entity.Offres.Competence;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseOffres.ports.CompetenceRepository;
+import fonea.ped.usecase.parametres.CompetenceRepository;
 
 /**
  * Implementation JDBC du port CompetenceRepository (table Competence).
@@ -94,3 +94,5 @@ public class JdbcCompetenceRepository implements CompetenceRepository {
         return "COMP-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

@@ -1,9 +1,9 @@
 package fonea.ped.infrastructure.persistence.mappers;
 
-import fonea.ped.domain.MiseEnStage.Decrochage;
-import fonea.ped.domain.MiseEnStage.MiseEnStage;
-import fonea.ped.domain.MiseEnStage.Renouvellement;
-import fonea.ped.domain.MiseEnStage.StatutStage;
+import fonea.ped.entity.MiseEnStage.Decrochage;
+import fonea.ped.entity.MiseEnStage.MiseEnStage;
+import fonea.ped.entity.MiseEnStage.Renouvellement;
+import fonea.ped.entity.MiseEnStage.StatutStage;
 
 import java.sql.Date;
 import java.sql.Timestamp;
@@ -54,3 +54,4 @@ public final class MiseEnStageRowMappers {
         );
     };
 }
+

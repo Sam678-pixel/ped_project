@@ -6,12 +6,17 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.exceptions.ConflitVersionException;
-import fonea.ped.domain.exceptions.OffreIntrouvableException;
+import fonea.ped.entity.Offres.OffreCompetence;
+import fonea.ped.entity.Offres.OffreCritere;
+import fonea.ped.entity.Offres.OffreImage;
+import fonea.ped.entity.Offres.OffrePrerequis;
+import fonea.ped.entity.Offres.OffreQualification;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.exceptions.ConflitVersionException;
+import fonea.ped.entity.exceptions.OffreIntrouvableException;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.OffreRowMappers;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
+import fonea.ped.usecase.offres.OffreRepository;
 
 /**
  * Implémentation JDBC du port OffreRepository.
@@ -19,6 +24,12 @@ import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
  * SQL compatible MySQL uniquement.
  */
 public class JdbcOffreRepository implements OffreRepository {
+
+    private final JdbcOffreImageRepository images = new JdbcOffreImageRepository();
+    private final JdbcOffreCompetenceRepository competences = new JdbcOffreCompetenceRepository();
+    private final JdbcOffreCritereRepository criteres = new JdbcOffreCritereRepository();
+    private final JdbcOffrePrerequisRepository prerequis = new JdbcOffrePrerequisRepository();
+    private final JdbcOffreQualificationRepository qualifications = new JdbcOffreQualificationRepository();
 
     // ============ SQL ============
 
@@ -283,4 +294,58 @@ public class JdbcOffreRepository implements OffreRepository {
         if (valeur != null) ps.setTimestamp(index, Timestamp.valueOf(valeur));
         else ps.setNull(index, Types.TIMESTAMP);
     }
+
+    // ==================== OffreImage ====================
+
+    @Override public OffreImage sauvegarder(OffreImage image) { return images.sauvegarder(image); }
+    @Override public Optional<OffreImage> trouverImageParId(String id) { return images.trouverParId(id); }
+    @Override public List<OffreImage> trouverImagesParOffre(String id) { return images.trouverParOffre(id); }
+    @Override public int compterImagesParOffre(String id) { return images.compterParOffre(id); }
+    @Override public void mettreAJourOrdreImage(String id, int ordre) { images.mettreAJourOrdre(id, ordre); }
+    @Override public void supprimerImage(String id) { images.supprimer(id); }
+    @Override public void supprimerImagesParOffre(String id) { images.supprimerParOffre(id); }
+    @Override public String prochainIdImage() { return images.prochainId(); }
+
+    // ==================== OffreCompetence ====================
+
+    @Override public OffreCompetence sauvegarder(OffreCompetence l) { return competences.sauvegarder(l); }
+    @Override public List<OffreCompetence> trouverCompetencesParOffre(String id) {
+        return competences.trouverParOffre(id);
+    }
+    @Override public void supprimerCompetencesParOffre(String id) { competences.supprimerParOffre(id); }
+    @Override public String prochainIdCompetence() { return competences.prochainId(); }
+
+    // ==================== OffreCritere ====================
+
+    @Override public OffreCritere sauvegarder(OffreCritere l) { return criteres.sauvegarder(l); }
+    @Override public List<OffreCritere> trouverCriteresParOffre(String id) {
+        return criteres.trouverParOffre(id);
+    }
+    @Override public List<OffreCritere> trouverCriteresParCritere(String id) {
+        return criteres.trouverParCritere(id);
+    }
+    @Override public void supprimerCriteresParOffre(String id) { criteres.supprimerParOffre(id); }
+    @Override public String prochainIdCritere() { return criteres.prochainId(); }
+
+    // ==================== OffrePrerequis ====================
+
+    @Override public OffrePrerequis sauvegarder(OffrePrerequis l) { return prerequis.sauvegarder(l); }
+    @Override public List<OffrePrerequis> trouverPrerequisParOffre(String id) {
+        return prerequis.trouverParOffre(id);
+    }
+    @Override public void supprimerPrerequisParOffre(String id) { prerequis.supprimerParOffre(id); }
+    @Override public String prochainIdPrerequis() { return prerequis.prochainId(); }
+
+    // ==================== OffreQualification ====================
+
+    @Override public OffreQualification sauvegarder(OffreQualification l) { return qualifications.sauvegarder(l); }
+    @Override public List<OffreQualification> trouverQualificationsParOffre(String id) {
+        return qualifications.trouverParOffre(id);
+    }
+    @Override public void supprimerQualificationsParOffre(String id) {
+        qualifications.supprimerParOffre(id);
+    }
+    @Override public String prochainIdQualification() { return qualifications.prochainId(); }
 }
+
+

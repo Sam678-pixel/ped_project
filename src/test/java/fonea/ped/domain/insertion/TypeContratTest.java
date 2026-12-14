@@ -1,4 +1,4 @@
-package fonea.ped.domain.insertion;
+package fonea.ped.entity.insertion;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

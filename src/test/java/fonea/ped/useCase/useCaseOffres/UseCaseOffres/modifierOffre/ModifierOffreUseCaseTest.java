@@ -1,5 +1,8 @@
 package fonea.ped.useCase.useCaseOffres.UseCaseOffres.modifierOffre;
 
+import fonea.ped.usecase.offres.ModifierOffreRequest;
+import fonea.ped.usecase.offres.ModifierOffreUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -16,22 +19,22 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.convention.model.Convention;
-import fonea.ped.domain.convention.model.StatutConvention;
-import fonea.ped.domain.convention.model.TypeConvention;
-import fonea.ped.domain.exceptions.ConflitVersionException;
-import fonea.ped.domain.exceptions.ModificationOffreImpossibleException;
-import fonea.ped.domain.exceptions.OffreIncompleteException;
-import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
-import fonea.ped.useCase.useCaseOffres.ports.DomaineRepository;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.convention.model.Convention;
+import fonea.ped.entity.convention.model.StatutConvention;
+import fonea.ped.entity.convention.model.TypeConvention;
+import fonea.ped.entity.exceptions.ConflitVersionException;
+import fonea.ped.entity.exceptions.ModificationOffreImpossibleException;
+import fonea.ped.entity.exceptions.OffreIncompleteException;
+import fonea.ped.usecase.convention.ConventionRepository;
+import fonea.ped.usecase.parametres.DomaineRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreCompetenceRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreCritereRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffrePrerequisRepository;
 import fonea.ped.useCase.useCaseOffres.ports.OffreQualificationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PosteRepository;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.parametres.PosteRepository;
 
 /**
  * Tests de la correction d'une offre (RG-13, RG-19, RG-20).

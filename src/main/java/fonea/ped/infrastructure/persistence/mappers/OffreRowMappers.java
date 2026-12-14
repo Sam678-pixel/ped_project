@@ -3,14 +3,14 @@ package fonea.ped.infrastructure.persistence.mappers;
 import java.sql.Date;
 import java.sql.Timestamp;
 
-import fonea.ped.domain.Offres.OffreCompetence;
-import fonea.ped.domain.Offres.OffreCritere;
-import fonea.ped.domain.Offres.OffreImage;
-import fonea.ped.domain.Offres.OffrePrerequis;
-import fonea.ped.domain.Offres.OffreQualification;
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.Publication;
-import fonea.ped.domain.Offres.StatutOffre;
+import fonea.ped.entity.Offres.OffreCompetence;
+import fonea.ped.entity.Offres.OffreCritere;
+import fonea.ped.entity.Offres.OffreImage;
+import fonea.ped.entity.Offres.OffrePrerequis;
+import fonea.ped.entity.Offres.OffreQualification;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.Publication;
+import fonea.ped.entity.Offres.StatutOffre;
 
 public final class OffreRowMappers {
 
@@ -92,3 +92,4 @@ public final class OffreRowMappers {
         return timestamp != null ? timestamp.toLocalDateTime() : null;
     }
 }
+

@@ -1,4 +1,4 @@
-package fonea.ped.domain.recrutement;
+package fonea.ped.entity.recrutement;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -8,9 +8,9 @@ import java.time.LocalDateTime;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.AuteurDecisionObligatoireException;
-import fonea.ped.domain.exceptions.EntretienDejaAnnuleException;
-import fonea.ped.domain.exceptions.MotifCandidatureObligatoireException;
+import fonea.ped.entity.exceptions.AuteurDecisionObligatoireException;
+import fonea.ped.entity.exceptions.EntretienDejaAnnuleException;
+import fonea.ped.entity.exceptions.MotifCandidatureObligatoireException;
 
 class EntretienTest {
 

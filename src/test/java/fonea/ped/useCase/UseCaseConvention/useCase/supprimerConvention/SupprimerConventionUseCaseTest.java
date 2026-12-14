@@ -1,5 +1,7 @@
 package fonea.ped.useCase.UseCaseConvention.useCase.supprimerConvention;
 
+import fonea.ped.usecase.convention.SupprimerConventionUseCase;
+
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -15,19 +17,19 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.convention.model.Convention;
-import fonea.ped.domain.convention.model.Resiliation;
-import fonea.ped.domain.convention.model.ResiliationMotif;
-import fonea.ped.domain.convention.model.StatutConvention;
-import fonea.ped.domain.convention.model.TypeConvention;
-import fonea.ped.domain.exceptions.ConventionIntrouvableException;
-import fonea.ped.domain.exceptions.SuppressionConventionImpossibleException;
-import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.convention.model.Convention;
+import fonea.ped.entity.convention.model.Resiliation;
+import fonea.ped.entity.convention.model.ResiliationMotif;
+import fonea.ped.entity.convention.model.StatutConvention;
+import fonea.ped.entity.convention.model.TypeConvention;
+import fonea.ped.entity.exceptions.ConventionIntrouvableException;
+import fonea.ped.entity.exceptions.SuppressionConventionImpossibleException;
+import fonea.ped.usecase.convention.ConventionRepository;
 import fonea.ped.useCase.UseCaseConvention.ports.ResiliationMotifRepository;
 import fonea.ped.useCase.UseCaseConvention.ports.ResiliationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
+import fonea.ped.usecase.offres.OffreRepository;
 
 /** Tests de la suppression d'une convention (RG-08). */
 class SupprimerConventionUseCaseTest {

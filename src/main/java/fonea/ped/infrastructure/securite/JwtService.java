@@ -7,6 +7,7 @@ import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -33,7 +34,7 @@ public class JwtService {
 
     private final ObjectMapper objectMapper;
     private final byte[] secret;
-    private final long expirationSecondes;
+    private volatile long expirationSecondes;
 
     public JwtService(ObjectMapper objectMapper,
                       @Value("${ped.securite.secret}") String secret,
@@ -54,16 +55,30 @@ public class JwtService {
         return expirationSecondes;
     }
 
+    /** Met à jour la durée des jetons émis après ce changement. */
+    public void modifierExpirationMinutes(long expirationMinutes) {
+        if (expirationMinutes <= 0 || expirationMinutes > 1440) {
+            throw new IllegalArgumentException(
+                    "La durée d'expiration doit être comprise entre 1 et 1440 minutes.");
+        }
+        this.expirationSecondes = expirationMinutes * 60;
+    }
+
     /** Jeton décodé et vérifié. */
-    public record Jeton(String idUtilisateur, String email, String role, long expiration) {
+    public record Jeton(String idUtilisateur, String email, String role, long expiration, String idSession) {
     }
 
     public String generer(String idUtilisateur, String email, String role) {
+        return generer(idUtilisateur, email, role, UUID.randomUUID().toString());
+    }
+
+    public String generer(String idUtilisateur, String email, String role, String idSession) {
         long maintenant = Instant.now().getEpochSecond();
         Map<String, Object> claims = new LinkedHashMap<>();
         claims.put("sub", idUtilisateur);
         claims.put("email", email);
         claims.put("role", role);
+        claims.put("sid", idSession);
         claims.put("iat", maintenant);
         claims.put("exp", maintenant + expirationSecondes);
 
@@ -105,7 +120,8 @@ public class JwtService {
                     sub,
                     claims.path("email").asText(null),
                     claims.path("role").asText(null),
-                    expiration));
+                    expiration,
+                    claims.path("sid").asText(null)));
         } catch (Exception e) {
             return Optional.empty();
         }
@@ -121,3 +137,4 @@ public class JwtService {
         return ENCODEUR.encodeToString(octets);
     }
 }
+

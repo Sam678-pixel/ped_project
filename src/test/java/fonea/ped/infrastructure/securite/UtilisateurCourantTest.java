@@ -17,10 +17,10 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-import fonea.ped.domain.diplome.Diplome;
-import fonea.ped.domain.entreprise.Entreprise;
-import fonea.ped.useCase.useCaseDiplome.port.DiplomeRepository;
-import fonea.ped.useCase.useCaseEntreprise.port.EntrepriseRepository;
+import fonea.ped.entity.diplome.Diplome;
+import fonea.ped.entity.entreprise.Entreprise;
+import fonea.ped.usecase.diplome.DiplomeRepository;
+import fonea.ped.usecase.entreprise.EntrepriseRepository;
 
 /**
  * Tests du contexte de sécurité : rôles, permissions et portée des données

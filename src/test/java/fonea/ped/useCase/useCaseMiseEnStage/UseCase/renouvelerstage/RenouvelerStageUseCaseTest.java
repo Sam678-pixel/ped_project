@@ -1,5 +1,7 @@
 package fonea.ped.useCase.useCaseMiseEnStage.UseCase.renouvelerstage;
 
+import fonea.ped.usecase.miseEnStage.RenouvelerStageUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -14,13 +16,13 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.MiseEnStage.MiseEnStage;
-import fonea.ped.domain.MiseEnStage.Renouvellement;
-import fonea.ped.domain.MiseEnStage.StatutStage;
-import fonea.ped.domain.exceptions.DatesRenouvellementInvalidesException;
-import fonea.ped.domain.exceptions.RenouvellementDejaExistantException;
-import fonea.ped.domain.exceptions.RenouvellementImpossibleException;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
+import fonea.ped.entity.MiseEnStage.MiseEnStage;
+import fonea.ped.entity.MiseEnStage.Renouvellement;
+import fonea.ped.entity.MiseEnStage.StatutStage;
+import fonea.ped.entity.exceptions.DatesRenouvellementInvalidesException;
+import fonea.ped.entity.exceptions.RenouvellementDejaExistantException;
+import fonea.ped.entity.exceptions.RenouvellementImpossibleException;
+import fonea.ped.usecase.miseEnStage.MiseEnStageRepository;
 import fonea.ped.useCase.useCaseMiseEnStage.ports.RenouvellementRepository;
 
 /**

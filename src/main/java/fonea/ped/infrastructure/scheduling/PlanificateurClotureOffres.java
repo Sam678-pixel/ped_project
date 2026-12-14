@@ -5,15 +5,15 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import fonea.ped.useCase.useCaseOffres.UseCaseOffres.cloturerOffres.CloturerOffresUseCase;
+import fonea.ped.usecase.offres.CloturerOffresUseCase;
 
 /**
- * Tâche planifiée quotidienne de clôture des offres (RG-18).
+ * TÃ¢che planifiÃ©e quotidienne de clÃ´ture des offres (RG-18).
  *
- * <p>Le cron est configurable par {@code ped.offre.cloture.cron}. La clôture
- * paresseuse ({@code ServiceClotureOffres}) reste le filet de sécurité : même
- * si cette tâche n'a pas encore tourné, une offre échue est close à sa
- * première lecture.</p>
+ * <p>Le cron est configurable par {@code ped.offre.cloture.cron}. La clÃ´ture
+ * paresseuse ({@code ServiceClotureOffres}) reste le filet de sÃ©curitÃ© : mÃªme
+ * si cette tÃ¢che n'a pas encore tournÃ©, une offre Ã©chue est close Ã  sa
+ * premiÃ¨re lecture.</p>
  */
 @Component
 public class PlanificateurClotureOffres {
@@ -32,11 +32,13 @@ public class PlanificateurClotureOffres {
         try {
             int cloturees = cloturerOffresUseCase.executer();
             if (cloturees > 0) {
-                LOG.info("{} offre(s) clôturée(s) automatiquement.", cloturees);
+                LOG.info("{} offre(s) clÃ´turÃ©e(s) automatiquement.", cloturees);
             }
         } catch (RuntimeException e) {
-            // Une erreur de base ne doit pas arrêter la tâche suivante.
-            LOG.error("Échec de la clôture automatique des offres.", e);
+            // Une erreur de base ne doit pas arrÃªter la tÃ¢che suivante.
+            LOG.error("Ã‰chec de la clÃ´ture automatique des offres.", e);
         }
     }
 }
+
+

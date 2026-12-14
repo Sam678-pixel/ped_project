@@ -8,15 +8,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.OffreQualification;
+import fonea.ped.entity.Offres.OffreQualification;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.OffreRowMappers;
-import fonea.ped.useCase.useCaseOffres.ports.OffreQualificationRepository;
 
 /**
  * Implementation JDBC du port OffreQualificationRepository (table vise).
  */
-public class JdbcOffreQualificationRepository implements OffreQualificationRepository {
+public class JdbcOffreQualificationRepository {
 
     private static final String SQL_SAVE =
         "INSERT IGNORE INTO vise (idOffre, idQualification) VALUES (?, ?)";
@@ -25,7 +24,6 @@ public class JdbcOffreQualificationRepository implements OffreQualificationRepos
     private static final String SQL_DELETE_OFFRE =
         "DELETE FROM vise WHERE idOffre = ?";
 
-    @Override
     public OffreQualification sauvegarder(OffreQualification liaison) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_SAVE)) {
@@ -38,7 +36,6 @@ public class JdbcOffreQualificationRepository implements OffreQualificationRepos
         }
     }
 
-    @Override
     public List<OffreQualification> trouverParOffre(String idOffre) {
         List<OffreQualification> resultats = new ArrayList<>();
         try (Connection c = DatabaseConnection.getConnection();
@@ -53,12 +50,10 @@ public class JdbcOffreQualificationRepository implements OffreQualificationRepos
         }
     }
 
-    @Override
     public String prochainId() {
         return "OQUA-" + UUID.randomUUID().toString().substring(0, 8);
     }
 
-    @Override
     public void supprimerParOffre(String idOffre) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_DELETE_OFFRE)) {
@@ -69,3 +64,4 @@ public class JdbcOffreQualificationRepository implements OffreQualificationRepos
         }
     }
 }
+

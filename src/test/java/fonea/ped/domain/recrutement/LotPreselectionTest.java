@@ -1,4 +1,4 @@
-package fonea.ped.domain.recrutement;
+package fonea.ped.entity.recrutement;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -9,8 +9,8 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.LotPreselectionDejaValideException;
-import fonea.ped.domain.exceptions.TransitionLotImpossibleException;
+import fonea.ped.entity.exceptions.LotPreselectionDejaValideException;
+import fonea.ped.entity.exceptions.TransitionLotImpossibleException;
 
 class LotPreselectionTest {
 

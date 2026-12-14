@@ -16,17 +16,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.exceptions.LotPreselectionDejaValideException;
-import fonea.ped.domain.exceptions.LotPreselectionIncompletException;
-import fonea.ped.domain.exceptions.LotPreselectionNonAffecteException;
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.LotPreselection;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.useCase.useCaseOffres.UseCaseOffres.service.ServiceClotureOffres;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.exceptions.LotPreselectionDejaValideException;
+import fonea.ped.entity.exceptions.LotPreselectionIncompletException;
+import fonea.ped.entity.exceptions.LotPreselectionNonAffecteException;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.LotPreselection;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.usecase.offres.ServiceClotureOffres;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.candidature.CandidatureRepository;
 import fonea.ped.useCase.useCaseRecrutement.ports.LotPreselectionRepository;
 
 class ValiderLotPreselectionUseCaseTest {

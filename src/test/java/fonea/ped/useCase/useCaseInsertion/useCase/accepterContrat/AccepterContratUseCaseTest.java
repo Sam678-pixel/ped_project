@@ -1,5 +1,7 @@
 package fonea.ped.useCase.useCaseInsertion.useCase.accepterContrat;
 
+import fonea.ped.usecase.contrat.AccepterContratUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -16,19 +18,19 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import fonea.ped.domain.MiseEnStage.MiseEnStage;
-import fonea.ped.domain.MiseEnStage.StatutStage;
-import fonea.ped.domain.exceptions.ContratDejaTraiteException;
-import fonea.ped.domain.exceptions.ContratIntrouvableException;
-import fonea.ped.domain.exceptions.InsertionIntrouvableException;
-import fonea.ped.domain.exceptions.MiseEnStageIntrouvableException;
-import fonea.ped.domain.insertion.Contrat;
-import fonea.ped.domain.insertion.Insertion;
-import fonea.ped.domain.insertion.StatutContrat;
-import fonea.ped.useCase.useCaseInsertion.ports.ContratRepository;
-import fonea.ped.useCase.useCaseInsertion.ports.InsertionRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
+import fonea.ped.entity.MiseEnStage.MiseEnStage;
+import fonea.ped.entity.MiseEnStage.StatutStage;
+import fonea.ped.entity.exceptions.ContratDejaTraiteException;
+import fonea.ped.entity.exceptions.ContratIntrouvableException;
+import fonea.ped.entity.exceptions.InsertionIntrouvableException;
+import fonea.ped.entity.exceptions.MiseEnStageIntrouvableException;
+import fonea.ped.entity.insertion.Contrat;
+import fonea.ped.entity.insertion.Insertion;
+import fonea.ped.entity.insertion.StatutContrat;
+import fonea.ped.usecase.contrat.ContratRepository;
+import fonea.ped.usecase.insertion.InsertionRepository;
+import fonea.ped.usecase.miseEnStage.MiseEnStageRepository;
+import fonea.ped.usecase.notification.NotificationsRecrutement;
 
 /**
  * Tests de l'acceptation du contrat par le diplome (RG-52).

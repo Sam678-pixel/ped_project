@@ -7,15 +7,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import fonea.ped.domain.recrutement.CandidatureDocument;
+import fonea.ped.entity.recrutement.CandidatureDocument;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureDocumentRepository;
 
 /**
  * Implementation JDBC du port CandidatureDocumentRepository (table piece_a_joindre).
  */
-public class JdbcCandidatureDocumentRepository implements CandidatureDocumentRepository {
+public class JdbcCandidatureDocumentRepository {
 
     private static final String SQL_SAVE =
         "INSERT IGNORE INTO piece_a_joindre (idCandidature, idDocument) VALUES (?, ?)";
@@ -33,7 +32,6 @@ public class JdbcCandidatureDocumentRepository implements CandidatureDocumentRep
             rs.getString("idDocument")
     );
 
-    @Override
     public CandidatureDocument sauvegarder(CandidatureDocument liaison) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_SAVE)) {
@@ -46,12 +44,10 @@ public class JdbcCandidatureDocumentRepository implements CandidatureDocumentRep
         }
     }
 
-    @Override
     public List<CandidatureDocument> trouverParCandidature(String idCandidature) {
         return trouver(SQL_FIND_CANDIDATURE, idCandidature);
     }
 
-    @Override
     public List<CandidatureDocument> trouverParDocument(String idDocument) {
         return trouver(SQL_FIND_DOCUMENT, idDocument);
     }
@@ -70,7 +66,6 @@ public class JdbcCandidatureDocumentRepository implements CandidatureDocumentRep
         }
     }
 
-    @Override
     public boolean existe(String idCandidature, String idDocument) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_EXISTS)) {
@@ -84,7 +79,6 @@ public class JdbcCandidatureDocumentRepository implements CandidatureDocumentRep
         }
     }
 
-    @Override
     public void supprimer(String idCandidature, String idDocument) {
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(SQL_DELETE)) {
@@ -96,3 +90,4 @@ public class JdbcCandidatureDocumentRepository implements CandidatureDocumentRep
         }
     }
 }
+

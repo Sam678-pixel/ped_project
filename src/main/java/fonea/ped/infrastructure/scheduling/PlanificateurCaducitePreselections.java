@@ -5,10 +5,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import fonea.ped.useCase.useCaseRecrutement.useCase.caducite.CaducitePreselectionsUseCase;
+import fonea.ped.usecase.preselection.CaducitePreselectionsUseCase;
 
 /**
- * Tâche planifiée quotidienne de caducité des présélections (RG-38).
+ * TÃ¢che planifiÃ©e quotidienne de caducitÃ© des prÃ©sÃ©lections (RG-38).
  *
  * <p>Le cron est configurable par {@code ped.preselection.caducite.cron}.</p>
  */
@@ -29,7 +29,9 @@ public class PlanificateurCaducitePreselections {
     public void executer() {
         int caduques = caducitePreselectionsUseCase.executer();
         if (caduques > 0) {
-            LOG.info("Caducité RG-38 : {} présélection(s) passée(s) à CADUQUE.", caduques);
+            LOG.info("CaducitÃ© RG-38 : {} prÃ©sÃ©lection(s) passÃ©e(s) Ã  CADUQUE.", caduques);
         }
     }
 }
+
+

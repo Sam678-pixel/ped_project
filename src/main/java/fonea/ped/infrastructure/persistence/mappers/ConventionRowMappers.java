@@ -1,9 +1,9 @@
 package fonea.ped.infrastructure.persistence.mappers;
 
-import fonea.ped.domain.convention.model.Convention;
-import fonea.ped.domain.convention.model.Resiliation;
-import fonea.ped.domain.convention.model.StatutConvention;
-import fonea.ped.domain.convention.model.TypeConvention;
+import fonea.ped.entity.convention.model.Convention;
+import fonea.ped.entity.convention.model.Resiliation;
+import fonea.ped.entity.convention.model.StatutConvention;
+import fonea.ped.entity.convention.model.TypeConvention;
 
 import java.sql.Date;
 
@@ -38,3 +38,4 @@ public final class ConventionRowMappers {
         );
     };
 }
+

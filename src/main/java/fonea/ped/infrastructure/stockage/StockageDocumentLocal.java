@@ -7,8 +7,8 @@ import java.nio.file.Path;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import fonea.ped.domain.exceptions.DocumentInvalideException;
-import fonea.ped.useCase.useCaseRecrutement.ports.StockageDocument;
+import fonea.ped.entity.exceptions.DocumentInvalideException;
+import fonea.ped.usecase.StockageDocument;
 
 /**
  * Stockage local des pièces justificatives de candidature (RG-23).
@@ -21,7 +21,7 @@ import fonea.ped.useCase.useCaseRecrutement.ports.StockageDocument;
 @Component
 public class StockageDocumentLocal implements StockageDocument {
 
-    static final int TAILLE_MAX_OCTETS = 5 * 1024 * 1024;
+    public static final int TAILLE_MAX_OCTETS = 5 * 1024 * 1024;
 
     private static final byte[] SIGNATURE_PDF = {'%', 'P', 'D', 'F'};
     private static final byte[] SIGNATURE_JPEG = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF};
@@ -126,3 +126,4 @@ public class StockageDocumentLocal implements StockageDocument {
         return true;
     }
 }
+

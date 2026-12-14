@@ -1,4 +1,4 @@
-package fonea.ped.domain.entreprise;
+package fonea.ped.entity.entreprise;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

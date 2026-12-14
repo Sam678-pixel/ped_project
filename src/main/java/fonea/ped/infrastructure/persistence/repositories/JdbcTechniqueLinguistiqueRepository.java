@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.TechniqueLinguistique;
+import fonea.ped.entity.Offres.TechniqueLinguistique;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseOffres.ports.TechniqueLinguistiqueRepository;
+import fonea.ped.usecase.parametres.TechniqueLinguistiqueRepository;
 
 /**
  * Implementation JDBC du port TechniqueLinguistiqueRepository (table TechniqueLinguistique).
@@ -94,4 +94,6 @@ public class JdbcTechniqueLinguistiqueRepository implements TechniqueLinguistiqu
         return "TL-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+
 

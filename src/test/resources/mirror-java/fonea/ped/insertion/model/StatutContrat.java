@@ -1,8 +1,9 @@
-package fonea.ped.insertion.model;
+package fonea.ped.insertion.model;
+
+public enum StatutContrat {
+	INACTIVE,
+    ACTIF,
+    TERMINE,
+    RESILIE
+}
 
-public enum StatutContrat {
-	INACTIVE,
-    ACTIF,
-    TERMINE,
-    RESILIE
-}

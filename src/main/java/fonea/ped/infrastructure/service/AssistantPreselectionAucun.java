@@ -5,13 +5,13 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
-import fonea.ped.useCase.useCaseRecrutement.ports.AssistantPreselection;
+import fonea.ped.usecase.preselection.AssistantPreselection;
 
 /**
- * Implémentation neutre de l'assistant de présélection (RG-36).
+ * ImplÃ©mentation neutre de l'assistant de prÃ©sÃ©lection (RG-36).
  *
- * <p>Aucun service externe n'est configuré : le port ne renvoie jamais de
- * suggestion et ne participe à aucune transition de statut.</p>
+ * <p>Aucun service externe n'est configurÃ© : le port ne renvoie jamais de
+ * suggestion et ne participe Ã  aucune transition de statut.</p>
  */
 @Service
 public class AssistantPreselectionAucun implements AssistantPreselection {
@@ -22,3 +22,5 @@ public class AssistantPreselectionAucun implements AssistantPreselection {
         return Optional.empty();
     }
 }
+
+

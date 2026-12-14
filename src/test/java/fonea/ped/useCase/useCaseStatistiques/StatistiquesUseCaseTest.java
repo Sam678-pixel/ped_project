@@ -10,14 +10,14 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.MiseEnStage.MiseEnStage;
-import fonea.ped.domain.MiseEnStage.StatutStage;
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.useCase.useCaseInsertion.ports.InsertionRepository;
+import fonea.ped.entity.MiseEnStage.MiseEnStage;
+import fonea.ped.entity.MiseEnStage.StatutStage;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.usecase.insertion.InsertionRepository;
 import fonea.ped.useCase.useCaseMiseEnStage.ports.DecrochageRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
+import fonea.ped.usecase.miseEnStage.MiseEnStageRepository;
+import fonea.ped.usecase.candidature.CandidatureRepository;
 
 /**
  * Statistiques du tableau de bord (RG-53).

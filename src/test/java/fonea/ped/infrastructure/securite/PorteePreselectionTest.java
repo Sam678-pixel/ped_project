@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.recrutement.LotPreselection;
+import fonea.ped.entity.recrutement.LotPreselection;
 import fonea.ped.useCase.useCaseRecrutement.ports.LotPreselectionRepository;
 
 /**

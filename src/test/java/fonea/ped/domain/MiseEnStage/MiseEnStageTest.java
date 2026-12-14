@@ -1,4 +1,4 @@
-package fonea.ped.domain.MiseEnStage;
+package fonea.ped.entity.MiseEnStage;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -8,8 +8,8 @@ import java.time.LocalDateTime;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.DureeStageDepasseeException;
-import fonea.ped.domain.exceptions.MiseEnStageDejaAnnuleeException;
+import fonea.ped.entity.exceptions.DureeStageDepasseeException;
+import fonea.ped.entity.exceptions.MiseEnStageDejaAnnuleeException;
 
 class MiseEnStageTest {
 

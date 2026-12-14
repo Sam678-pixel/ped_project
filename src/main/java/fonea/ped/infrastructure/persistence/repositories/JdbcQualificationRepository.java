@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.Qualification;
+import fonea.ped.entity.Offres.Qualification;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseOffres.ports.QualificationRepository;
+import fonea.ped.usecase.parametres.QualificationRepository;
 
 /**
  * Implementation JDBC du port QualificationRepository (table Qualification).
@@ -99,3 +99,5 @@ public class JdbcQualificationRepository implements QualificationRepository {
         return "QUAL-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

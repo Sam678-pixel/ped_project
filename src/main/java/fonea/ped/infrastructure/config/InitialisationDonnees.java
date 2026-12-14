@@ -15,59 +15,58 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import fonea.ped.domain.MiseEnStage.MotifDecrochage;
-import fonea.ped.domain.Offres.Competence;
-import fonea.ped.domain.Offres.Critere;
-import fonea.ped.domain.Offres.Domaine;
-import fonea.ped.domain.Offres.Metier;
-import fonea.ped.domain.Offres.Poste;
-import fonea.ped.domain.Offres.PrerequisFormation;
-import fonea.ped.domain.Offres.Qualification;
-import fonea.ped.domain.Offres.Secteur;
-import fonea.ped.domain.convention.model.MotifResiliation;
-import fonea.ped.domain.convention.model.Programme;
-import fonea.ped.domain.diplome.Diplome;
-import fonea.ped.domain.entreprise.Entreprise;
-import fonea.ped.domain.entreprise.EntrepriseSecteur;
-import fonea.ped.domain.insertion.TypeContrat;
-import fonea.ped.domain.recrutement.TypeDocument;
-import fonea.ped.domain.securite.AgentFonea;
-import fonea.ped.domain.securite.Permission;
-import fonea.ped.domain.securite.Role;
-import fonea.ped.domain.securite.RolePermission;
-import fonea.ped.domain.securite.Utilisateur;
-import fonea.ped.useCase.UseCaseConvention.ports.MotifResiliationRepository;
-import fonea.ped.useCase.UseCaseConvention.ports.ProgrammeRepository;
-import fonea.ped.useCase.useCaseDiplome.port.DiplomeRepository;
-import fonea.ped.useCase.useCaseEntreprise.port.EntrepriseRepository;
-import fonea.ped.useCase.useCaseInsertion.ports.TypeContratRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MotifDecrochageRepository;
-import fonea.ped.useCase.useCaseOffres.ports.CompetenceRepository;
-import fonea.ped.useCase.useCaseOffres.ports.CritereRepository;
-import fonea.ped.useCase.useCaseOffres.ports.DomaineRepository;
-import fonea.ped.useCase.useCaseOffres.ports.EntrepriseSecteurRepository;
-import fonea.ped.useCase.useCaseOffres.ports.MetierRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PosteRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PrerequisRepository;
-import fonea.ped.useCase.useCaseOffres.ports.QualificationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.SecteurRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.TypeDocumentRepository;
-import fonea.ped.useCase.useCaseSecurite.AgentFoneaRepository;
-import fonea.ped.useCase.useCaseSecurite.PermissionRepository;
-import fonea.ped.useCase.useCaseSecurite.RolePermissionRepository;
-import fonea.ped.useCase.useCaseSecurite.RoleRepository;
-import fonea.ped.useCase.useCaseSecurite.UtilisateurRepository;
+import fonea.ped.entity.MiseEnStage.MotifDecrochage;
+import fonea.ped.entity.Offres.Competence;
+import fonea.ped.entity.Offres.Critere;
+import fonea.ped.entity.Offres.Domaine;
+import fonea.ped.entity.Offres.Metier;
+import fonea.ped.entity.Offres.Poste;
+import fonea.ped.entity.Offres.PrerequisFormation;
+import fonea.ped.entity.Offres.Qualification;
+import fonea.ped.entity.Offres.Secteur;
+import fonea.ped.entity.convention.model.MotifResiliation;
+import fonea.ped.entity.convention.model.Programme;
+import fonea.ped.entity.diplome.Diplome;
+import fonea.ped.entity.entreprise.Entreprise;
+import fonea.ped.entity.entreprise.EntrepriseSecteur;
+import fonea.ped.entity.insertion.TypeContrat;
+import fonea.ped.entity.recrutement.TypeDocument;
+import fonea.ped.entity.securite.AgentFonea;
+import fonea.ped.entity.securite.Permission;
+import fonea.ped.entity.securite.Role;
+import fonea.ped.entity.securite.RolePermission;
+import fonea.ped.entity.securite.Utilisateur;
+import fonea.ped.usecase.convention.MotifResiliationRepository;
+import fonea.ped.usecase.parametres.ProgrammeRepository;
+import fonea.ped.usecase.diplome.DiplomeRepository;
+import fonea.ped.usecase.entreprise.EntrepriseRepository;
+import fonea.ped.usecase.parametres.TypeContratRepository;
+import fonea.ped.usecase.miseEnStage.MotifDecrochageRepository;
+import fonea.ped.usecase.parametres.CompetenceRepository;
+import fonea.ped.usecase.parametres.CritereRepository;
+import fonea.ped.usecase.parametres.DomaineRepository;
+import fonea.ped.usecase.parametres.MetierRepository;
+import fonea.ped.usecase.parametres.PosteRepository;
+import fonea.ped.usecase.parametres.PrerequisRepository;
+import fonea.ped.usecase.parametres.QualificationRepository;
+import fonea.ped.usecase.parametres.SecteurRepository;
+import fonea.ped.usecase.parametres.TypeDocumentRepository;
+import fonea.ped.usecase.utilisateur.AgentFoneaRepository;
+import fonea.ped.usecase.utilisateur.permission.PermissionRepository;
+import fonea.ped.usecase.utilisateur.permission.RolePermissionRepository;
+import fonea.ped.usecase.parametres.RoleRepository;
+import fonea.ped.usecase.utilisateur.UtilisateurRepository;
 
 /**
- * Initialisation idempotente des données indispensables au démarrage :
- * rôles, permissions, compte administrateur, référentiel de base et, en
- * environnement de démonstration, trois comptes de test.
+ * Initialisation idempotente des donnÃ©es indispensables au dÃ©marrage :
+ * rÃ´les, permissions, compte administrateur, rÃ©fÃ©rentiel de base et, en
+ * environnement de dÃ©monstration, trois comptes de test.
  *
- * <p>Sans ce jeu de données, l'API démarrerait mais personne ne pouvait se
- * connecter (aucun utilisateur) et aucun formulaire n'était utilisable (aucun
+ * <p>Sans ce jeu de donnÃ©es, l'API dÃ©marrerait mais personne ne pouvait se
+ * connecter (aucun utilisateur) et aucun formulaire n'Ã©tait utilisable (aucun
  * secteur, domaine, type de contrat...).</p>
  *
- * <p>Toutes les écritures utilisent les upserts des repositories : relancer
+ * <p>Toutes les Ã©critures utilisent les upserts des repositories : relancer
  * l'application ne duplique rien.</p>
  */
 @Component
@@ -75,7 +74,7 @@ public class InitialisationDonnees implements ApplicationRunner {
 
     private static final Logger JOURNAL = LoggerFactory.getLogger(InitialisationDonnees.class);
 
-    // ==================== Rôles (matrice ped1.md) ====================
+    // ==================== RÃ´les (matrice ped1.md) ====================
 
     private static final String ROLE_ADMIN = "ROL_ADMIN";
     private static final String ROLE_DG = "ROL_DG";
@@ -93,17 +92,17 @@ public class InitialisationDonnees implements ApplicationRunner {
 
     static {
         // Convention
-        PERMISSIONS.put("CONVENTION_CREER", "Créer une convention");
+        PERMISSIONS.put("CONVENTION_CREER", "CrÃ©er une convention");
         PERMISSIONS.put("CONVENTION_MODIFIER", "Modifier une convention");
         PERMISSIONS.put("CONVENTION_SUPPRIMER", "Supprimer une convention");
         PERMISSIONS.put("CONVENTION_SUSPENDRE", "Suspendre une convention");
         PERMISSIONS.put("CONVENTION_ACTIVER", "Activer une convention");
-        PERMISSIONS.put("CONVENTION_RESILIER", "Résilier une convention");
+        PERMISSIONS.put("CONVENTION_RESILIER", "RÃ©silier une convention");
         PERMISSIONS.put("CONVENTION_CONSULTER", "Consulter une convention");
-        PERMISSIONS.put("CONVENTION_TELECHARGER", "Télécharger le PDF d'une convention");
+        PERMISSIONS.put("CONVENTION_TELECHARGER", "TÃ©lÃ©charger le PDF d'une convention");
 
         // Offre
-        PERMISSIONS.put("OFFRE_CREER", "Créer une offre de stage");
+        PERMISSIONS.put("OFFRE_CREER", "CrÃ©er une offre de stage");
         PERMISSIONS.put("OFFRE_MODIFIER", "Modifier une offre de stage");
         PERMISSIONS.put("OFFRE_SOUMETTRE", "Soumettre une offre (Brouillon -> En_attente)");
         PERMISSIONS.put("OFFRE_SUPPRIMER", "Supprimer une offre en brouillon");
@@ -114,33 +113,33 @@ public class InitialisationDonnees implements ApplicationRunner {
         PERMISSIONS.put("OFFRE_CONSULTER", "Consulter les offres de stage");
 
         // Candidature
-        PERMISSIONS.put("CANDIDATURE_DEPOSER", "Déposer une candidature");
+        PERMISSIONS.put("CANDIDATURE_DEPOSER", "DÃ©poser une candidature");
         PERMISSIONS.put("CANDIDATURE_SUIVRE", "Suivre ses candidatures");
         PERMISSIONS.put("CANDIDATURE_RETIRER", "Retirer une candidature");
         PERMISSIONS.put("CANDIDATURE_REJETER", "Rejeter une candidature");
         PERMISSIONS.put("CANDIDATURE_CONSULTER_DOSSIER", "Consulter un dossier de candidature");
 
-        // Présélection
-        PERMISSIONS.put("PRESELECTION_REPARTIR", "Répartir les lots de présélection");
-        PERMISSIONS.put("PRESELECTION_FAIRE", "Présélectionner un lot");
-        PERMISSIONS.put("PRESELECTION_VALIDER", "Valider les lots de présélection");
+        // PrÃ©sÃ©lection
+        PERMISSIONS.put("PRESELECTION_REPARTIR", "RÃ©partir les lots de prÃ©sÃ©lection");
+        PERMISSIONS.put("PRESELECTION_FAIRE", "PrÃ©sÃ©lectionner un lot");
+        PERMISSIONS.put("PRESELECTION_VALIDER", "Valider les lots de prÃ©sÃ©lection");
 
-        // Sélection
+        // SÃ©lection
         PERMISSIONS.put("SELECTION_PLANIFIER_ENTRETIEN", "Planifier un entretien");
-        PERMISSIONS.put("SELECTION_FAIRE", "Sélectionner un candidat");
-        PERMISSIONS.put("SELECTION_ANNULER", "Annuler une sélection");
-        PERMISSIONS.put("SELECTION_CONSULTER", "Consulter les sélections");
+        PERMISSIONS.put("SELECTION_FAIRE", "SÃ©lectionner un candidat");
+        PERMISSIONS.put("SELECTION_ANNULER", "Annuler une sÃ©lection");
+        PERMISSIONS.put("SELECTION_CONSULTER", "Consulter les sÃ©lections");
 
         // Mise en stage
-        PERMISSIONS.put("MISE_EN_STAGE_FAIRE", "Décider et enregistrer une mise en stage");
+        PERMISSIONS.put("MISE_EN_STAGE_FAIRE", "DÃ©cider et enregistrer une mise en stage");
         PERMISSIONS.put("MISE_EN_STAGE_ANNULER", "Annuler une mise en stage");
         PERMISSIONS.put("MISE_EN_STAGE_RENOUVELER", "Renouveler une mise en stage");
-        PERMISSIONS.put("MISE_EN_STAGE_DECROCHAGE", "Déclarer un décrochage");
+        PERMISSIONS.put("MISE_EN_STAGE_DECROCHAGE", "DÃ©clarer un dÃ©crochage");
         PERMISSIONS.put("MISE_EN_STAGE_TERMINER", "Terminer une mise en stage");
         PERMISSIONS.put("MISE_EN_STAGE_CONSULTER", "Consulter les mises en stage");
 
         // Contrat
-        PERMISSIONS.put("CONTRAT_CREER", "Créer un contrat");
+        PERMISSIONS.put("CONTRAT_CREER", "CrÃ©er un contrat");
         PERMISSIONS.put("CONTRAT_ENVOYER", "Envoyer un contrat");
         PERMISSIONS.put("CONTRAT_ACCEPTER", "Accepter ou refuser un contrat");
         PERMISSIONS.put("CONTRAT_CONSULTER", "Consulter les contrats");
@@ -149,18 +148,18 @@ public class InitialisationDonnees implements ApplicationRunner {
         PERMISSIONS.put("NOTIFICATION_RECEVOIR", "Recevoir des notifications");
         PERMISSIONS.put("NOTIFICATION_ENVOYER", "Envoyer une notification (aucun envoi manuel)");
 
-        // Statistiques, référentiel, utilisateurs et compte
+        // Statistiques, rÃ©fÃ©rentiel, utilisateurs et compte
         PERMISSIONS.put("STATISTIQUES_CONSULTER", "Consulter les statistiques");
-        PERMISSIONS.put("REFERENTIEL_GERER", "Administrer le référentiel");
-        // Lecture du référentiel : nécessaire à tous les formulaires, non
-        // prévue par la matrice (qui ne liste que REFERENTIEL_GERER).
-        PERMISSIONS.put("REFERENTIEL_CONSULTER", "Consulter le référentiel");
-        PERMISSIONS.put("UTILISATEUR_CREER", "Créer un utilisateur");
+        PERMISSIONS.put("REFERENTIEL_GERER", "Administrer le rÃ©fÃ©rentiel");
+        // Lecture du rÃ©fÃ©rentiel : nÃ©cessaire Ã  tous les formulaires, non
+        // prÃ©vue par la matrice (qui ne liste que REFERENTIEL_GERER).
+        PERMISSIONS.put("REFERENTIEL_CONSULTER", "Consulter le rÃ©fÃ©rentiel");
+        PERMISSIONS.put("UTILISATEUR_CREER", "CrÃ©er un utilisateur");
         PERMISSIONS.put("UTILISATEUR_MODIFIER", "Modifier un utilisateur");
         PERMISSIONS.put("UTILISATEUR_SUPPRIMER", "Supprimer un utilisateur");
         PERMISSIONS.put("UTILISATEUR_ATTRIBUER_PROFIL", "Attribuer un profil");
         PERMISSIONS.put("CONNEXION", "Se connecter");
-        PERMISSIONS.put("DECONNEXION", "Se déconnecter");
+        PERMISSIONS.put("DECONNEXION", "Se dÃ©connecter");
         PERMISSIONS.put("COMPTE_MODIFIER", "Modifier son compte");
     }
 
@@ -186,7 +185,6 @@ public class InitialisationDonnees implements ApplicationRunner {
     private final ProgrammeRepository programmeRepository;
 
     private final EntrepriseRepository entrepriseRepository;
-    private final EntrepriseSecteurRepository entrepriseSecteurRepository;
     private final DiplomeRepository diplomeRepository;
 
     @Value("${ped.securite.admin.email:admin@fonea.bi}")
@@ -218,8 +216,7 @@ public class InitialisationDonnees implements ApplicationRunner {
                                  MotifResiliationRepository motifResiliationRepository,
                                  ProgrammeRepository programmeRepository,
                                  EntrepriseRepository entrepriseRepository,
-                                 EntrepriseSecteurRepository entrepriseSecteurRepository,
-                                 DiplomeRepository diplomeRepository) {
+                                                      DiplomeRepository diplomeRepository) {
         this.roleRepository = roleRepository;
         this.permissionRepository = permissionRepository;
         this.rolePermissionRepository = rolePermissionRepository;
@@ -240,7 +237,6 @@ public class InitialisationDonnees implements ApplicationRunner {
         this.motifResiliationRepository = motifResiliationRepository;
         this.programmeRepository = programmeRepository;
         this.entrepriseRepository = entrepriseRepository;
-        this.entrepriseSecteurRepository = entrepriseSecteurRepository;
         this.diplomeRepository = diplomeRepository;
     }
 
@@ -253,40 +249,43 @@ public class InitialisationDonnees implements ApplicationRunner {
         if (demoActive) {
             initialiserDemonstration(idAdmin);
         }
-        JOURNAL.info("Initialisation des données terminée (admin={}).", adminEmail);
+        JOURNAL.info("Initialisation des donnÃ©es terminÃ©e (admin={}).", adminEmail);
     }
 
-    // ==================== Sécurité ====================
+    // ==================== SÃ©curitÃ© ====================
 
     private void initialiserRolesEtPermissions() {
-        roleRepository.sauvegarder(new Role(ROLE_ADMIN, "ADMIN", "Administrateur"));
-        roleRepository.sauvegarder(new Role(ROLE_DG, "DG", "Directeur Général"));
-        roleRepository.sauvegarder(new Role(ROLE_SECRETAIRE_DG, "SECRETAIRE_DG", "Secrétaire DG"));
-        roleRepository.sauvegarder(new Role(ROLE_DIRECTEUR_PUBLICATION,
-                "DIRECTEUR_PUBLICATION", "Directeur de la Publication"));
-        roleRepository.sauvegarder(new Role(ROLE_AGENT_PUBLICATION,
-                "AGENT_PUBLICATION", "Agent publication"));
-        roleRepository.sauvegarder(new Role(ROLE_RESPONSABLE_PRESELECTION,
-                "RESPONSABLE_PRESELECTION", "Responsable de présélection"));
-        roleRepository.sauvegarder(new Role(ROLE_AGENT_PRESELECTION,
-                "AGENT_PRESELECTION", "Agent de présélection"));
-        roleRepository.sauvegarder(new Role(ROLE_ENTREPRISE, "ENTREPRISE", "Entreprise"));
-        roleRepository.sauvegarder(new Role(ROLE_DIPLOME, "DIPLOME", "Diplômé"));
-        roleRepository.sauvegarder(new Role(ROLE_GESTIONNAIRE_COMPTE,
-                "GESTIONNAIRE_COMPTE", "Gestionnaire de compte"));
+        sauvegarderRole(ROLE_ADMIN, "ADMIN", "Administrateur");
+        sauvegarderRole(ROLE_DG, "DG", "Directeur GÃ©nÃ©ral");
+        sauvegarderRole(ROLE_SECRETAIRE_DG, "SECRETAIRE_DG", "SecrÃ©taire DG");
+        sauvegarderRole(ROLE_DIRECTEUR_PUBLICATION,
+                "DIRECTEUR_PUBLICATION", "Directeur de la Publication");
+        sauvegarderRole(ROLE_AGENT_PUBLICATION,
+                "AGENT_PUBLICATION", "Agent publication");
+        sauvegarderRole(ROLE_RESPONSABLE_PRESELECTION,
+                "RESPONSABLE_PRESELECTION", "Responsable de prÃ©sÃ©lection");
+        sauvegarderRole(ROLE_AGENT_PRESELECTION,
+                "AGENT_PRESELECTION", "Agent de prÃ©sÃ©lection");
+        sauvegarderRole(ROLE_ENTREPRISE, "ENTREPRISE", "Entreprise");
+        sauvegarderRole(ROLE_DIPLOME, "DIPLOME", "DiplÃ´mÃ©");
+        sauvegarderRole(ROLE_GESTIONNAIRE_COMPTE,
+                "GESTIONNAIRE_COMPTE", "Gestionnaire de compte");
 
         for (Map.Entry<String, String> entree : PERMISSIONS.entrySet()) {
-            permissionRepository.sauvegarder(new Permission(
-                    idPermission(entree.getKey()), entree.getKey(), entree.getValue()));
+            sauvegarderPermission(entree.getKey(), entree.getValue());
         }
 
         // L'administrateur reste superutilisateur pour l'administration technique.
-        for (String code : PERMISSIONS.keySet()) {
-            accorder(ROLE_ADMIN, code);
+        // Les liens ne sont semÃ©s qu'une fois : un retrait via le module C doit
+        // survivre au redÃ©marrage de l'application.
+        if (rolePermissionRepository.trouverParRole(ROLE_ADMIN).isEmpty()) {
+            for (String code : PERMISSIONS.keySet()) {
+                accorder(ROLE_ADMIN, code);
+            }
         }
 
-        // --- Rôles FONEA de la matrice ---
-        accorder(ROLE_DG, List.of(
+        // --- RÃ´les FONEA de la matrice ---
+        accorderSiVierge(ROLE_DG, List.of(
                 "CONVENTION_CREER", "CONVENTION_MODIFIER", "CONVENTION_SUPPRIMER",
                 "CONVENTION_SUSPENDRE", "CONVENTION_ACTIVER", "CONVENTION_RESILIER",
                 "CONVENTION_CONSULTER", "CONVENTION_TELECHARGER",
@@ -295,27 +294,27 @@ public class InitialisationDonnees implements ApplicationRunner {
                 "CONNEXION", "DECONNEXION", "COMPTE_MODIFIER",
                 "REFERENTIEL_CONSULTER"));
 
-        accorder(ROLE_SECRETAIRE_DG, List.of(
+        accorderSiVierge(ROLE_SECRETAIRE_DG, List.of(
                 "CONVENTION_CREER", "CONVENTION_CONSULTER", "CONVENTION_TELECHARGER",
                 "OFFRE_CONSULTER",
                 "CONNEXION", "DECONNEXION", "COMPTE_MODIFIER",
                 "REFERENTIEL_CONSULTER"));
 
-        accorder(ROLE_DIRECTEUR_PUBLICATION, List.of(
+        accorderSiVierge(ROLE_DIRECTEUR_PUBLICATION, List.of(
                 "OFFRE_VOIR_EN_ATTENTE", "OFFRE_VALIDER", "OFFRE_SUSPENDRE",
                 "OFFRE_RETIRER", "OFFRE_CONSULTER",
                 "NOTIFICATION_RECEVOIR", "STATISTIQUES_CONSULTER",
                 "CONNEXION", "DECONNEXION", "COMPTE_MODIFIER",
                 "REFERENTIEL_CONSULTER"));
 
-        accorder(ROLE_AGENT_PUBLICATION, List.of(
+        accorderSiVierge(ROLE_AGENT_PUBLICATION, List.of(
                 "OFFRE_CREER", "OFFRE_MODIFIER", "OFFRE_SOUMETTRE", "OFFRE_SUPPRIMER",
                 "OFFRE_VOIR_EN_ATTENTE", "OFFRE_CONSULTER",
                 "NOTIFICATION_RECEVOIR",
                 "CONNEXION", "DECONNEXION", "COMPTE_MODIFIER",
                 "REFERENTIEL_CONSULTER"));
 
-        accorder(ROLE_RESPONSABLE_PRESELECTION, List.of(
+        accorderSiVierge(ROLE_RESPONSABLE_PRESELECTION, List.of(
                 "OFFRE_CONSULTER",
                 "CANDIDATURE_CONSULTER_DOSSIER", "CANDIDATURE_REJETER",
                 "PRESELECTION_REPARTIR", "PRESELECTION_VALIDER",
@@ -325,7 +324,7 @@ public class InitialisationDonnees implements ApplicationRunner {
                 "CONNEXION", "DECONNEXION", "COMPTE_MODIFIER",
                 "REFERENTIEL_CONSULTER"));
 
-        accorder(ROLE_AGENT_PRESELECTION, List.of(
+        accorderSiVierge(ROLE_AGENT_PRESELECTION, List.of(
                 "OFFRE_CONSULTER",
                 "CANDIDATURE_CONSULTER_DOSSIER", "CANDIDATURE_REJETER",
                 "PRESELECTION_FAIRE",
@@ -334,7 +333,7 @@ public class InitialisationDonnees implements ApplicationRunner {
                 "REFERENTIEL_CONSULTER"));
 
         // --- Entreprise ---
-        accorder(ROLE_ENTREPRISE, List.of(
+        accorderSiVierge(ROLE_ENTREPRISE, List.of(
                 "CONVENTION_CREER", "CONVENTION_RESILIER",
                 "CONVENTION_CONSULTER", "CONVENTION_TELECHARGER",
                 "OFFRE_CONSULTER",
@@ -348,8 +347,8 @@ public class InitialisationDonnees implements ApplicationRunner {
                 "CONNEXION", "DECONNEXION", "COMPTE_MODIFIER",
                 "REFERENTIEL_CONSULTER"));
 
-        // --- Diplômé ---
-        accorder(ROLE_DIPLOME, List.of(
+        // --- DiplÃ´mÃ© ---
+        accorderSiVierge(ROLE_DIPLOME, List.of(
                 "CANDIDATURE_DEPOSER", "CANDIDATURE_SUIVRE", "CANDIDATURE_RETIRER",
                 "OFFRE_CONSULTER",
                 "MISE_EN_STAGE_CONSULTER",
@@ -359,10 +358,41 @@ public class InitialisationDonnees implements ApplicationRunner {
                 "REFERENTIEL_CONSULTER"));
 
         // --- Gestionnaire de compte ---
-        accorder(ROLE_GESTIONNAIRE_COMPTE, List.of(
+        accorderSiVierge(ROLE_GESTIONNAIRE_COMPTE, List.of(
                 "OFFRE_CONSULTER",
                 "CONNEXION", "DECONNEXION", "COMPTE_MODIFIER",
                 "REFERENTIEL_CONSULTER"));
+    }
+
+    /**
+     * RÃ©enregistre un rÃ´le sans Ã©craser son Ã©tat d'activation : un rÃ´le
+     * dÃ©sactivÃ© via le module B doit le rester aprÃ¨s un redÃ©marrage.
+     */
+    private void sauvegarderRole(String idRole, String codeRole, String libelleRole) {
+        boolean actif = roleRepository.trouverParId(idRole)
+                .map(Role::isActif)
+                .orElse(true);
+        roleRepository.sauvegarder(new Role(idRole, codeRole, libelleRole, actif));
+    }
+
+    /**
+     * RÃ©enregistre une permission sans Ã©craser son Ã©tat d'activation : une
+     * permission dÃ©sactivÃ©e via le module C doit le rester aprÃ¨s un redÃ©marrage.
+     */
+    private void sauvegarderPermission(String codePermission, String description) {
+        String id = idPermission(codePermission);
+        boolean actif = permissionRepository.trouverParId(id)
+                .map(Permission::isActif)
+                .orElse(true);
+        permissionRepository.sauvegarder(
+                new Permission(id, codePermission, description, actif));
+    }
+
+    /** SÃ¨me les permissions par dÃ©faut d'un rÃ´le seulement Ã  sa premiÃ¨re initialisation. */
+    private void accorderSiVierge(String idRole, List<String> codes) {
+        if (rolePermissionRepository.trouverParRole(idRole).isEmpty()) {
+            accorder(idRole, codes);
+        }
     }
 
     private void accorder(String idRole, List<String> codes) {
@@ -389,7 +419,9 @@ public class InitialisationDonnees implements ApplicationRunner {
                 utilisateurRepository.sauvegarder(admin);
             }
             creerAgentSiAbsent("AGT_ADMIN", "FONEA", "Administrateur",
-                    "Administrateur", admin.getIdUtilisateur());
+                    "Administrateur", admin.getIdUtilisateur(),
+                    adminEmail, "M", "+257 22 22 00 00",
+                    "Boulevard de l'Uprona, Bujumbura");
             return admin.getIdUtilisateur();
         }
 
@@ -404,42 +436,47 @@ public class InitialisationDonnees implements ApplicationRunner {
                 ROLE_ADMIN);
         utilisateurRepository.sauvegarder(admin);
         creerAgentSiAbsent("AGT_ADMIN", "FONEA", "Administrateur",
-                "Administrateur", idAdmin);
+                "Administrateur", idAdmin,
+                adminEmail, "M", "+257 22 22 00 00",
+                "Boulevard de l'Uprona, Bujumbura");
         return idAdmin;
     }
 
     private void creerAgentSiAbsent(String idAgent, String nom, String prenom,
-                                    String fonction, String idUtilisateur) {
+                                    String fonction, String idUtilisateur,
+                                    String email, String sexe, String telephone,
+                                    String adresse) {
         if (!agentFoneaRepository.existeParId(idAgent)) {
             agentFoneaRepository.sauvegarder(
-                    new AgentFonea(idAgent, nom, prenom, fonction, idUtilisateur));
+                    new AgentFonea(idAgent, nom, prenom, fonction, idUtilisateur,
+                            email, sexe, telephone, adresse));
         }
     }
 
-    // ==================== Référentiel ====================
+    // ==================== RÃ©fÃ©rentiel ====================
 
     private void initialiserReferentiel() {
         // Secteurs
         secteurRepository.sauvegarder(new Secteur("SEC_INFO", "Informatique"));
         secteurRepository.sauvegarder(new Secteur("SEC_FIN", "Finance"));
-        secteurRepository.sauvegarder(new Secteur("SEC_SANTE", "Santé"));
-        secteurRepository.sauvegarder(new Secteur("SEC_EDU", "Éducation"));
+        secteurRepository.sauvegarder(new Secteur("SEC_SANTE", "SantÃ©"));
+        secteurRepository.sauvegarder(new Secteur("SEC_EDU", "Ã‰ducation"));
         secteurRepository.sauvegarder(new Secteur("SEC_AGRI", "Agriculture"));
 
         // Domaines
-        domaineRepository.sauvegarder(new Domaine("DOM_DEV", "Développement logiciel"));
+        domaineRepository.sauvegarder(new Domaine("DOM_DEV", "DÃ©veloppement logiciel"));
         domaineRepository.sauvegarder(new Domaine("DOM_DATA", "Data et analyse"));
-        domaineRepository.sauvegarder(new Domaine("DOM_RESEAU", "Réseaux et sécurité"));
-        domaineRepository.sauvegarder(new Domaine("DOM_GESTION", "Gestion et comptabilité"));
+        domaineRepository.sauvegarder(new Domaine("DOM_RESEAU", "RÃ©seaux et sÃ©curitÃ©"));
+        domaineRepository.sauvegarder(new Domaine("DOM_GESTION", "Gestion et comptabilitÃ©"));
 
-        // Métiers et postes
-        metierRepository.sauvegarder(new Metier("MET_DEV", "Développeur", "SEC_INFO"));
+        // MÃ©tiers et postes
+        metierRepository.sauvegarder(new Metier("MET_DEV", "DÃ©veloppeur", "SEC_INFO"));
         metierRepository.sauvegarder(new Metier("MET_COMPTA", "Comptable", "SEC_FIN"));
-        posteRepository.sauvegarder(new Poste("POS_DEV_JUNIOR", "Développeur junior", "MET_DEV"));
+        posteRepository.sauvegarder(new Poste("POS_DEV_JUNIOR", "DÃ©veloppeur junior", "MET_DEV"));
         posteRepository.sauvegarder(new Poste("POS_ASSISTANT_COMPTA",
                 "Assistant comptable", "MET_COMPTA"));
 
-        // Compétences, critères, prérequis, qualifications
+        // CompÃ©tences, critÃ¨res, prÃ©requis, qualifications
         competenceRepository.sauvegarder(new Competence("COMP_JAVA", "Java"));
         competenceRepository.sauvegarder(new Competence("COMP_SQL", "SQL"));
         competenceRepository.sauvegarder(new Competence("COMP_COMM", "Communication"));
@@ -448,12 +485,12 @@ public class InitialisationDonnees implements ApplicationRunner {
         critereRepository.sauvegarder(new Critere("CRIT_SENIOR", 25, 45, "Master"));
 
         prerequisRepository.sauvegarder(new PrerequisFormation(
-                "PREQ_BAC", "Baccalauréat", null, "Baccalauréat"));
+                "PREQ_BAC", "BaccalaurÃ©at", null, "BaccalaurÃ©at"));
         prerequisRepository.sauvegarder(new PrerequisFormation(
-                "PREQ_FR", "Français courant", null, "Français courant"));
+                "PREQ_FR", "FranÃ§ais courant", null, "FranÃ§ais courant"));
 
         qualificationRepository.sauvegarder(
-                new Qualification("QUAL_DEV", "Développeur junior", "MET_DEV"));
+                new Qualification("QUAL_DEV", "DÃ©veloppeur junior", "MET_DEV"));
         qualificationRepository.sauvegarder(
                 new Qualification("QUAL_COMPTA", "Comptable junior", "MET_COMPTA"));
 
@@ -463,11 +500,11 @@ public class InitialisationDonnees implements ApplicationRunner {
         typeContratRepository.sauvegarder(new TypeContrat("TC_STAGE", "Stage"));
 
         // Types de document : les identifiants CV, IDENTITE, DIPLOME, RECEPISSE
-        // et PHOTO sont exigés par RG-23. LETTRE reste facultative.
+        // et PHOTO sont exigÃ©s par RG-23. LETTRE reste facultative.
         typeDocumentRepository.sauvegarder(new TypeDocument("CV", "Curriculum vitae"));
-        typeDocumentRepository.sauvegarder(new TypeDocument("IDENTITE", "Pièce d'identité"));
-        typeDocumentRepository.sauvegarder(new TypeDocument("DIPLOME", "Diplôme"));
-        typeDocumentRepository.sauvegarder(new TypeDocument("RECEPISSE", "Récépissé"));
+        typeDocumentRepository.sauvegarder(new TypeDocument("IDENTITE", "PiÃ¨ce d'identitÃ©"));
+        typeDocumentRepository.sauvegarder(new TypeDocument("DIPLOME", "DiplÃ´me"));
+        typeDocumentRepository.sauvegarder(new TypeDocument("RECEPISSE", "RÃ©cÃ©pissÃ©"));
         typeDocumentRepository.sauvegarder(new TypeDocument("PHOTO", "Photo"));
         typeDocumentRepository.sauvegarder(new TypeDocument("LETTRE", "Lettre de motivation"));
 
@@ -475,9 +512,9 @@ public class InitialisationDonnees implements ApplicationRunner {
         motifDecrochageRepository.sauvegarder(
                 new MotifDecrochage("MD_ABANDON", "Abandon du stage", "VOLONTAIRE"));
         motifDecrochageRepository.sauvegarder(
-                new MotifDecrochage("MD_MALADIE", "Raison médicale", "INVOLONTAIRE"));
+                new MotifDecrochage("MD_MALADIE", "Raison mÃ©dicale", "INVOLONTAIRE"));
         motifDecrochageRepository.sauvegarder(
-                new MotifDecrochage("MD_INCOMPATIBILITE", "Incompatibilité", "INVOLONTAIRE"));
+                new MotifDecrochage("MD_INCOMPATIBILITE", "IncompatibilitÃ©", "INVOLONTAIRE"));
 
         motifResiliationRepository.sauvegarder(
                 new MotifResiliation("MR_FIN", "Fin de programme"));
@@ -492,32 +529,34 @@ public class InitialisationDonnees implements ApplicationRunner {
         programmeRepository.sauvegarder(new Programme("PROG_BTS", "BTS", "DIPLOME"));
     }
 
-    // ==================== Démonstration ====================
+    // ==================== DÃ©monstration ====================
 
     /**
-     * Crée trois comptes de test et leurs profils, pour pouvoir dérouler le
-     * flux complet sans écrire de SQL. Désactivable avec
+     * CrÃ©e trois comptes de test et leurs profils, pour pouvoir dÃ©rouler le
+     * flux complet sans Ã©crire de SQL. DÃ©sactivable avec
      * {@code ped.securite.demo=false}.
      */
     private void initialiserDemonstration(String idAdmin) {
-        // L'agent de démonstration porte le rôle d'agent de présélection : il
-        // alimente l'équipe de présélection (RG-31) et permet de dérouler le
-        // flux de répartition. Les autres rôles FONEA sont couverts par l'admin.
+        // L'agent de dÃ©monstration porte le rÃ´le d'agent de prÃ©sÃ©lection : il
+        // alimente l'Ã©quipe de prÃ©sÃ©lection (RG-31) et permet de dÃ©rouler le
+        // flux de rÃ©partition. Les autres rÃ´les FONEA sont couverts par l'admin.
         String idAgent = creerUtilisateurSiAbsent(
                 "USR_AGENT", "agent@fonea.bi", "Agent@2026", ROLE_AGENT_PRESELECTION);
         creerAgentSiAbsent("AGT_DEMO", "Ndayishimiye", "Claude",
-                "Agent de placement", idAgent);
+                "Agent de placement", idAgent,
+                "agent@fonea.bi", "M", "+257 79 00 00 01",
+                "Avenue de l'IndÃ©pendance, Bujumbura");
 
         String idEntreprise = creerUtilisateurSiAbsent(
                 "USR_ENTREPRISE", "entreprise@demo.bi", "Entreprise@2026", ROLE_ENTREPRISE);
         if (!entrepriseRepository.existeParId("ENT_DEMO")) {
             entrepriseRepository.sauvegarder(new Entreprise(
                     "ENT_DEMO",
-                    "Entreprise Démo SARL",
-                    "Avenue de l'Indépendance, Bujumbura",
+                    "Entreprise DÃ©mo SARL",
+                    "Avenue de l'IndÃ©pendance, Bujumbura",
                     "NIU-DEMO-0001",
                     idEntreprise));
-            entrepriseSecteurRepository.sauvegarder(
+            entrepriseRepository.sauvegarder(
                     new EntrepriseSecteur("ENT_DEMO", "SEC_INFO"));
         }
 
@@ -536,7 +575,7 @@ public class InitialisationDonnees implements ApplicationRunner {
                     idDiplome));
         }
 
-        JOURNAL.info("Comptes de démonstration prêts : agent@fonea.bi, "
+        JOURNAL.info("Comptes de dÃ©monstration prÃªts : agent@fonea.bi, "
                 + "entreprise@demo.bi, diplome@demo.bi (admin={}).", idAdmin);
     }
 
@@ -559,3 +598,7 @@ public class InitialisationDonnees implements ApplicationRunner {
         return id;
     }
 }
+
+
+
+

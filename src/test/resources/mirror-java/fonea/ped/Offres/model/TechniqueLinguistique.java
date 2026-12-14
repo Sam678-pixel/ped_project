@@ -1,6 +1,7 @@
-package fonea.ped.Offres.model;
+package fonea.ped.Offres.model;
+
+public enum TechniqueLinguistique {
+	TECHNIQUE,
+    LINGUISTIQUE
+}
 
-public enum TechniqueLinguistique {
-	TECHNIQUE,
-    LINGUISTIQUE
-}

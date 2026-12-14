@@ -17,12 +17,12 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.exceptions.CandidatureIntrouvableException;
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.Document;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
-import fonea.ped.useCase.useCaseRecrutement.service.NotificationsRecrutement;
+import fonea.ped.entity.exceptions.CandidatureIntrouvableException;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.Document;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.usecase.candidature.CandidatureRepository;
+import fonea.ped.usecase.notification.NotificationsRecrutement;
 
 class RejeterCandidatureUseCaseTest {
 

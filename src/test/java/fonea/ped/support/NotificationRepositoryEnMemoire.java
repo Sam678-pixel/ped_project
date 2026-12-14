@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import fonea.ped.domain.securite.Notification;
-import fonea.ped.useCase.useCaseSecurite.NotificationRepository;
+import fonea.ped.entity.securite.Notification;
+import fonea.ped.usecase.notification.NotificationRepository;
 
 /**
  * Implémentation en mémoire du port de notifications pour les tests.

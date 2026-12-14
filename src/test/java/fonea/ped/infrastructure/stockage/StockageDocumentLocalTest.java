@@ -10,7 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import fonea.ped.domain.exceptions.DocumentInvalideException;
+import fonea.ped.entity.exceptions.DocumentInvalideException;
 
 class StockageDocumentLocalTest {
 

@@ -8,8 +8,8 @@ import java.util.Locale;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import fonea.ped.domain.exceptions.ImageOffreInvalideException;
-import fonea.ped.useCase.useCaseOffres.ports.StockageImage;
+import fonea.ped.entity.exceptions.ImageOffreInvalideException;
+import fonea.ped.usecase.StockageImage;
 
 /**
  * Stockage local des images d'une offre (RG-12).
@@ -129,3 +129,4 @@ public class StockageImageLocal implements StockageImage {
                 || nom.endsWith(".gif") || nom.endsWith(".webp");
     }
 }
+

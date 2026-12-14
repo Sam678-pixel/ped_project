@@ -1,5 +1,7 @@
 package fonea.ped.useCase.UseCaseConvention.useCase.resilierConvention;
 
+import fonea.ped.usecase.convention.ResilierConventionUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -19,24 +21,24 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.Publication;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.convention.model.Convention;
-import fonea.ped.domain.convention.model.MotifResiliation;
-import fonea.ped.domain.convention.model.StatutConvention;
-import fonea.ped.domain.convention.model.TypeConvention;
-import fonea.ped.domain.recrutement.Candidature;
-import fonea.ped.domain.recrutement.Preselection;
-import fonea.ped.domain.recrutement.StatutCandidature;
-import fonea.ped.useCase.UseCaseConvention.ports.ConventionRepository;
-import fonea.ped.useCase.UseCaseConvention.ports.MotifResiliationRepository;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.Publication;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.convention.model.Convention;
+import fonea.ped.entity.convention.model.MotifResiliation;
+import fonea.ped.entity.convention.model.StatutConvention;
+import fonea.ped.entity.convention.model.TypeConvention;
+import fonea.ped.entity.recrutement.Candidature;
+import fonea.ped.entity.recrutement.Preselection;
+import fonea.ped.entity.recrutement.StatutCandidature;
+import fonea.ped.usecase.convention.ConventionRepository;
+import fonea.ped.usecase.convention.MotifResiliationRepository;
 import fonea.ped.useCase.UseCaseConvention.ports.ResiliationMotifRepository;
 import fonea.ped.useCase.UseCaseConvention.ports.ResiliationRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.PublicationRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.CandidatureRepository;
-import fonea.ped.useCase.useCaseRecrutement.ports.PreselectionRepository;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.offres.PublicationRepository;
+import fonea.ped.usecase.candidature.CandidatureRepository;
+import fonea.ped.usecase.preselection.PreselectionRepository;
 
 class ResilierConventionUseCaseTest {
 

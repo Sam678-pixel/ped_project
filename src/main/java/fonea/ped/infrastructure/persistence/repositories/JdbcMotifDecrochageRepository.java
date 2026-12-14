@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.MiseEnStage.MotifDecrochage;
+import fonea.ped.entity.MiseEnStage.MotifDecrochage;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.MotifDecrochageRowMapper;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MotifDecrochageRepository;
+import fonea.ped.usecase.miseEnStage.MotifDecrochageRepository;
 
 /**
  * Implementation JDBC du port MotifDecrochageRepository (table MotifDecrochage).
@@ -96,3 +96,5 @@ public class JdbcMotifDecrochageRepository implements MotifDecrochageRepository 
         return "MDEC-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

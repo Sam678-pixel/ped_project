@@ -1,9 +1,9 @@
 package fonea.ped.infrastructure.persistence.repositories;
 
-import fonea.ped.domain.recrutement.Entretien;
+import fonea.ped.entity.recrutement.Entretien;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RecrutementRowMappers;
-import fonea.ped.useCase.useCaseRecrutement.ports.EntretienRepository;
+import fonea.ped.usecase.entretien.EntretienRepository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -128,3 +128,5 @@ public class JdbcEntretienRepository implements EntretienRepository {
         return "ENT-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

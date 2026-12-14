@@ -1,4 +1,4 @@
-package fonea.ped.domain.convention.model;
+package fonea.ped.entity.convention.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

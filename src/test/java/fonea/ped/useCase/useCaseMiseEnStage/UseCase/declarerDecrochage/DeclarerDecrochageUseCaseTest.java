@@ -1,5 +1,7 @@
 package fonea.ped.useCase.useCaseMiseEnStage.UseCase.declarerDecrochage;
 
+import fonea.ped.usecase.miseEnStage.DeclarerDecrochageUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -15,16 +17,16 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import fonea.ped.domain.MiseEnStage.Decrochage;
-import fonea.ped.domain.MiseEnStage.MiseEnStage;
-import fonea.ped.domain.MiseEnStage.MotifDecrochage;
-import fonea.ped.domain.MiseEnStage.StatutStage;
-import fonea.ped.domain.exceptions.DecrochageImpossibleException;
-import fonea.ped.domain.exceptions.MiseEnStageIntrouvableException;
-import fonea.ped.domain.exceptions.RaisonDecrochageObligatoireException;
-import fonea.ped.useCase.useCaseEntreprise.port.EntrepriseRepository;
+import fonea.ped.entity.MiseEnStage.Decrochage;
+import fonea.ped.entity.MiseEnStage.MiseEnStage;
+import fonea.ped.entity.MiseEnStage.MotifDecrochage;
+import fonea.ped.entity.MiseEnStage.StatutStage;
+import fonea.ped.entity.exceptions.DecrochageImpossibleException;
+import fonea.ped.entity.exceptions.MiseEnStageIntrouvableException;
+import fonea.ped.entity.exceptions.RaisonDecrochageObligatoireException;
+import fonea.ped.usecase.entreprise.EntrepriseRepository;
 import fonea.ped.useCase.useCaseMiseEnStage.ports.DecrochageRepository;
-import fonea.ped.useCase.useCaseMiseEnStage.ports.MiseEnStageRepository;
+import fonea.ped.usecase.miseEnStage.MiseEnStageRepository;
 
 /**
  * Tests de la déclaration d'un décrochage par l'entreprise (RG-47).

@@ -1,5 +1,8 @@
 package fonea.ped.useCase.useCaseOffres.UseCaseOffres.images;
 
+import fonea.ped.usecase.offres.AjouterImageOffreUseCase;
+import fonea.ped.usecase.offres.SupprimerImageOffreUseCase;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -18,15 +21,15 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fonea.ped.domain.Offres.OffreImage;
-import fonea.ped.domain.Offres.OffresStages;
-import fonea.ped.domain.Offres.StatutOffre;
-import fonea.ped.domain.exceptions.ImageOffreIntrouvableException;
-import fonea.ped.domain.exceptions.ImagesOffreLimiteException;
-import fonea.ped.domain.exceptions.ModificationOffreImpossibleException;
+import fonea.ped.entity.Offres.OffreImage;
+import fonea.ped.entity.Offres.OffresStages;
+import fonea.ped.entity.Offres.StatutOffre;
+import fonea.ped.entity.exceptions.ImageOffreIntrouvableException;
+import fonea.ped.entity.exceptions.ImagesOffreLimiteException;
+import fonea.ped.entity.exceptions.ModificationOffreImpossibleException;
 import fonea.ped.useCase.useCaseOffres.ports.OffreImageRepository;
-import fonea.ped.useCase.useCaseOffres.ports.OffreRepository;
-import fonea.ped.useCase.useCaseOffres.ports.StockageImage;
+import fonea.ped.usecase.offres.OffreRepository;
+import fonea.ped.usecase.StockageImage;
 
 /** Tests de la galerie d'images d'une offre (RG-12, RG-20). */
 class ImagesOffreUseCaseTest {
@@ -140,7 +143,7 @@ class ImagesOffreUseCaseTest {
 
         assertThatThrownBy(() -> ajouter.executer(
                 "OFF-1", 3, "photo.jpg", new byte[]{1}, "AG-1"))
-                .isInstanceOf(fonea.ped.domain.exceptions.ConflitVersionException.class);
+                .isInstanceOf(fonea.ped.entity.exceptions.ConflitVersionException.class);
 
         verify(offreRepository, never()).mettreAJour(any(), anyInt());
     }

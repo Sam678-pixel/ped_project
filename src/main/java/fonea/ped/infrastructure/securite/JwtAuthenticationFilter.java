@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import fonea.ped.usecase.compte.CompteUseCase;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -26,11 +27,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UtilisateurDetailsService utilisateurDetailsService;
+    private final CompteUseCase compteUseCase;
 
     public JwtAuthenticationFilter(JwtService jwtService,
-                                   UtilisateurDetailsService utilisateurDetailsService) {
+                                   UtilisateurDetailsService utilisateurDetailsService,
+                                   CompteUseCase compteUseCase) {
         this.jwtService = jwtService;
         this.utilisateurDetailsService = utilisateurDetailsService;
+        this.compteUseCase = compteUseCase;
     }
 
     @Override
@@ -41,7 +45,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (entete != null && entete.startsWith(PREFIXE)
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
             String jeton = entete.substring(PREFIXE.length()).trim();
-            jwtService.verifier(jeton).ifPresent(verifie -> {
+            jwtService.verifier(jeton)
+                    .filter(verifie -> verifie.idSession() != null
+                            && compteUseCase.sessionActive(verifie.idSession()))
+                    .ifPresent(verifie -> {
                 UserDetails details = utilisateurDetailsService
                         .loadUserByUsername(verifie.idUtilisateur());
                 UsernamePasswordAuthenticationToken authentification =
@@ -55,3 +62,4 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         chain.doFilter(request, response);
     }
 }
+

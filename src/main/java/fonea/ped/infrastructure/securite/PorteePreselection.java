@@ -6,8 +6,8 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
-import fonea.ped.domain.recrutement.LotPreselection;
-import fonea.ped.useCase.useCaseRecrutement.ports.LotPreselectionRepository;
+import fonea.ped.entity.recrutement.LotPreselection;
+import fonea.ped.usecase.preselection.PreselectionRepository;
 
 /**
  * Portée de lecture d'un agent de présélection (RG-31, RG-55).
@@ -24,14 +24,14 @@ public class PorteePreselection {
 
     private final UtilisateurCourant utilisateurCourant;
     private final AgentFoneaCourant agentFoneaCourant;
-    private final LotPreselectionRepository lotPreselectionRepository;
+    private final PreselectionRepository preselectionRepository;
 
     public PorteePreselection(UtilisateurCourant utilisateurCourant,
                               AgentFoneaCourant agentFoneaCourant,
-                              LotPreselectionRepository lotPreselectionRepository) {
+                              PreselectionRepository preselectionRepository) {
         this.utilisateurCourant = utilisateurCourant;
         this.agentFoneaCourant = agentFoneaCourant;
-        this.lotPreselectionRepository = lotPreselectionRepository;
+        this.preselectionRepository = preselectionRepository;
     }
 
     /**
@@ -49,7 +49,7 @@ public class PorteePreselection {
         if (!estAgentDePreselection()) {
             return List.of();
         }
-        return lotPreselectionRepository.trouverParAgent(
+        return preselectionRepository.trouverLotsParAgent(
                 agentFoneaCourant.idObligatoire());
     }
 
@@ -67,3 +67,5 @@ public class PorteePreselection {
                 .collect(Collectors.toSet());
     }
 }
+
+

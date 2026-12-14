@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import fonea.ped.domain.Offres.PrerequisFormation;
+import fonea.ped.entity.Offres.PrerequisFormation;
 import fonea.ped.infrastructure.persistence.config.DatabaseConnection;
 import fonea.ped.infrastructure.persistence.mappers.RowMapper;
-import fonea.ped.useCase.useCaseOffres.ports.PrerequisRepository;
+import fonea.ped.usecase.parametres.PrerequisRepository;
 
 /**
  * Implementation JDBC du port PrerequisRepository (table PrerequisFormation).
@@ -99,3 +99,5 @@ public class JdbcPrerequisRepository implements PrerequisRepository {
         return "PRE-" + UUID.randomUUID().toString().substring(0, 8);
     }
 }
+
+

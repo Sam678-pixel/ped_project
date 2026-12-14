@@ -5,8 +5,8 @@ import java.util.Optional;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
-import fonea.ped.domain.securite.AgentFonea;
-import fonea.ped.useCase.useCaseSecurite.AgentFoneaRepository;
+import fonea.ped.entity.securite.AgentFonea;
+import fonea.ped.usecase.utilisateur.AgentFoneaRepository;
 
 /**
  * Résout la fiche {@code AgentFonea} du compte connecté.
@@ -40,3 +40,5 @@ public class AgentFoneaCourant {
                 "Seul un agent FONEA peut effectuer cette opération."));
     }
 }
+
+

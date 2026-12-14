@@ -11,7 +11,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import fonea.ped.useCase.UseCaseConvention.ports.StockagePdf;
+import fonea.ped.usecase.StockagePdf;
 
 class StockagePdfLocalTest {
 
